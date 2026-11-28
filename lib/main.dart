@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:sarvam/view/auth/splash_screen.dart';
 import 'package:sarvam/services/face_recognition_engine.dart';
 import 'package:sarvam/services/tracking_service.dart';
 import 'package:sarvam/services/tracking_watchdog.dart';
 import 'package:sarvam/services/loan_advance_config.dart';
+import 'package:sarvam/services/brand_theme_service.dart';
+import 'package:sarvam/theme/brand_theme.dart';
 
 import 'package:sarvam/constant/api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,6 +62,10 @@ Future<void> main() async {
   // server. Screens that show Loan Advance also refresh it on open.
   unawaited(LoanAdvanceConfig.init());
 
+  // Register brand theme service — applies cached theme immediately, then
+  // fetches in background. Never delays startup.
+  await Get.putAsync(() => BrandThemeService().init());
+
   runApp(const MyApp());
 }
 
@@ -74,19 +79,16 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return GetMaterialApp(
-          title: 'Sarvam',
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF0D6842),
-            ),
-            useMaterial3: true,
-            textTheme: GoogleFonts.poppinsTextTheme(),
-          ),
-          builder: (context, widget) => widget!,
-          home: const SplashScreen(),
-        );
+        return Obx(() {
+          final brandTheme = BrandThemeService.to.theme.value;
+          return GetMaterialApp(
+            title: 'Sarvam',
+            debugShowCheckedModeBanner: false,
+            theme: themeFrom(brandTheme),
+            builder: (context, widget) => widget!,
+            home: const SplashScreen(),
+          );
+        });
       },
     );
   }

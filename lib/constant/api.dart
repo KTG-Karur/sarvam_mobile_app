@@ -2,8 +2,8 @@ class Api {
   // ── Switch base URL here ────────────────────────────────────────────────────
   // TESTING  → uncomment the test line, comment out the live line
   // RELEASE  → uncomment the live line, comment out the test line
-  static String _baseUrl = "https://sarvam.nidhimfi.com"; // LIVE
-  // static String _baseUrl = "https://testmfi.nidhimfi.com"; // TEST
+  // static String _baseUrl = "https://sarvam.nidhimfi.com"; // LIVE
+  static String _baseUrl = "https://testmfi.nidhimfi.com"; // TEST
   // static String _baseUrl = "https://ktg.nidhimfi.com";     // KTG
   // ───────────────────────────────────────────────────────────────────────────
   static String get baseUrl => _baseUrl;
@@ -120,6 +120,8 @@ class Api {
   // Public white-label images (logo-icon, authorised-signatory, ...).
   static String brandingAssetUrl(String kind) =>
       "$baseUrl/api/branding/asset/$kind";
+  // Active brand theme colours + company name. No login required.
+  static String get brandingThemeUrl => "$baseUrl/api/branding/theme";
   // Public page the ID card's QR code points to.
   static String employeeVerifyUrl(String employeeId) =>
       "$baseUrl/verify-employee/${Uri.encodeComponent(employeeId)}";
