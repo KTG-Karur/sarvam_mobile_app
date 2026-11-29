@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,7 +13,7 @@ class ExtendBranchLockScreen extends StatefulWidget {
 }
 
 class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -171,7 +172,7 @@ class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [_green, _greenLight],
               ),
               borderRadius: BorderRadius.circular(10.r),
@@ -234,7 +235,7 @@ class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
       color: _green,
       child: Obx(() {
         if (_controller.isLoading.value && _controller.branchLocks.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: _green));
+          return Center(child: CircularProgressIndicator(color: _green));
         }
         if (_controller.branchLocks.isEmpty) {
           return _buildEmptyState('No Branch Lock Records', 'No active branch lock records found in registry.');
@@ -415,7 +416,7 @@ class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
               onPressed: () => _showExtendLockBottomSheet(lock),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _green,
-                side: const BorderSide(color: _green),
+                side: BorderSide(color: _green),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 padding: EdgeInsets.symmetric(vertical: 10.h),
               ),
@@ -532,7 +533,7 @@ class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Icon(Icons.calendar_today, size: 16, color: _green),
+                                    Icon(Icons.calendar_today, size: 16, color: _green),
                                     SizedBox(width: 8.w),
                                     Text(
                                       '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
@@ -573,7 +574,7 @@ class _ExtendBranchLockScreenState extends State<ExtendBranchLockScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Icon(Icons.access_time, size: 16, color: _green),
+                                    Icon(Icons.access_time, size: 16, color: _green),
                                     SizedBox(width: 8.w),
                                     Text(
                                       selectedTime.format(context),

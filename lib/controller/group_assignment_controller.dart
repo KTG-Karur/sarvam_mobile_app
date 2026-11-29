@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -175,7 +176,7 @@ class GroupAssignmentController extends GetxController {
         'Assigned',
         result['message']?.toString() ??
             'Assigned ${ids.length} client(s) successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;
@@ -205,7 +206,7 @@ class GroupAssignmentController extends GetxController {
       Get.snackbar(
         'Assigned',
         result['message']?.toString() ?? 'Client assigned successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;
@@ -296,7 +297,7 @@ class GroupAssignmentController extends GetxController {
       Get.snackbar(
         'Saved',
         result['message']?.toString() ?? 'Group assignments updated.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;

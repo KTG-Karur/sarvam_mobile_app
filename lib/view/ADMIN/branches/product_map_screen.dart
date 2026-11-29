@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,8 +15,8 @@ class ProductMapScreen extends StatefulWidget {
 
 class _ProductMapScreenState extends State<ProductMapScreen> {
   static const _green = Color(0xFF037F35);
-  static const _darkGreen = Color(0xFF013318);
-  static const _subGreen = Color(0xFF025C27);
+  static final _darkGreen = AppColors.primaryDarker;
+  static final _subGreen = AppColors.primaryDark;
   static const _lightBg = Color(0xFFF0FAF4);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);

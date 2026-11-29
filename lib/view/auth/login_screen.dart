@@ -1,3 +1,5 @@
+import 'package:sarvam/theme/app_colors.dart';
+import 'package:sarvam/services/brand_theme_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,11 +30,11 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.exit_to_app_rounded, color: const Color(0xFF0D6842), size: 22.sp),
+              child: Icon(Icons.exit_to_app_rounded, color: AppColors.primary, size: 22.sp),
             ),
             SizedBox(width: 10.w),
             Text(
@@ -57,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),
@@ -102,6 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _selectCompany(String name) async {
     final url = Companies.urlFor(name);
     Api.setBaseUrl(url);
+    BrandThemeService.to.onCompanyChanged(url);
     setState(() => _company = name);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selected_company', name);
@@ -229,11 +232,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(height: 50.h),
 
                         Center(
-                          child: Image.asset(
-                            Companies.logoFor(_company),
+                          child: Obx(() => Image.network(
+                            BrandThemeService.to.logoUrl,
                             height: 75.h,
                             fit: BoxFit.contain,
-                          ),
+                            errorBuilder: (_, __, ___) => Image.asset(
+                              Companies.logoFor(_company),
+                              height: 75.h,
+                              fit: BoxFit.contain,
+                            ),
+                          )),
                         ),
                         SizedBox(height: 16.h),
 
@@ -318,9 +326,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 fontSize: 15.sp,
                                 color: const Color(0xFF0F172A),
                               ),
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.keyboard_arrow_down_rounded,
-                                color: Color(0xFF0D6842),
+                                color: AppColors.primary,
                               ),
                               items: Companies.names
                                   .map(
@@ -396,8 +404,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
-                                color: Color(0xFF0D6842),
+                              borderSide: BorderSide(
+                                color: AppColors.primary,
                                 width: 1.5,
                               ),
                             ),
@@ -456,7 +464,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 _isPasswordVisible
                                     ? Icons.visibility_outlined
                                     : Icons.visibility_off_outlined,
-                                color: const Color(0xFF0D6842),
+                                color: AppColors.primary,
                                 size: 20.sp,
                               ),
                               onPressed: () {
@@ -490,8 +498,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
-                                color: Color(0xFF0D6842),
+                              borderSide: BorderSide(
+                                color: AppColors.primary,
                                 width: 1.5,
                               ),
                             ),
@@ -522,7 +530,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             width: 24.w,
                             child: Checkbox(
                               value: _rememberMe,
-                              activeColor: const Color(0xFF0D6842),
+                              activeColor: AppColors.primary,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
@@ -559,7 +567,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ? null
                                   : _handleLogin,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF0D6842),
+                                backgroundColor: AppColors.primary,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(27.r),
                                 ),

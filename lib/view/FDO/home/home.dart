@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/page_access.dart';
 import 'package:sarvam/constant/roles.dart';
@@ -203,13 +204,13 @@ class _HomeState extends State<Home>
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.exit_to_app_rounded,
-                color: const Color(0xFF0D6842),
+                color: AppColors.primary,
                 size: 22.sp,
               ),
             ),
@@ -249,7 +250,7 @@ class _HomeState extends State<Home>
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.r),
@@ -314,13 +315,13 @@ class _HomeState extends State<Home>
                                   vertical: 2.h,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFE8F5E9),
+                                  color: AppColors.primaryTint,
                                   borderRadius: BorderRadius.circular(10.r),
                                 ),
                                 child: Text(
                                   'Live',
                                   style: TextStyle(
-                                    color: const Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                     fontSize: 11.sp,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -408,7 +409,7 @@ class _HomeState extends State<Home>
               // Scrollable Dashboard Body
               Expanded(
                 child: RefreshIndicator(
-                  color: const Color(0xFF0D6842),
+                  color: AppColors.primary,
                   onRefresh: () async {
                     await _controller.getDashboardStats();
                     await _loadUserDetails();
@@ -455,7 +456,7 @@ class _HomeState extends State<Home>
                                     style: TextStyle(
                                       fontSize: 12.5.sp,
                                       fontWeight: FontWeight.bold,
-                                      color: const Color(0xFF0D6842),
+                                      color: AppColors.primary,
                                     ),
                                   ),
                                 ),
@@ -617,13 +618,13 @@ class _HomeState extends State<Home>
                         child: Container(
                           padding: EdgeInsets.all(14.w),
                           decoration: BoxDecoration(
-                            color: (iconColor ?? const Color(0xFF0D6842))
+                            color: (iconColor ?? AppColors.primary)
                                 .withOpacity(0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
                             iconOverride,
-                            color: iconColor ?? const Color(0xFF0D6842),
+                            color: iconColor ?? AppColors.primary,
                             size: 30.sp,
                           ),
                         ),
@@ -638,7 +639,7 @@ class _HomeState extends State<Home>
                 style: TextStyle(
                   fontSize: 11.5.sp,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0D6842),
+                  color: AppColors.primary,
                   height: 1.15,
                 ),
               ),
@@ -656,7 +657,7 @@ class _HomeState extends State<Home>
       style: TextStyle(
         fontSize: 12.5.sp,
         fontWeight: FontWeight.bold,
-        color: const Color(0xFF0D6842),
+        color: AppColors.primary,
         letterSpacing: 0.5,
       ),
     );
@@ -690,7 +691,7 @@ class _HomeState extends State<Home>
                   style: TextStyle(
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF0D6842),
+                    color: AppColors.primary,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -730,7 +731,7 @@ class _HomeState extends State<Home>
                   'Shift Completed',
                   'You have already completed your punch-out for today.',
                   snackPosition: SnackPosition.BOTTOM,
-                  backgroundColor: const Color(0xFF0D6842),
+                  backgroundColor: AppColors.primary,
                   colorText: Colors.white,
                 );
                 return;
@@ -743,7 +744,7 @@ class _HomeState extends State<Home>
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
               decoration: BoxDecoration(
                 color: (_punchedOutToday || _presentToday)
-                    ? const Color(0xFF0D6842)
+                    ? AppColors.primary
                     : const Color(0xFFB45309),
                 borderRadius: BorderRadius.circular(12.r),
               ),
@@ -797,24 +798,24 @@ class _HomeState extends State<Home>
       children: [
         _buildTargetCard(
           icon: Icons.person_add_alt_1_outlined,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'New Client\nTarget',
           value: '0',
         ),
         SizedBox(width: 8.w),
         _buildTargetCard(
           icon: Icons.autorenew,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'Renewal\nTarget',
           value: '0',
         ),
         SizedBox(width: 8.w),
         _buildTargetCard(
           icon: Icons.track_changes,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'Total Enr.\nTarget',
           value: '0',
         ),
@@ -883,8 +884,8 @@ class _HomeState extends State<Home>
       children: [
         _buildAchievementCard(
           icon: Icons.person_add_alt_1_outlined,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'New Clients',
           value: '0',
           percent: '0%',
@@ -892,8 +893,8 @@ class _HomeState extends State<Home>
         SizedBox(width: 8.w),
         _buildAchievementCard(
           icon: Icons.autorenew,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'Renewals',
           value: '0',
           percent: '0%',
@@ -910,8 +911,8 @@ class _HomeState extends State<Home>
         SizedBox(width: 8.w),
         _buildAchievementCard(
           icon: Icons.trending_up,
-          iconColor: const Color(0xFF0D6842),
-          bgColor: const Color(0xFFE8F5E9),
+          iconColor: AppColors.primary,
+          bgColor: AppColors.primaryTint,
           title: 'Disbmt Amount',
           value: '₹0',
           percent: '0%',
@@ -985,11 +986,11 @@ class _HomeState extends State<Home>
       final onTarget = pct != null && pct >= 100;
       final actualColor = pct == null
           ? const Color(0xFF64748B)
-          : (onTarget ? const Color(0xFF0D6842) : Colors.red);
+          : (onTarget ? AppColors.primary : Colors.red);
       final diff = pct == null ? null : pct - 100;
       final diffColor = diff == null
           ? const Color(0xFF64748B)
-          : (diff >= 0 ? const Color(0xFF0D6842) : Colors.red);
+          : (diff >= 0 ? AppColors.primary : Colors.red);
 
       return Container(
         padding: EdgeInsets.all(12.w),
@@ -1005,10 +1006,10 @@ class _HomeState extends State<Home>
             SizedBox(height: 12.h),
             _buildTableRow(
               icon: Icons.track_changes,
-              iconColor: const Color(0xFF0D6842),
+              iconColor: AppColors.primary,
               label: 'Target',
               value: '100%',
-              valueColor: const Color(0xFF0D6842),
+              valueColor: AppColors.primary,
             ),
             Divider(color: const Color(0xFFEDF2F7), height: 16.h),
             _buildTableRow(
@@ -1031,10 +1032,10 @@ class _HomeState extends State<Home>
             Divider(color: const Color(0xFFEDF2F7), height: 16.h),
             _buildTableRow(
               icon: Icons.payments_outlined,
-              iconColor: const Color(0xFF0D6842),
+              iconColor: AppColors.primary,
               label: 'Collected',
               value: _formatCurrency(_controller.weeklyCollectionTotal),
-              valueColor: const Color(0xFF0D6842),
+              valueColor: AppColors.primary,
             ),
           ],
         ),
@@ -1164,7 +1165,7 @@ class _HomeState extends State<Home>
             child: Container(
               height: 8.h,
               width: double.infinity,
-              color: const Color(0xFFE8F5E9),
+              color: AppColors.primaryTint,
               child: FractionallySizedBox(
                 alignment: Alignment.centerLeft,
                 widthFactor: 0.28,
@@ -1196,16 +1197,16 @@ class _HomeState extends State<Home>
                   icon: Icons.apartment,
                   label: 'No. of Centers',
                   value: _statValue('centers'),
-                  iconColor: const Color(0xFF0D6842),
-                  bgColor: const Color(0xFFE8F5E9),
+                  iconColor: AppColors.primary,
+                  bgColor: AppColors.primaryTint,
                 ),
                 SizedBox(height: 8.h),
                 _buildOperationsCard(
                   icon: Icons.person_outline,
                   label: 'Active Members',
                   value: _statValue('activeMembers'),
-                  iconColor: const Color(0xFF0D6842),
-                  bgColor: const Color(0xFFE8F5E9),
+                  iconColor: AppColors.primary,
+                  bgColor: AppColors.primaryTint,
                 ),
               ],
             ),
@@ -1218,8 +1219,8 @@ class _HomeState extends State<Home>
                   icon: Icons.qr_code_scanner,
                   label: 'Total Groups',
                   value: _statValue('groups'),
-                  iconColor: const Color(0xFF0D6842),
-                  bgColor: const Color(0xFFE8F5E9),
+                  iconColor: AppColors.primary,
+                  bgColor: AppColors.primaryTint,
                 ),
                 SizedBox(height: 8.h),
                 _buildOperationsCard(
@@ -1240,8 +1241,8 @@ class _HomeState extends State<Home>
                   icon: Icons.person_outline,
                   label: 'Total Members',
                   value: _statValue('totalMembers'),
-                  iconColor: const Color(0xFF0D6842),
-                  bgColor: const Color(0xFFE8F5E9),
+                  iconColor: AppColors.primary,
+                  bgColor: AppColors.primaryTint,
                 ),
                 SizedBox(height: 8.h),
                 _buildOperationsCard(
@@ -1250,8 +1251,8 @@ class _HomeState extends State<Home>
                   value: loanDisbursement == null
                       ? '—'
                       : _formatCurrency(loanDisbursement as num),
-                  iconColor: const Color(0xFF0D6842),
-                  bgColor: const Color(0xFFE8F5E9),
+                  iconColor: AppColors.primary,
+                  bgColor: AppColors.primaryTint,
                 ),
               ],
             ),

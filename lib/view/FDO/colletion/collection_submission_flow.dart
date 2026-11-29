@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:sarvam/services/offline_collection_service.dart';
 import 'package:sarvam/services/punch_location_service.dart';
 import 'package:flutter/material.dart';
@@ -107,7 +108,7 @@ class _CollectionSubmissionFlowPageState
     return Scaffold(
       backgroundColor: const Color(0xFFF5FBF7),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         title: const Text('Collection Submission'),
@@ -144,7 +145,7 @@ class _CollectionSubmissionFlowPageState
                 ),
                 child: Icon(
                   Icons.camera_alt_outlined,
-                  color: const Color(0xFF008A3D),
+                  color: AppColors.primary,
                   size: 20.sp,
                 ),
               ),
@@ -158,7 +159,7 @@ class _CollectionSubmissionFlowPageState
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF10472A),
+                        color: AppColors.primaryDarker,
                       ),
                     ),
                     Text(
@@ -247,7 +248,7 @@ class _CollectionSubmissionFlowPageState
                   icon: const Icon(Icons.arrow_forward),
                   label: const Text('Continue to Denomination'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF008A3D),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: const Color(0xFFA7D1B8),
                     minimumSize: Size(0, 48.h),
@@ -274,12 +275,12 @@ class _CollectionSubmissionFlowPageState
         child: Wrap(
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt_outlined, color: Color(0xFF008A3D)),
+              leading: Icon(Icons.camera_alt_outlined, color: AppColors.primary),
               title: const Text('Take Photo with Camera'),
               onTap: () => Navigator.pop(ctx, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined, color: Color(0xFF008A3D)),
+              leading: Icon(Icons.photo_library_outlined, color: AppColors.primary),
               title: const Text('Choose from Gallery'),
               onTap: () => Navigator.pop(ctx, ImageSource.gallery),
             ),
@@ -336,7 +337,7 @@ class _CollectionSubmissionFlowPageState
                 ),
                 child: Icon(
                   Icons.payments_outlined,
-                  color: const Color(0xFF008A3D),
+                  color: AppColors.primary,
                   size: 20.sp,
                 ),
               ),
@@ -350,7 +351,7 @@ class _CollectionSubmissionFlowPageState
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF10472A),
+                        color: AppColors.primaryDarker,
                       ),
                     ),
                     Text(
@@ -411,7 +412,7 @@ class _CollectionSubmissionFlowPageState
               color: _isMatch ? const Color(0xFFE4F5EB) : const Color(0xFFFFF8E6),
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(
-                color: _isMatch ? const Color(0xFF008A3D) : const Color(0xFFFFE0B2),
+                color: _isMatch ? AppColors.primary : const Color(0xFFFFE0B2),
               ),
             ),
             child: Row(
@@ -425,7 +426,7 @@ class _CollectionSubmissionFlowPageState
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF10472A),
+                          color: AppColors.primaryDarker,
                         ),
                       ),
                       SizedBox(height: 2.h),
@@ -442,7 +443,7 @@ class _CollectionSubmissionFlowPageState
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                   decoration: BoxDecoration(
-                    color: _isMatch ? const Color(0xFF008A3D) : const Color(0xFFD32F2F),
+                    color: _isMatch ? AppColors.primary : const Color(0xFFD32F2F),
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
@@ -492,7 +493,7 @@ class _CollectionSubmissionFlowPageState
                     _submitting ? 'Submitting...' : 'Submit for BM Approval',
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF008A3D),
+                    backgroundColor: AppColors.primary,
                     disabledBackgroundColor: const Color(0xFFA7D1B8),
                     foregroundColor: Colors.white,
                     minimumSize: Size(0, 48.h),
@@ -550,7 +551,7 @@ class _CollectionSubmissionFlowPageState
           'Success',
           'Submitted for BM Approval successfully!',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF008A3D),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
       }
@@ -639,7 +640,7 @@ class _CollectionSubmissionFlowPageState
         'Success',
         'Submitted for BM Approval successfully!',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     }

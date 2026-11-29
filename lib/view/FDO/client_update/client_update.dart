@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -226,7 +227,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
               ),
               child: Icon(
                 Icons.arrow_back,
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
                 size: 20.sp,
               ),
             ),
@@ -243,7 +244,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                   ),
                   child: Icon(
                     Icons.change_circle_outlined,
-                    color: const Color(0xFF0C5F34),
+                    color: AppColors.primaryDark,
                     size: 22.sp,
                   ),
                 ),
@@ -257,7 +258,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0C5F34),
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       Text(
@@ -481,13 +482,13 @@ class _ClientUpdateState extends State<ClientUpdate> {
     return Container(
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF0C5F34), Color(0xFF0D6842)],
+        gradient: LinearGradient(
+          colors: [AppColors.primaryDark, AppColors.primary],
         ),
         borderRadius: BorderRadius.circular(18.r),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0C5F34).withAlpha(38),
+            color: AppColors.primaryDark.withAlpha(38),
             blurRadius: 10,
             offset: const Offset(0, 4),
           )
@@ -501,7 +502,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
             child: Text(
               _selectedClient!.name.isNotEmpty ? _selectedClient!.name[0].toUpperCase() : 'C',
               style: TextStyle(
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
                 fontWeight: FontWeight.bold,
                 fontSize: 18.sp,
               ),
@@ -592,10 +593,10 @@ class _ClientUpdateState extends State<ClientUpdate> {
           duration: const Duration(milliseconds: 200),
           padding: EdgeInsets.symmetric(vertical: 10.h),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF0C5F34) : const Color(0xFFF1F5F2),
+            color: isSelected ? AppColors.primaryDark : const Color(0xFFF1F5F2),
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
-              color: isSelected ? const Color(0xFF0C5F34) : const Color(0xFFD7E9DD),
+              color: isSelected ? AppColors.primaryDark : const Color(0xFFD7E9DD),
               width: 1,
             ),
           ),
@@ -637,8 +638,8 @@ class _ClientUpdateState extends State<ClientUpdate> {
         
         switch (docStatus) {
           case 'Verified':
-            statusColor = const Color(0xFF0D6842);
-            statusBg = const Color(0xFFE8F5E9);
+            statusColor = AppColors.primary;
+            statusBg = AppColors.primaryTint;
             statusIcon = Icons.check_circle_outline;
             break;
           case 'Pending Review':
@@ -727,7 +728,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
     if (status == 'Verified') {
       return TextButton.icon(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFF0C5F34),
+          foregroundColor: AppColors.primaryDark,
           backgroundColor: const Color(0xFFE5F7EA),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.r),
@@ -743,7 +744,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
         children: [
           TextButton(
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFF0C5F34),
+              foregroundColor: AppColors.primaryDark,
               padding: EdgeInsets.symmetric(horizontal: 6.w),
             ),
             child: Text('View', style: TextStyle(fontSize: 12.sp)),
@@ -766,7 +767,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
     } else {
       return ElevatedButton.icon(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF0C5F34),
+          backgroundColor: AppColors.primaryDark,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.r),
@@ -814,7 +815,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF0C5F34),
+                            color: AppColors.primaryDark,
                           ),
                         ),
                         Icon(Icons.qr_code_2, size: 36.sp, color: const Color(0xFF4F765E)),
@@ -847,7 +848,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('Close', style: TextStyle(color: const Color(0xFF0C5F34), fontSize: 14.sp)),
+              child: Text('Close', style: TextStyle(color: AppColors.primaryDark, fontSize: 14.sp)),
             )
           ],
         );
@@ -874,7 +875,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                 ),
               ),
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined, color: Color(0xFF0C5F34)),
+                leading: Icon(Icons.camera_alt_outlined, color: AppColors.primaryDark),
                 title: const Text('Take Photo'),
                 onTap: () {
                   Navigator.pop(context);
@@ -882,7 +883,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: Color(0xFF0C5F34)),
+                leading: Icon(Icons.photo_library_outlined, color: AppColors.primaryDark),
                 title: const Text('Choose from Gallery'),
                 onTap: () {
                   Navigator.pop(context);
@@ -890,7 +891,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.file_present_outlined, color: Color(0xFF0C5F34)),
+                leading: Icon(Icons.file_present_outlined, color: AppColors.primaryDark),
                 title: const Text('Choose Document (PDF/JPG)'),
                 onTap: () {
                   Navigator.pop(context);
@@ -911,9 +912,9 @@ class _ClientUpdateState extends State<ClientUpdate> {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
-        content: const Row(
+        content: Row(
           children: [
-            CircularProgressIndicator(color: Color(0xFF0C5F34)),
+            CircularProgressIndicator(color: AppColors.primaryDark),
             SizedBox(width: 20),
             Text('Uploading document...'),
           ],
@@ -932,7 +933,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
       scaffoldMessenger.showSnackBar(
         SnackBar(
           content: Text('$docName uploaded successfully. Sent for review!'),
-          backgroundColor: const Color(0xFF0C5F34),
+          backgroundColor: AppColors.primaryDark,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         ),
@@ -1043,7 +1044,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: Color(0xFF0C5F34), width: 1.5),
+              borderSide: BorderSide(color: AppColors.primaryDark, width: 1.5),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
@@ -1088,7 +1089,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: Color(0xFF0C5F34)),
+              borderSide: BorderSide(color: AppColors.primaryDark),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
@@ -1112,7 +1113,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
       width: double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF0C5F34),
+          backgroundColor: AppColors.primaryDark,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
           ),
@@ -1160,7 +1161,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Client details for ${_selectedClient!.name} updated successfully!'),
-              backgroundColor: const Color(0xFF0C5F34),
+              backgroundColor: AppColors.primaryDark,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),

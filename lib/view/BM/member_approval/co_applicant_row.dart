@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/member_approval_controller.dart';
@@ -5,7 +6,7 @@ import 'package:sarvam/view/BM/member_approval/widgets/doc_type_labels.dart';
 import 'package:sarvam/view/BM/member_approval/widgets/member_approval_dialog.dart';
 import 'package:sarvam/view/BM/member_approval/widgets/signed_doc_thumbnail.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _muted = Color(0xFF64748B);
 
 /// One co-applicant queue row — collapsed shows a summary tile; tapping
@@ -116,7 +117,7 @@ class _CoApplicantRowState extends State<CoApplicantRow> {
                     backgroundColor: const Color(0xFFEAF6EE),
                     child: Text(
                       _f(co, 'name', '?')[0].toUpperCase(),
-                      style: const TextStyle(color: _green, fontWeight: FontWeight.w800),
+                      style: TextStyle(color: _green, fontWeight: FontWeight.w800),
                     ),
                   ),
                   const SizedBox(width: 10),

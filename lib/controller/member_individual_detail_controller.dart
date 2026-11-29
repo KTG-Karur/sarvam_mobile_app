@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -246,7 +247,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Saved',
         'Cash Flow saved successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();
@@ -271,7 +272,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Saved',
         'Loan Appraisal marked reviewed.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();
@@ -342,7 +343,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Product Updated',
         'Loan product updated successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();
@@ -422,7 +423,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Uploaded',
         'Photo uploaded successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();
@@ -445,7 +446,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Removed',
         'Photo removed.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();
@@ -468,7 +469,7 @@ class MemberIndividualDetailController extends GetxController {
       Get.snackbar(
         'Saved',
         'House Hold Visit marked complete.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await loadRecord();

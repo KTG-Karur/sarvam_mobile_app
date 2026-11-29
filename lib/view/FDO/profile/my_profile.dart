@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -20,7 +21,7 @@ class MyProfile extends StatefulWidget {
 }
 
 class _MyProfileState extends State<MyProfile> {
-  static const _green = Color(0xFF00843D);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
 
   final DashboardController _dashboard = Get.isRegistered<DashboardController>()
@@ -164,7 +165,7 @@ class _MyProfileState extends State<MyProfile> {
   Widget _header(BuildContext context) => Container(
     width: double.infinity,
     padding: EdgeInsets.fromLTRB(16.w, 54.h, 16.w, 48.h),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
@@ -235,7 +236,7 @@ class _MyProfileState extends State<MyProfile> {
                 child: Container(
                   width: 26.w,
                   height: 26.w,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: _green,
                     shape: BoxShape.circle,
                     border: Border.fromBorderSide(BorderSide(color: Colors.white, width: 2)),

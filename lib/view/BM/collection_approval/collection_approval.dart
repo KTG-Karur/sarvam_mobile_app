@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,7 +11,7 @@ import 'package:sarvam/services/loan_advance_config.dart';
 import 'package:sarvam/view/AM/foreclosure_approval/foreclosure_approval.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 
-const _green = Color(0xFF00843D);
+final _green = AppColors.primary;
 const _darkGreen = Color(0xFF075E2E);
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
@@ -933,7 +934,7 @@ class _CollectionApprovalState extends State<CollectionApproval>
   Widget _buildTabContent(String modeTab) {
     return Obx(() {
       if (_isLoading.value) {
-        return const Center(child: CircularProgressIndicator(color: _green));
+        return Center(child: CircularProgressIndicator(color: _green));
       }
 
       final rows = _filteredRowsForTab(modeTab);
@@ -1381,7 +1382,7 @@ class _CollectionApprovalState extends State<CollectionApproval>
   Widget _buildAllocateEodTabContent() {
     return Obx(() {
       if (_isLoadingEodAllocation.value) {
-        return const Center(child: CircularProgressIndicator(color: _green));
+        return Center(child: CircularProgressIndicator(color: _green));
       }
 
       // Hidden entirely (like the web) when Admin has Loan Advance switched off.

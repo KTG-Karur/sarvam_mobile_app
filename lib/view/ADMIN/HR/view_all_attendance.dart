@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class _ViewAllAttendanceState extends State<ViewAllAttendance>
     with SingleTickerProviderStateMixin {
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
-  static const _greenAccent = Color(0xFF0D6842);
+  static final _greenAccent = AppColors.primary;
   static const _borderColor = Color(0xFFE2E8F0);
 
   late final AnimationController _ctrl;

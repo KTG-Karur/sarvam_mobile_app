@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -282,7 +283,7 @@ class FinalDisbursementController extends GetxController {
       Get.snackbar(
         'Photo Uploaded',
         'Gold photo attached successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     } catch (e) {
@@ -306,7 +307,7 @@ class FinalDisbursementController extends GetxController {
       Get.snackbar(
         'Photo Removed',
         'Gold photo deleted.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     } catch (e) {
@@ -489,7 +490,7 @@ class FinalDisbursementController extends GetxController {
         '${selectedLoans.length} loan(s) disbursed'
             '${funderName.isNotEmpty ? ' via $funderName' : ''} with first due date '
             '${commonFirstDueDate ?? ''}.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
 

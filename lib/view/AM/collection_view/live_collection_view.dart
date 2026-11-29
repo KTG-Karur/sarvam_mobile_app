@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,7 +24,7 @@ class LiveCollectionView extends StatefulWidget {
 }
 
 class _LiveCollectionViewState extends State<LiveCollectionView> {
-  static const _green = Color(0xFF008A3D);
+  static final _green = AppColors.primary;
 
   final LiveCollectionController _centersController = Get.put(
     LiveCollectionController(),
@@ -102,7 +103,7 @@ class _LiveCollectionViewState extends State<LiveCollectionView> {
                   SizedBox(height: 16.h),
                   if (_dataController.isLoading.value &&
                       _dataController.demandCollections.isEmpty)
-                    const Center(
+                    Center(
                       child: Padding(
                         padding: EdgeInsets.all(24),
                         child: CircularProgressIndicator(color: _green),
@@ -147,7 +148,7 @@ class _LiveCollectionViewState extends State<LiveCollectionView> {
         Obx(() {
           final centers = _centersController.eligibleCenters;
           if (_centersController.isLoading.value && centers.isEmpty) {
-            return const Center(child: CircularProgressIndicator(color: _green));
+            return Center(child: CircularProgressIndicator(color: _green));
           }
           return DropdownButtonFormField<String>(
             isExpanded: true,
@@ -192,7 +193,7 @@ class _LiveCollectionViewState extends State<LiveCollectionView> {
             child: Row(
               children: [
                 Expanded(child: Text(_displayDate)),
-                const Icon(Icons.calendar_month_outlined, color: _green),
+                Icon(Icons.calendar_month_outlined, color: _green),
               ],
             ),
           ),
@@ -238,7 +239,7 @@ class _LiveCollectionViewState extends State<LiveCollectionView> {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF10472A),
+                        color: AppColors.primaryDarker,
                       ),
                     ),
                     if (mobile.isNotEmpty) ...[
@@ -317,7 +318,7 @@ class _LiveCollectionViewState extends State<LiveCollectionView> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: _green),
+      borderSide: BorderSide(color: _green),
     ),
   );
 }

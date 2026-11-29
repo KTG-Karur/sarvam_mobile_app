@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -10,7 +11,7 @@ class Maf extends StatefulWidget {
 }
 
 class _MafState extends State<Maf> {
-  static const _green = Color(0xFF00843D);
+  static final _green = AppColors.primary;
   static const _border = Color(0xFFBFE5CC);
   static const _darkText = Color(0xFF073E23);
 
@@ -661,7 +662,7 @@ class _MafState extends State<Maf> {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(16),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: _green,
             borderRadius: BorderRadius.vertical(top: Radius.circular(11)),
           ),
@@ -743,7 +744,7 @@ class _MafState extends State<Maf> {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.info_outline, size: 17, color: _green),
+        Icon(Icons.info_outline, size: 17, color: _green),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
@@ -988,7 +989,7 @@ class _MafState extends State<Maf> {
     enabledBorder: _fieldBorder,
     disabledBorder: _fieldBorder,
     focusedBorder: _fieldBorder.copyWith(
-      borderSide: const BorderSide(color: _green, width: 1.5),
+      borderSide: BorderSide(color: _green, width: 1.5),
     ),
   );
 
@@ -1184,7 +1185,7 @@ class _MafState extends State<Maf> {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [Color(0xFF075E2E), _green],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,

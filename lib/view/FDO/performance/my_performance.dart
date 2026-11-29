@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +18,7 @@ class MyPerformance extends StatefulWidget {
 enum _Range { week, month, year }
 
 class _MyPerformanceState extends State<MyPerformance> {
-  static const _green = Color(0xFF00843D);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
 
   _Range _range = _Range.week;
@@ -57,7 +58,7 @@ class _MyPerformanceState extends State<MyPerformance> {
 
   Widget _header(BuildContext context) => Container(
     padding: EdgeInsets.fromLTRB(16.w, 54.h, 16.w, 22.h),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,

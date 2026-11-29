@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -360,7 +361,7 @@ class PhotoStampService {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF00843D),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
             ),
             onPressed: () => Get.back(result: true),
@@ -407,12 +408,12 @@ class _ProgressDialog extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(
+              SizedBox(
                 width: 28,
                 height: 28,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Color(0xFF00843D),
+                  color: AppColors.primary,
                 ),
               ),
               const SizedBox(width: 16),

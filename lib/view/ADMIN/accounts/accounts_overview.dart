@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,7 +18,7 @@ class _AccountsOverviewState extends State<AccountsOverview> {
   List<Map<String, dynamic>> _ledgerAccounts = [];
   List<Map<String, dynamic>> _selfAccounts = [];
 
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -75,14 +76,14 @@ class _AccountsOverviewState extends State<AccountsOverview> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: _primaryGreen),
+            icon: Icon(Icons.refresh_rounded, color: _primaryGreen),
             onPressed: _fetchAccountsData,
           ),
         ],
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: _primaryGreen))
+            ? Center(child: CircularProgressIndicator(color: _primaryGreen))
             : SingleChildScrollView(
                 padding: EdgeInsets.all(16.w),
                 child: Column(
@@ -143,7 +144,7 @@ class _AccountsOverviewState extends State<AccountsOverview> {
         gradient: LinearGradient(
           colors: isBank
               ? [const Color(0xFF1E3A8A), const Color(0xFF3B5FBF)]
-              : [const Color(0xFF0D6842), const Color(0xFF1A8A5A)],
+              : [AppColors.primary, const Color(0xFF1A8A5A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

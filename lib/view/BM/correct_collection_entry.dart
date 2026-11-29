@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -31,7 +32,7 @@ class CorrectCollectionEntry extends StatefulWidget {
 }
 
 class _CorrectCollectionEntryState extends State<CorrectCollectionEntry> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);

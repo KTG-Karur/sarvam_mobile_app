@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,7 +15,7 @@ class HubManagementScreen extends StatefulWidget {
 
 class _HubManagementScreenState extends State<HubManagementScreen>
     with SingleTickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -106,7 +107,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [_green, _greenLight]),
+              gradient: LinearGradient(colors: [_green, _greenLight]),
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Icon(Icons.hub_rounded, color: Colors.white, size: 18.sp),
@@ -164,7 +165,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
         color: _green,
         child: Obx(() {
           if (_controller.isLoading.value && _controller.regions.isEmpty) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: _green),
             );
           }
@@ -292,7 +293,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
         color: _green,
         child: Obx(() {
           if (_controller.isLoading.value && _controller.divisions.isEmpty) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: _green),
             );
           }
@@ -427,7 +428,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
         color: _green,
         child: Obx(() {
           if (_controller.isLoading.value && _controller.areas.isEmpty) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: _green),
             );
           }
@@ -562,7 +563,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
         color: _green,
         child: Obx(() {
           if (_controller.isLoading.value && _controller.branches.isEmpty) {
-            return const Center(
+            return Center(
               child: CircularProgressIndicator(color: _green),
             );
           }
@@ -834,7 +835,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         hintText: 'e.g. 5',
-                        suffixIcon: const Icon(
+                        suffixIcon: Icon(
                           Icons.people_alt_rounded,
                           color: _green,
                         ),
@@ -843,7 +844,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.r),
-                          borderSide: const BorderSide(color: _green, width: 2),
+                          borderSide: BorderSide(color: _green, width: 2),
                         ),
                       ),
                     );
@@ -1056,7 +1057,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                   SizedBox(
                     width: 18.w,
                     height: 18.w,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       strokeWidth: 2,
                       color: _green,
                     ),
@@ -1274,7 +1275,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: _controller.regions.map((r) {
@@ -1383,7 +1384,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: _controller.divisions.map((d) {
@@ -1494,7 +1495,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: [
@@ -1673,7 +1674,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: _controller.regions.map((r) {
@@ -1791,7 +1792,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: _controller.divisions.map((d) {
@@ -1907,7 +1908,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.5),
+                      borderSide: BorderSide(color: _green, width: 1.5),
                     ),
                   ),
                   items: _controller.areas.map((a) {
@@ -1985,7 +1986,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
               Container(
                 padding: EdgeInsets.fromLTRB(16.w, 16.h, 12.w, 14.h),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [_green, _greenLight],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -2176,7 +2177,7 @@ class _HubManagementScreenState extends State<HubManagementScreen>
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: _green, width: 1.5),
+              borderSide: BorderSide(color: _green, width: 1.5),
             ),
           ),
         ),

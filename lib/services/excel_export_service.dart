@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -43,7 +44,7 @@ class ExcelExportService {
         'Excel Export Successful',
         'Saved $sanitizeTitle.csv to Download folder:\n$filePath',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF0D6842),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
         duration: const Duration(seconds: 6),
         margin: const EdgeInsets.all(12),
@@ -66,7 +67,7 @@ class ExcelExportService {
                 'File Saved to Downloads',
                 'File path: $filePath\nRe-run app to activate file viewer channel.',
                 snackPosition: SnackPosition.BOTTOM,
-                backgroundColor: const Color(0xFF0D6842),
+                backgroundColor: AppColors.primary,
                 colorText: Colors.white,
               );
             }
@@ -77,10 +78,10 @@ class ExcelExportService {
               color: Colors.white,
               borderRadius: BorderRadius.circular(6),
             ),
-            child: const Text(
+            child: Text(
               'OPEN',
               style: TextStyle(
-                color: Color(0xFF0D6842),
+                color: AppColors.primary,
                 fontWeight: FontWeight.bold,
               ),
             ),

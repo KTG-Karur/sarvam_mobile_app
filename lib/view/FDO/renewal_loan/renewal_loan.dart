@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/renewal_loan_controller.dart';
@@ -6,7 +7,7 @@ import 'package:sarvam/view/FDO/renewal_loan/steps/loan_product_step.dart';
 import 'package:sarvam/view/FDO/renewal_loan/steps/purpose_charges_step.dart';
 import 'package:sarvam/view/FDO/renewal_loan/steps/review_submit_step.dart';
 
-const _green = Color(0xFF00843D);
+final _green = AppColors.primary;
 
 /// Renewal Loan Application (FDO) — a 4-step wizard mirroring the web app's
 /// `components/loan-module/ApplicationForm.tsx`: Center & Member, Loan
@@ -58,7 +59,7 @@ class _RenewalLoanState extends State<RenewalLoan> {
           return Column(
             children: [
               _header(),
-              const Expanded(
+              Expanded(
                 child: Center(child: CircularProgressIndicator(color: _green)),
               ),
             ],
@@ -99,7 +100,7 @@ class _RenewalLoanState extends State<RenewalLoan> {
 
   Widget _header() => Container(
     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       color: Color(0xFFF8FFFA),
       border: Border(top: BorderSide(color: _green, width: 4)),
     ),

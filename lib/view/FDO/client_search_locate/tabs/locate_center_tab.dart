@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:latlong2/latlong.dart';
@@ -14,8 +15,8 @@ class LocateCenterTab extends StatefulWidget {
 }
 
 class _LocateCenterTabState extends State<LocateCenterTab> {
-  static const _green = Color(0xFF008A3D);
-  static const _darkGreen = Color(0xFF10472A);
+  static final _green = AppColors.primary;
+  static final _darkGreen = AppColors.primaryDarker;
   static const _mutedGreen = Color(0xFF4B8A68);
   static const _border = Color(0xFFD2E9DB);
   static const _lightGreen = Color(0xFFE4F5EB);
@@ -246,7 +247,7 @@ class _LocateCenterTabState extends State<LocateCenterTab> {
         contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r), borderSide: const BorderSide(color: _border)),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r), borderSide: const BorderSide(color: _border)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r), borderSide: const BorderSide(color: _green, width: 1.5)),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r), borderSide: BorderSide(color: _green, width: 1.5)),
       );
 
   @override
@@ -333,7 +334,7 @@ class _LocateCenterTabState extends State<LocateCenterTab> {
         if (_loadingDetails) 
           Padding(
             padding: EdgeInsets.symmetric(vertical: 40.h),
-            child: const Center(child: CircularProgressIndicator(color: _green)),
+            child: Center(child: CircularProgressIndicator(color: _green)),
           ),
 
         if (_centerDetails != null) ...[

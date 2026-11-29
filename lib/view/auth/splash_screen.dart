@@ -3,13 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/view/auth/login_screen.dart';
+import 'package:sarvam/services/brand_theme_service.dart';
+import 'package:sarvam/constant/companies.dart';
+import 'package:sarvam/constant/api.dart';
 import 'package:sarvam/view/auth/mpin_login_screen.dart';
 import 'package:sarvam/view/FDO/home/home.dart';
 import 'package:sarvam/services/secure_session_service.dart';
 import 'package:sarvam/services/app_permission_service.dart';
-
-import 'package:sarvam/constant/api.dart';
-import 'package:sarvam/constant/companies.dart';
 import 'package:sarvam/services/app_version_service.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -22,8 +22,6 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  // Logo of the company chosen last time; Sarvam until the saved choice is read.
-  String _logo = Companies.logoFor(null);
   late final Animation<double> _logoScaleAnimation;
   late final Animation<double> _logoFadeAnimation;
 
@@ -44,7 +42,6 @@ class _SplashScreenState extends State<SplashScreen>
     );
 
     _controller.forward();
-    _loadLogo();
     Future.delayed(const Duration(milliseconds: 1800), () async {
       if (!mounted) return;
       await AppPermissionService.requestStartupPermissions();
@@ -84,12 +81,6 @@ class _SplashScreenState extends State<SplashScreen>
     super.dispose();
   }
 
-  Future<void> _loadLogo() async {
-    final prefs = await SharedPreferences.getInstance();
-    final logo = Companies.logoForUrl(prefs.getString('selected_company_url'));
-    if (mounted && logo != _logo) setState(() => _logo = logo);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -109,12 +100,18 @@ class _SplashScreenState extends State<SplashScreen>
                 scale: _logoScaleAnimation,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(24.r),
-                  child: Image.asset(
-                    _logo,
+                  child: Obx(() => Image.network(
+                    BrandThemeService.to.logoUrl,
                     width: 180.w,
                     height: 180.w,
                     fit: BoxFit.contain,
-                  ),
+                    errorBuilder: (_, __, ___) => Image.asset(
+                      Companies.logoForUrl(Api.baseUrl),
+                      width: 180.w,
+                      height: 180.w,
+                      fit: BoxFit.contain,
+                    ),
+                  )),
                 ),
               ),
             ),

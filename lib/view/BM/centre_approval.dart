@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,7 +15,7 @@ class CentreApproval extends StatefulWidget {
 }
 
 class _CentreApprovalState extends State<CentreApproval> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -470,7 +471,7 @@ class _CentreApprovalState extends State<CentreApproval> {
                 ? SizedBox(
                     width: 14.w,
                     height: 14.w,
-                    child: const CircularProgressIndicator(
+                    child: CircularProgressIndicator(
                       color: _green,
                       strokeWidth: 2,
                     ),
@@ -642,7 +643,7 @@ class _CentreApprovalState extends State<CentreApproval> {
             if (_controller.isLoading.value && filtered.isEmpty)
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 40.h),
-                child: const Center(
+                child: Center(
                   child: CircularProgressIndicator(color: _green),
                 ),
               )

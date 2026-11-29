@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -20,7 +21,7 @@ class CollectionBatchRevert extends StatefulWidget {
 }
 
 class _CollectionBatchRevertState extends State<CollectionBatchRevert> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -222,7 +223,7 @@ class _CollectionBatchRevertState extends State<CollectionBatchRevert> {
       body: SafeArea(
         child: Obx(() {
           if (_controller.isLoading.value && _detail.isEmpty) {
-            return const Center(child: CircularProgressIndicator(color: _green));
+            return Center(child: CircularProgressIndicator(color: _green));
           }
           if (_detail.isEmpty) {
             return Center(

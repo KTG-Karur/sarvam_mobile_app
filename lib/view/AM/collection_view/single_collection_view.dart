@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,7 @@ class SingleCollectionView extends StatefulWidget {
 }
 
 class _SingleCollectionViewState extends State<SingleCollectionView> {
-  static const _green = Color(0xFF008A3D);
+  static final _green = AppColors.primary;
 
   // Controllers — tagged so they don't clash with FDO instances.
   late final SingleCollectionController _singleCtrl;
@@ -95,7 +96,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
       builder: (ctx, child) => Theme(
         data: Theme.of(
           ctx,
-        ).copyWith(colorScheme: const ColorScheme.light(primary: _green)),
+        ).copyWith(colorScheme: ColorScheme.light(primary: _green)),
         child: child!,
       ),
     );
@@ -225,7 +226,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
         Obx(() {
           if (_singleCtrl.isLoading.value &&
               _singleCtrl.singleCollectionData.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(32),
                 child: CircularProgressIndicator(color: _green),
@@ -254,7 +255,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
       Obx(() {
         final centers = _singleCtrl.centersList;
         if (_singleCtrl.isLoading.value && centers.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: _green));
+          return Center(child: CircularProgressIndicator(color: _green));
         }
         return DropdownButtonFormField<String>(
           isExpanded: true,
@@ -300,7 +301,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
       Obx(() {
         final clients = _singleCtrl.clientsList;
         if (_singleCtrl.isLoading.value && clients.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: _green));
+          return Center(child: CircularProgressIndicator(color: _green));
         }
         return DropdownButtonFormField<String>(
           isExpanded: true,
@@ -414,7 +415,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
         Obx(() {
           final sheet = _bulkCtrl.demandSheet;
           if (_bulkCtrl.isLoading.value && sheet.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(32),
                 child: CircularProgressIndicator(color: _green),
@@ -458,7 +459,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
       Obx(() {
         final centers = _bulkCtrl.centersList;
         if (_bulkCtrl.isLoading.value && centers.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: _green));
+          return Center(child: CircularProgressIndicator(color: _green));
         }
         return DropdownButtonFormField<String>(
           isExpanded: true,
@@ -519,7 +520,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
               Expanded(
                 child: Text(_displayDate, style: TextStyle(fontSize: 13.sp)),
               ),
-              const Icon(Icons.calendar_month_outlined, color: _green),
+              Icon(Icons.calendar_month_outlined, color: _green),
             ],
           ),
         ),
@@ -594,7 +595,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF10472A),
+                            color: AppColors.primaryDarker,
                           ),
                         ),
                         if (mobile.isNotEmpty) ...[
@@ -868,7 +869,7 @@ class _SingleCollectionViewState extends State<SingleCollectionView> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: _green),
+      borderSide: BorderSide(color: _green),
     ),
   );
 }

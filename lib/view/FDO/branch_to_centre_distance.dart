@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -188,13 +189,13 @@ class _BranchToCentreDistancePageState
     };
     return Theme(
       data: ThemeData.from(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF008A3D)),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
         useMaterial3: true,
       ),
       child: Scaffold(
         backgroundColor: const Color(0xFFF5FBF7),
         appBar: AppBar(
-          backgroundColor: const Color(0xFF008A3D),
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 0,
           title: const Text('Branch to Centre Distance'),
@@ -205,7 +206,7 @@ class _BranchToCentreDistancePageState
                 'Enter GPS coordinates for a branch and a centre to see the '
                     'direct distance and route between them.',
                 snackPosition: SnackPosition.BOTTOM,
-                backgroundColor: const Color(0xFF10472A),
+                backgroundColor: AppColors.primaryDarker,
                 colorText: Colors.white,
                 margin: EdgeInsets.all(16.w),
                 borderRadius: 8.r,
@@ -228,7 +229,7 @@ class _BranchToCentreDistancePageState
                     style: TextStyle(
                       fontSize: 24.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF10472A),
+                      color: AppColors.primaryDarker,
                     ),
                   ),
                   SizedBox(height: 5.h),
@@ -245,7 +246,7 @@ class _BranchToCentreDistancePageState
                     Icons.account_balance_outlined,
                     _branchLatitude,
                     _branchLongitude,
-                    const Color(0xFF008A3D),
+                    AppColors.primary,
                     const Color(0xFFE4F5EB),
                     isLocating: _locatingBranch,
                     onUseMyLocation: () => _useCurrentLocation(isBranch: true),
@@ -256,7 +257,7 @@ class _BranchToCentreDistancePageState
                     Icons.location_city_outlined,
                     _centreLatitude,
                     _centreLongitude,
-                    const Color(0xFF0D6842),
+                    AppColors.primary,
                     const Color(0xFFE4F5EB),
                     isLocating: _locatingCentre,
                     onUseMyLocation: () => _useCurrentLocation(isBranch: false),
@@ -270,7 +271,7 @@ class _BranchToCentreDistancePageState
                       icon: const Icon(Icons.route_rounded),
                       label: const Text('Calculate Distance'),
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF008A3D),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14.r),
@@ -287,7 +288,7 @@ class _BranchToCentreDistancePageState
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF10472A),
+                        color: AppColors.primaryDarker,
                       ),
                     ),
                     SizedBox(height: 9.h),
@@ -311,7 +312,7 @@ class _BranchToCentreDistancePageState
                                 'branch-centre-route',
                               ),
                               points: [branch, centre!],
-                              color: const Color(0xFF008A3D),
+                              color: AppColors.primary,
                               width: 5,
                               geodesic: true,
                             ),
@@ -338,9 +339,9 @@ class _BranchToCentreDistancePageState
                             icon: const Icon(Icons.alt_route_rounded),
                             label: const Text('View Route'),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF008A3D),
-                              side: const BorderSide(
-                                color: Color(0xFF008A3D),
+                              foregroundColor: AppColors.primary,
+                              side: BorderSide(
+                                color: AppColors.primary,
                               ),
                               minimumSize: Size(0, 52.h),
                               shape: RoundedRectangleBorder(
@@ -356,7 +357,7 @@ class _BranchToCentreDistancePageState
                             icon: const Icon(Icons.save_outlined),
                             label: const Text('Save'),
                             style: FilledButton.styleFrom(
-                              backgroundColor: const Color(0xFF008A3D),
+                              backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
                               minimumSize: Size(0, 52.h),
                               shape: RoundedRectangleBorder(
@@ -384,7 +385,7 @@ class _BranchToCentreDistancePageState
       'Saved',
       'Branch-to-centre distance of ${distance.toStringAsFixed(2)} km saved.',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: const Color(0xFF008A3D),
+      backgroundColor: AppColors.primary,
       colorText: Colors.white,
       margin: EdgeInsets.all(16.w),
       borderRadius: 8.r,
@@ -429,7 +430,7 @@ class _BranchToCentreDistancePageState
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF10472A),
+                    color: AppColors.primaryDarker,
                   ),
                 ),
               ),
@@ -516,7 +517,7 @@ class _BranchToCentreDistancePageState
     width: double.infinity,
     padding: EdgeInsets.all(18.w),
     decoration: BoxDecoration(
-      color: const Color(0xFF008A3D),
+      color: AppColors.primary,
       borderRadius: BorderRadius.circular(18.r),
     ),
     child: Row(

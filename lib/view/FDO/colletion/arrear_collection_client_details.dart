@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -117,9 +118,9 @@ class _ArrearCollectionClientDetailsState
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text('Collection details saved successfully!'),
-        backgroundColor: Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
       ),
     );
 
@@ -169,7 +170,7 @@ class _ArrearCollectionClientDetailsState
                 ),
                 child: Column(
                   children: [
-                    Image.asset('assets/images/sarvam_logo.png', height: 35.h, errorBuilder: (_, __, ___) => const Icon(Icons.account_balance, color: Color(0xFF008A3D), size: 32)),
+                    Image.asset('assets/images/sarvam_logo.png', height: 35.h, errorBuilder: (_, __, ___) => Icon(Icons.account_balance, color: AppColors.primary, size: 32)),
                     SizedBox(height: 6.h),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
@@ -191,7 +192,7 @@ class _ArrearCollectionClientDetailsState
                     Divider(height: 16.h, color: Colors.black26),
                     _receiptRow('EMI Collected', _amount(data['collectionAmount'] ?? 3300), isBold: true),
                     if (LoanAdvanceConfig.enabled)
-                      _receiptRow('Loan Advance', _amount(data['loanAdvance'] ?? 100), color: const Color(0xFF008A3D)),
+                      _receiptRow('Loan Advance', _amount(data['loanAdvance'] ?? 100), color: AppColors.primary),
                     Divider(height: 16.h, color: Colors.black),
                     _receiptRow(
                       'TOTAL',
@@ -224,8 +225,8 @@ class _ArrearCollectionClientDetailsState
                   OutlinedButton(
                     onPressed: () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF008A3D),
-                      side: const BorderSide(color: Color(0xFF008A3D)),
+                      foregroundColor: AppColors.primary,
+                      side: BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                     ),
                     child: const Text('Close'),
@@ -237,7 +238,7 @@ class _ArrearCollectionClientDetailsState
                       icon: const Icon(Icons.picture_as_pdf, size: 16),
                       label: Text('Download PDF', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w700)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF008A3D),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                       ),
@@ -396,7 +397,7 @@ class _ArrearCollectionClientDetailsState
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: Color(0xFF008A3D)),
+      borderSide: BorderSide(color: AppColors.primary),
     ),
   );
 
@@ -523,7 +524,7 @@ class _ArrearCollectionClientDetailsState
         style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
       ),
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.r),
@@ -585,7 +586,7 @@ class _ArrearCollectionClientDetailsState
       child: Scaffold(
         backgroundColor: const Color(0xFFF7FBF8),
         appBar: AppBar(
-          backgroundColor: const Color(0xFF008A3D),
+          backgroundColor: AppColors.primary,
           elevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
@@ -730,7 +731,7 @@ class _ArrearCollectionClientDetailsState
                                 fontSize: 15.sp,
                                 fontWeight: FontWeight.w800,
                                 color: _collectionStatus.toUpperCase() == 'APPROVED'
-                                    ? const Color(0xFF008A3D)
+                                    ? AppColors.primary
                                     : const Color(0xFFD97706),
                               ),
                             ),

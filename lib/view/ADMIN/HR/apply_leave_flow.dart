@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:io' as io;
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
@@ -52,10 +53,10 @@ class LeaveRequestDraft {
   }
 }
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _navy = Color(0xFF0F172A);
 const _muted = Color(0xFF64748B);
-const _lightGreen = Color(0xFFE8F5E9);
+final _lightGreen = AppColors.primaryTint;
 const _cream = Color(0xFFFFF8E1);
 // Brand yellow/amber accent — same shade used for the beach icon, the PL
 // chip, and the "Time" highlight word on the Apply Leave banner.
@@ -125,7 +126,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
+            colorScheme: ColorScheme.light(
               primary: _green,
               onPrimary: Colors.white,
             ),
@@ -236,7 +237,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
                   SizedBox(height: 10.h),
                   Obx(() {
                     if (_controller.isLoading.value) {
-                      return const Center(
+                      return Center(
                         child: CircularProgressIndicator(color: _green),
                       );
                     }
@@ -352,7 +353,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: _green, width: 1.4),
+                        borderSide: BorderSide(color: _green, width: 1.4),
                       ),
                     ),
                   ),
@@ -696,7 +697,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
           showDialog(
             context: context,
             barrierDismissible: false,
-            builder: (_) => const Center(
+            builder: (_) => Center(
               child: CircularProgressIndicator(color: _green),
             ),
           );
@@ -841,7 +842,7 @@ class _SelectLeaveDatesPageState extends State<SelectLeaveDatesPage> {
   void _apply() {
     if (_start == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Please select at least one date'),
           backgroundColor: _green,
         ),
@@ -1543,7 +1544,7 @@ class LeaveSubmittedPage extends StatelessWidget {
                       child: OutlinedButton(
                         onPressed: () => Get.until((route) => route.isFirst),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: _green, width: 1.4),
+                          side: BorderSide(color: _green, width: 1.4),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14.r),
                           ),

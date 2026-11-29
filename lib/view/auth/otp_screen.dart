@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/api.dart';
@@ -258,7 +259,7 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                               color: const Color(0xFFF4FAF7),
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(
-                                color: const Color(0xFFE8F5E9),
+                                color: AppColors.primaryTint,
                                 width: 1,
                               ),
                             ),
@@ -266,13 +267,13 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                               children: [
                                 Container(
                                   padding: EdgeInsets.all(10.w),
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFFE8F5E9),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryTint,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Icon(
                                     Icons.phone_android,
-                                    color: const Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                     size: 20.sp,
                                   ),
                                 ),
@@ -338,7 +339,7 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                                     style: TextStyle(
                                       fontSize: 22.sp,
                                       fontWeight: FontWeight.bold,
-                                      color: const Color(0xFF0D6842),
+                                      color: AppColors.primary,
                                     ),
                                     inputFormatters: [
                                       LengthLimitingTextInputFormatter(4),
@@ -401,8 +402,8 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                                       ),
                                       focusedBorder: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(12.r),
-                                        borderSide: const BorderSide(
-                                          color: Color(0xFF0D6842),
+                                        borderSide: BorderSide(
+                                          color: AppColors.primary,
                                           width: 1.5,
                                         ),
                                       ),
@@ -441,7 +442,7 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                                           '00:${_secondsRemaining.toString().padLeft(2, '0')}',
                                           style: TextStyle(
                                             fontSize: 14.sp,
-                                            color: const Color(0xFF0D6842),
+                                            color: AppColors.primary,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -453,7 +454,7 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                                         'Resend OTP',
                                         style: TextStyle(
                                           fontSize: 14.sp,
-                                          color: const Color(0xFF0D6842),
+                                          color: AppColors.primary,
                                           fontWeight: FontWeight.bold,
                                           decoration: TextDecoration.underline,
                                         ),
@@ -473,7 +474,7 @@ class _OtpScreenState extends State<OtpScreen> with CodeAutoFill {
                                   ? null
                                   : _handleVerifyOtp,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF0D6842),
+                                backgroundColor: AppColors.primary,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(27.r),
                                 ),

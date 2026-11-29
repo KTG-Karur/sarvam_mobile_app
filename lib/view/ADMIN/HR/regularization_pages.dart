@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -16,7 +17,7 @@ import 'package:sarvam/services/hr_api_service.dart';
 // duplicate checks, approval flow); the screens only mirror the obvious ones.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _navy = Color(0xFF0F172A);
 const _muted = Color(0xFF64748B);
 const _border = Color(0xFFE2E8F0);
@@ -35,7 +36,7 @@ extension RegularizationStatusX on RegularizationStatus {
 
   Color get fg => switch (this) {
         RegularizationStatus.pending => const Color(0xFFB45309),
-        RegularizationStatus.approved => const Color(0xFF0D6842),
+        RegularizationStatus.approved => AppColors.primary,
         RegularizationStatus.rejected => const Color(0xFFDC2626),
         RegularizationStatus.cancelled => const Color(0xFF64748B),
       };
@@ -320,7 +321,7 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _green))
+          ? Center(child: CircularProgressIndicator(color: _green))
           : GestureDetector(
               onTap: () => FocusScope.of(context).unfocus(),
               child: ListView(
@@ -693,7 +694,7 @@ class _MyRegularizationPageState extends State<MyRegularizationPage> {
   }
 
   Widget _body() {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: _green));
+    if (_loading) return Center(child: CircularProgressIndicator(color: _green));
 
     final items = _visible;
     if (_error != null && _items.isEmpty) {

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -230,7 +231,7 @@ class DisbursementApprovalController extends GetxController {
         action == 'APPROVE'
             ? '$totalCount loan(s) approved for disbursement. Branch Manager will perform the final disbursal.'
             : '$totalCount loan(s) rejected successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await fetchPending();

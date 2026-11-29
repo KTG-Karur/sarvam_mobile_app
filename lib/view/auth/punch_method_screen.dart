@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -180,11 +181,11 @@ class _PunchMethodScreenState extends State<PunchMethodScreen> {
               height: 64.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: success ? const Color(0xFFE8F5E9) : const Color(0xFFFEE2E2),
+                color: success ? AppColors.primaryTint : const Color(0xFFFEE2E2),
               ),
               child: Icon(
                 success ? Icons.check_circle_rounded : Icons.error_outline_rounded,
-                color: success ? const Color(0xFF0D6842) : const Color(0xFFDC2626),
+                color: success ? AppColors.primary : const Color(0xFFDC2626),
                 size: 36.sp,
               ),
             ),
@@ -221,7 +222,7 @@ class _PunchMethodScreenState extends State<PunchMethodScreen> {
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0D6842),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
                   ),
@@ -449,11 +450,11 @@ class _MethodCard extends StatelessWidget {
               Container(
                 width: 48.w,
                 height: 48.w,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE8F5E9),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryTint,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: const Color(0xFF0D6842), size: 26.sp),
+                child: Icon(icon, color: AppColors.primary, size: 26.sp),
               ),
               SizedBox(width: 14.w),
               Expanded(
@@ -485,8 +486,8 @@ class _MethodCard extends StatelessWidget {
                   ? SizedBox(
                       width: 20.w,
                       height: 20.w,
-                      child: const CircularProgressIndicator(
-                        color: Color(0xFF0D6842),
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
                         strokeWidth: 2,
                       ),
                     )

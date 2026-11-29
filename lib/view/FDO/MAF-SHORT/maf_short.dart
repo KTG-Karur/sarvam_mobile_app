@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,9 +20,9 @@ class MafShort extends StatefulWidget {
 }
 
 class _MafShortState extends State<MafShort> {
-  static const _primaryGreen = Color(0xFF00843D);
+  static final _primaryGreen = AppColors.primary;
   static const _darkGreen = Color(0xFF075E2E);
-  static const _headerGreen = Color(0xFF10472A);
+  static final _headerGreen = AppColors.primaryDarker;
   static const _bgLight = Color(0xFFF8FAFC);
   static const _bannerBg = Color(0xFFF0FDF4);
   static const _goldColor = Color(0xFFD97706);
@@ -483,7 +484,7 @@ class _MafShortState extends State<MafShort> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.r),
-              borderSide: const BorderSide(color: _primaryGreen, width: 1.5),
+              borderSide: BorderSide(color: _primaryGreen, width: 1.5),
             ),
           ),
         ),

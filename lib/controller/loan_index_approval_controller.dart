@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -277,7 +278,7 @@ class LoanIndexApprovalController extends GetxController {
       Get.snackbar(
         'Index Deleted',
         'Loan index released. Its loan(s) are available under Unindexed Loans again.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       final currentCenter = centerId.value;
@@ -392,7 +393,7 @@ class LoanIndexApprovalController extends GetxController {
       Get.snackbar(
         'Sent to Area Manager',
         'Loan index created and ${selectedLoanIds.length} loan(s) forwarded to Area Manager for approval.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
 

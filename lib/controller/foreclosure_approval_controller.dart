@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/constant/api.dart';
@@ -79,7 +80,7 @@ class ForeclosureApprovalController extends GetxController {
           'Approved',
           response.body?['message'] ?? 'Foreclosure approved successfully',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
         await fetchPendingForeclosures();

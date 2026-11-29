@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/page_access.dart';
 import 'package:sarvam/constant/roles.dart';
@@ -38,7 +39,7 @@ class BmHome extends StatefulWidget {
 
 class _BmHomeState extends State<BmHome>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
 
@@ -200,11 +201,11 @@ class _BmHomeState extends State<BmHome>
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.exit_to_app_rounded, color: const Color(0xFF0D6842), size: 22.sp),
+              child: Icon(Icons.exit_to_app_rounded, color: AppColors.primary, size: 22.sp),
             ),
             SizedBox(width: 10.w),
             Text(
@@ -229,7 +230,7 @@ class _BmHomeState extends State<BmHome>
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),
@@ -321,7 +322,7 @@ class _BmHomeState extends State<BmHome>
                         vertical: 2.h,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8F5E9),
+                        color: AppColors.primaryTint,
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Text(
@@ -359,7 +360,7 @@ class _BmHomeState extends State<BmHome>
                       ? SizedBox(
                           width: 22.sp,
                           height: 22.sp,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             color: _green,
                             strokeWidth: 2,
                           ),
@@ -415,7 +416,7 @@ class _BmHomeState extends State<BmHome>
     if (_ctrl.isTaskDetailsLoading.value && data.isEmpty) {
       return SizedBox(
         height: 300.h,
-        child: const Center(child: CircularProgressIndicator(color: _green)),
+        child: Center(child: CircularProgressIndicator(color: _green)),
       );
     }
 
@@ -732,8 +733,8 @@ class _BmHomeState extends State<BmHome>
         children: [
           Container(
             padding: EdgeInsets.all(6.w),
-            decoration: const BoxDecoration(
-              color: Color(0xFFE8F5E9),
+            decoration: BoxDecoration(
+              color: AppColors.primaryTint,
               shape: BoxShape.circle,
             ),
             child: Icon(m.icon, color: _green, size: 14.sp),
@@ -946,7 +947,7 @@ class _BmHomeState extends State<BmHome>
             child: Container(
               height: 8.h,
               width: double.infinity,
-              color: const Color(0xFFE8F5E9),
+              color: AppColors.primaryTint,
               child: FractionallySizedBox(
                 alignment: Alignment.centerLeft,
                 widthFactor: (par / 100).clamp(0.0, 1.0),
@@ -977,7 +978,7 @@ class _BmHomeState extends State<BmHome>
                 'No. of Centers',
                 _number(ops['numberOfCenters']),
                 _green,
-                const Color(0xFFE8F5E9),
+                AppColors.primaryTint,
               ),
               SizedBox(height: 8.h),
               _opsCard(
@@ -985,7 +986,7 @@ class _BmHomeState extends State<BmHome>
                 'Active Members',
                 _number(ops['activeMembers']),
                 _green,
-                const Color(0xFFE8F5E9),
+                AppColors.primaryTint,
               ),
             ],
           ),
@@ -999,7 +1000,7 @@ class _BmHomeState extends State<BmHome>
                 'Active (Total)',
                 _number(ops['activeClients']),
                 _green,
-                const Color(0xFFE8F5E9),
+                AppColors.primaryTint,
               ),
               SizedBox(height: 8.h),
               _opsCard(
@@ -1007,7 +1008,7 @@ class _BmHomeState extends State<BmHome>
                 'Disbmt Clients',
                 _number(ops['totalDisbursementMembers']),
                 _green,
-                const Color(0xFFE8F5E9),
+                AppColors.primaryTint,
               ),
             ],
           ),
@@ -1021,7 +1022,7 @@ class _BmHomeState extends State<BmHome>
                 'Active Clients',
                 _number(ops['activeClientsWithLoan']),
                 _green,
-                const Color(0xFFE8F5E9),
+                AppColors.primaryTint,
               ),
               SizedBox(height: 8.h),
               _opsCard(
@@ -1396,7 +1397,7 @@ class _BmHomeState extends State<BmHome>
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return SizedBox(
                   height: 200.h,
-                  child: const Center(
+                  child: Center(
                     child: CircularProgressIndicator(color: _green),
                   ),
                 );

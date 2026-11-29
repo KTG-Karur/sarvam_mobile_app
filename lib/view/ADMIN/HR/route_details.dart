@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'dart:async';
@@ -192,8 +193,8 @@ class _RouteDetailsState extends State<RouteDetails>
     with SingleTickerProviderStateMixin {
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
-  static const _greenAccent = Color(0xFF0D6842);
-  static const _greenLight = Color(0xFFE8F5E9);
+  static final _greenAccent = AppColors.primary;
+  static final _greenLight = AppColors.primaryTint;
   static const _amber = Color(0xFFF59E0B);
   static const _amberLight = Color(0xFFFEF3C7);
   static const _borderColor = Color(0xFFE2E8F0);

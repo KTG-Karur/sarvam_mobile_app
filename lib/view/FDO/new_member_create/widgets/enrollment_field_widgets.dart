@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +13,7 @@ extension SafeNumExt on num {
 
 /// Shared visual language for the Member Enrollment wizard — extracted from
 /// the original static mockup so every tab renders fields identically.
-const enrollmentGreen = Color(0xFF00843D);
+final enrollmentGreen = AppColors.primary;
 const enrollmentDarkText = Color(0xFF073E23);
 const enrollmentBorderColor = Color(0xFFB9E1C7);
 const enrollmentFieldFill = Color(0xFFF9FFFB);
@@ -433,7 +434,7 @@ class EnrollmentSelectField extends StatelessWidget {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.r),
-                        borderSide: const BorderSide(
+                        borderSide: BorderSide(
                           color: enrollmentGreen,
                           width: 1.5,
                         ),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -339,7 +340,7 @@ mixin EnrollmentDraftMixin on GetxController {
         Get.snackbar(
           'Draft Saved',
           'Your progress has been saved as a draft.',
-          backgroundColor: const Color(0xFF008A3D),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
       }
@@ -609,7 +610,7 @@ mixin EnrollmentDraftMixin on GetxController {
       Get.snackbar(
         'Draft Restored',
         'A saved draft for this mobile number was restored.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     } catch (e) {

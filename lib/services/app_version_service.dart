@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -78,9 +79,9 @@ class AppVersionService {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.system_update, color: Color(0xFF0D6842)),
+              Icon(Icons.system_update, color: AppColors.primary),
               SizedBox(width: 8),
               Text('Update Required'),
             ],
@@ -96,7 +97,7 @@ class AppVersionService {
               ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0D6842),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
               ),
               onPressed: () => _openUpdateUrl(storeUrl),

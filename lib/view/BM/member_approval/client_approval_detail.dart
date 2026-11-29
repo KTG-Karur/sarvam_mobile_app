@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ import 'package:sarvam/view/BM/member_approval/widgets/doc_type_labels.dart';
 import 'package:sarvam/view/BM/member_approval/widgets/member_approval_dialog.dart';
 import 'package:sarvam/view/BM/member_approval/widgets/signed_doc_thumbnail.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _muted = Color(0xFF64748B);
 const _border = Color(0xFFE2E8F0);
 
@@ -152,7 +153,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
               padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
               child: Row(
                 children: [
-                  const Icon(Icons.location_on, color: _green, size: 18),
+                  Icon(Icons.location_on, color: _green, size: 18),
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
@@ -364,7 +365,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
       // the reviewer back to the top of a (sometimes 20+ document) list
       // every single time they act on one document.
       if (controller.isLoadingDetail.value && detail == null) {
-        return const Center(child: CircularProgressIndicator(color: _green));
+        return Center(child: CircularProgressIndicator(color: _green));
       }
       if (detail == null) {
         return const Center(child: Text('Client not found.'));
@@ -649,7 +650,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                       ),
                       if (submitting) ...[
                         const SizedBox(height: 10),
-                        const CircularProgressIndicator(color: _green),
+                        CircularProgressIndicator(color: _green),
                       ],
                     ],
                   );
@@ -713,7 +714,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                     ),
                     if (submitting) ...[
                       const SizedBox(height: 10),
-                      const CircularProgressIndicator(color: _green),
+                      CircularProgressIndicator(color: _green),
                     ],
                   ],
                 );
@@ -832,7 +833,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
           spacing: 8,
           runSpacing: 6,
           children: [
-            _chip('${passed.length} Passed', _green, const Color(0xFFE8F5E9)),
+            _chip('${passed.length} Passed', _green, AppColors.primaryTint),
             if (failingBlockers.isNotEmpty)
               _chip(
                 '${failingBlockers.length} Blocker${failingBlockers.length == 1 ? '' : 's'}',
@@ -944,14 +945,14 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
       _ => 'Pending',
     };
     final color = switch (decision) {
-      'VERIFIED' => const Color(0xFF0D6842),
+      'VERIFIED' => AppColors.primary,
       'RETAKE_REQUIRED' => const Color(0xFFB45309),
       'DELETED' => const Color(0xFFDC2626),
       'REJECTED' => const Color(0xFFDC2626),
       _ => const Color(0xFF64748B),
     };
     final bg = switch (decision) {
-      'VERIFIED' => const Color(0xFFE8F5E9),
+      'VERIFIED' => AppColors.primaryTint,
       'RETAKE_REQUIRED' => const Color(0xFFFEF3C7),
       'DELETED' => const Color(0xFFFEE2E2),
       'REJECTED' => const Color(0xFFFEE2E2),
@@ -1145,7 +1146,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                                   color: const Color(0xFFBBE5CE),
                                 ),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
@@ -1245,7 +1246,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: _green),
+                    borderSide: BorderSide(color: _green),
                   ),
                 ),
               ),
@@ -1265,7 +1266,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                             ? null
                             : () => _actOnDoc(docId, 'VERIFIED'),
                         icon: isVerifyLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 14,
                                 height: 14,
                                 child: CircularProgressIndicator(
@@ -1275,7 +1276,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                               )
                             : const Icon(Icons.check_circle_outline_rounded, size: 15),
                         style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFFE8F5E9),
+                          backgroundColor: AppColors.primaryTint,
                           foregroundColor: _green,
                           side: const BorderSide(color: Color(0xFFA7F3D0)),
                           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -1463,7 +1464,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
     final isRejected = activeIndex == -1;
 
     final badgeBg = isApproved
-        ? const Color(0xFFE8F5E9)
+        ? AppColors.primaryTint
         : (isRejected ? const Color(0xFFFEE2E2) : const Color(0xFFFEF3C7));
     final badgeFg = isApproved
         ? _green
@@ -1498,7 +1499,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
                   color: _green.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.account_tree_outlined, size: 16, color: _green),
+                child: Icon(Icons.account_tree_outlined, size: 16, color: _green),
               ),
               const SizedBox(width: 8),
               const Expanded(
@@ -1669,7 +1670,7 @@ class _ClientApprovalDetailState extends State<ClientApprovalDetail> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.check_circle_outline, size: 14, color: _green),
+                    Icon(Icons.check_circle_outline, size: 14, color: _green),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(

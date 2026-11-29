@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/orientation_controller.dart';
@@ -27,7 +28,7 @@ class FloatingRotateButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(28.0),
           ),
-          color: const Color(0xFF0D6842), // Sarvam primary color theme
+          color: AppColors.primary, // Sarvam primary color theme
           child: InkWell(
             borderRadius: BorderRadius.circular(28.0),
             onTap: () => controller.toggleOrientation(),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'dart:async';
@@ -50,7 +51,7 @@ class _FullRouteMapState extends State<FullRouteMap>
     with TickerProviderStateMixin {
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
-  static const _greenAccent = Color(0xFF0D6842);
+  static final _greenAccent = AppColors.primary;
   static const _amber = Color(0xFFF59E0B);
   static const _slateGrey = Color(0xFF64748B);
   static const _outRed = Color(0xFFE5202E);

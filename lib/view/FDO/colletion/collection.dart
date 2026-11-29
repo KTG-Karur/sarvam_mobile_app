@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -401,7 +402,7 @@ class _CollectionState extends State<Collection> {
                                 ? null
                                 : () => offlineService.syncAllPendingCollections(),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF008A3D),
+                              backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
                               shape: RoundedRectangleBorder(
@@ -669,8 +670,8 @@ class _CollectionOption extends StatelessWidget {
                 Container(
                   width: 56.w,
                   height: 56.w,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFE8F5E9),
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryTint,
                     shape: BoxShape.circle,
                   ),
                   child: icon,

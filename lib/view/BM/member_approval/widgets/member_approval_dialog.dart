@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 enum MemberApprovalActionType {
@@ -29,7 +30,7 @@ Future<bool> showMemberApprovalDialog(
   switch (actionType) {
     case MemberApprovalActionType.approve:
     case MemberApprovalActionType.verifyDoc:
-      primaryColor = const Color(0xFF0D6842);
+      primaryColor = AppColors.primary;
       bgLight = const Color(0xFFF0FAF4);
       borderColor = const Color(0xFFBFE5CC);
       headerIcon = Icons.verified_user_rounded;

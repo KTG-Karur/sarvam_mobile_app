@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -11,7 +12,7 @@ import 'package:sarvam/services/hr_api_service.dart';
 // a policy opens the file through a short-lived signed link.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _navy = Color(0xFF0F172A);
 const _muted = Color(0xFF64748B);
 const _border = Color(0xFFE2E8F0);
@@ -236,7 +237,7 @@ class _CompanyPoliciesPageState extends State<CompanyPoliciesPage> {
   }
 
   Widget _body() {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: _green));
+    if (_loading) return Center(child: CircularProgressIndicator(color: _green));
     if (_error != null && _items.isEmpty) return _message(Icons.cloud_off_rounded, _error!);
     final items = _visible;
     if (items.isEmpty) {
@@ -322,7 +323,7 @@ class _CompanyPoliciesPageState extends State<CompanyPoliciesPage> {
               ),
               SizedBox(width: 8.w),
               opening
-                  ? SizedBox(width: 20.w, height: 20.w, child: const CircularProgressIndicator(strokeWidth: 2.2, color: _green))
+                  ? SizedBox(width: 20.w, height: 20.w, child: CircularProgressIndicator(strokeWidth: 2.2, color: _green))
                   : Icon(Icons.open_in_new_rounded, size: 20.sp, color: _green),
             ],
           ),

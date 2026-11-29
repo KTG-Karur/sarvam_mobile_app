@@ -94,7 +94,7 @@ class ReviewSubmitStep extends StatelessWidget {
             icon: Icons.warning_amber_rounded,
             children: [
               if (controller.isLoadingLoans.value)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
                   child: Center(child: CircularProgressIndicator(color: enrollmentGreen)),
                 )

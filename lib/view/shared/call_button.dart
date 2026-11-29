@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,14 +35,14 @@ Future<void> makePhoneCall(String phoneNumber) async {
 
 class CallButton extends StatelessWidget {
   final String phoneNumber;
-  final Color color;
+  final Color? color;
   final double? size;
   final EdgeInsets? padding;
 
   const CallButton({
     super.key,
     required this.phoneNumber,
-    this.color = const Color(0xFF008A3D),
+    this.color,
     this.size,
     this.padding,
   });
@@ -55,13 +56,13 @@ class CallButton extends StatelessWidget {
       child: Container(
         padding: padding ?? EdgeInsets.all(6.w),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
+          color: (color ?? AppColors.primary).withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
         child: Icon(
           Icons.call,
           size: size ?? 18.sp,
-          color: color,
+          color: color ?? AppColors.primary,
         ),
       ),
     );

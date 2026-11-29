@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/services/enrollment_api_service.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -54,7 +55,7 @@ class CrifOriginalReportPage extends StatefulWidget {
 }
 
 class _CrifOriginalReportPageState extends State<CrifOriginalReportPage> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _muted = Color(0xFF64748B);
 
   bool _loading = true;
@@ -140,7 +141,7 @@ class _CrifOriginalReportPageState extends State<CrifOriginalReportPage> {
 
   Widget _body() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _green));
+      return Center(child: CircularProgressIndicator(color: _green));
     }
     if (_noOriginal) {
       return const Center(
@@ -189,7 +190,7 @@ class _CrifOriginalReportPageState extends State<CrifOriginalReportPage> {
       children: [
         WebViewWidget(controller: web),
         if (_rendering)
-          const Center(child: CircularProgressIndicator(color: _green)),
+          Center(child: CircularProgressIndicator(color: _green)),
       ],
     );
   }

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -212,7 +213,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: const Color(0xFF0C5F34),
+        backgroundColor: AppColors.primaryDark,
         onPressed: _showAddCoApplicantDialog,
         icon: const Icon(Icons.add, color: Colors.white),
         label: Text(
@@ -243,7 +244,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
               ),
               child: Icon(
                 Icons.arrow_back,
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
                 size: 20.sp,
               ),
             ),
@@ -260,7 +261,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                   ),
                   child: Icon(
                     Icons.groups_outlined,
-                    color: const Color(0xFF0C5F34),
+                    color: AppColors.primaryDark,
                     size: 22.sp,
                   ),
                 ),
@@ -274,7 +275,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0C5F34),
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       Text(
@@ -374,12 +375,12 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
     };
 
     final statusColors = {
-      'All': const Color(0xFF0C5F34),
+      'All': AppColors.primaryDark,
       'Branch Manager': Colors.blue.shade700,
       'Area Manager': Colors.purple.shade700,
       'Quality Check': Colors.orange.shade800,
       'Admin Approval': Colors.teal.shade700,
-      'Active': const Color(0xFF0D6842),
+      'Active': AppColors.primary,
     };
 
     return SizedBox(
@@ -391,7 +392,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
           final status = entry.key;
           final count = entry.value;
           final isSelected = _selectedStatusFilter == status;
-          final color = statusColors[status] ?? const Color(0xFF0C5F34);
+          final color = statusColors[status] ?? AppColors.primaryDark;
 
           return GestureDetector(
             onTap: () {
@@ -479,8 +480,8 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
         badgeBg = Colors.teal.shade50;
         break;
       default: // Active
-        badgeColor = const Color(0xFF0D6842);
-        badgeBg = const Color(0xFFE8F5E9);
+        badgeColor = AppColors.primary;
+        badgeBg = AppColors.primaryTint;
     }
 
     return Container(
@@ -517,7 +518,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF0C5F34),
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       Container(
@@ -600,7 +601,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
               style: TextStyle(
                 fontSize: 10.sp,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
               ),
             ),
           ],
@@ -611,7 +612,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
           child: LinearProgressIndicator(
             value: step / 5.0,
             backgroundColor: const Color(0xFFE5F7EA),
-            color: const Color(0xFF0C5F34),
+            color: AppColors.primaryDark,
             minHeight: 5.h,
           ),
         ),
@@ -699,7 +700,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                             style: TextStyle(
                               fontSize: 15.sp,
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xFF0C5F34),
+                              color: AppColors.primaryDark,
                             ),
                           ),
                         ],
@@ -824,7 +825,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                             Expanded(
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0C5F34),
+                                  backgroundColor: AppColors.primaryDark,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12.r),
@@ -851,7 +852,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                         ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFE5F7EA),
-                            foregroundColor: const Color(0xFF0C5F34),
+                            foregroundColor: AppColors.primaryDark,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12.r),
@@ -901,8 +902,8 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
         IconData icon;
 
         if (isCompleted) {
-          circleColor = const Color(0xFF0C5F34);
-          textColor = const Color(0xFF0C5F34);
+          circleColor = AppColors.primaryDark;
+          textColor = AppColors.primaryDark;
           icon = Icons.check;
         } else if (isCurrent) {
           circleColor = Colors.orange.shade800;
@@ -942,7 +943,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                     width: 2.w,
                     height: 26.h,
                     color: isCompleted
-                        ? const Color(0xFF0C5F34)
+                        ? AppColors.primaryDark
                         : const Color(0xFFE2E8F0),
                   ),
               ],
@@ -1014,7 +1015,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
         content: Text(
           'Stage approved successfully! Current Stage: ${app.status}',
         ),
-        backgroundColor: const Color(0xFF0C5F34),
+        backgroundColor: AppColors.primaryDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.r),
@@ -1325,7 +1326,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0C5F34),
+                    backgroundColor: AppColors.primaryDark,
                   ),
                   child: const Text(
                     'Create',
@@ -1365,7 +1366,7 @@ class _CoApplicantMangementState extends State<CoApplicantMangement> {
                         content: const Text(
                           'New Co-applicant application initiated successfully!',
                         ),
-                        backgroundColor: const Color(0xFF0C5F34),
+                        backgroundColor: AppColors.primaryDark,
                         behavior: SnackBarBehavior.floating,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.r),

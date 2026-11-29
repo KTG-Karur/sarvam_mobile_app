@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -5,7 +6,7 @@ import 'package:sarvam/services/api_client.dart';
 import 'package:sarvam/services/grt_api_service.dart';
 import 'package:sarvam/services/member_individual_api_service.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -94,7 +95,7 @@ class _GrtSessionCreateDialogState extends State<GrtSessionCreateDialog> {
       );
 
       final sessionId = res['id']?.toString() ?? res['sessionId']?.toString();
-      Get.snackbar('Created', 'GRT Session created successfully.', backgroundColor: const Color(0xFF00843D), colorText: Colors.white);
+      Get.snackbar('Created', 'GRT Session created successfully.', backgroundColor: AppColors.primary, colorText: Colors.white);
       if (mounted) Navigator.pop(context, sessionId);
     } catch (e) {
       Get.snackbar('Error', 'Failed to create GRT session: $e', backgroundColor: Colors.redAccent, colorText: Colors.white);
@@ -112,7 +113,7 @@ class _GrtSessionCreateDialogState extends State<GrtSessionCreateDialog> {
         padding: EdgeInsets.all(16.w),
         constraints: BoxConstraints(maxHeight: 0.85.sh),
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: _green))
+            ? Center(child: CircularProgressIndicator(color: _green))
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,

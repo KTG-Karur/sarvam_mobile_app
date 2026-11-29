@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -27,7 +28,7 @@ class ClientCollectionDetailsPage extends StatelessWidget {
 
   final Map<String, dynamic> client;
 
-  static const _green = Color(0xFF008A3D);
+  static final _green = AppColors.primary;
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +192,7 @@ class ClientCollectionDetailsPage extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFF10472A),
+                                  color: AppColors.primaryDarker,
                                 ),
                               ),
                               if (mobileNumber.isNotEmpty &&
@@ -226,7 +227,7 @@ class ClientCollectionDetailsPage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF10472A),
+                  color: AppColors.primaryDarker,
                 ),
               ),
               SizedBox(height: 12.h),
@@ -282,7 +283,7 @@ class ClientCollectionDetailsPage extends StatelessWidget {
             fontWeight: FontWeight.w800,
             color: field.highlighted
                 ? const Color(0xFFC66A00)
-                : const Color(0xFF10472A),
+                : AppColors.primaryDarker,
           ),
         ),
       ],
@@ -485,7 +486,7 @@ class _ClientCollectionEditPanelState extends State<ClientCollectionEditPanel> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
         SizedBox(height: 12.h),
@@ -537,7 +538,7 @@ class _ClientCollectionEditPanelState extends State<ClientCollectionEditPanel> {
             icon: const Icon(Icons.save_outlined),
             label: const Text('Save Collection Entry'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF008A3D),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9.r),
@@ -589,7 +590,7 @@ class _ClientCollectionEditPanelState extends State<ClientCollectionEditPanel> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: Color(0xFF008A3D), width: 1.5),
+      borderSide: BorderSide(color: AppColors.primary, width: 1.5),
     ),
   );
 }
@@ -824,7 +825,7 @@ class _DemandCollectionState extends State<DemandCollection> {
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -853,7 +854,7 @@ class _DemandCollectionState extends State<DemandCollection> {
       body: SafeArea(
         top: false,
         child: RefreshIndicator(
-          color: const Color(0xFF008A3D),
+          color: AppColors.primary,
           onRefresh: () async {
             await _loadEligibleCenters();
             if (_center != null && _center!.isNotEmpty) {
@@ -884,9 +885,9 @@ class _DemandCollectionState extends State<DemandCollection> {
                   if (isLoading) {
                     return Padding(
                       padding: EdgeInsets.all(30.w),
-                      child: const Center(
+                      child: Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF008A3D),
+                          color: AppColors.primary,
                         ),
                       ),
                     );
@@ -918,7 +919,7 @@ class _DemandCollectionState extends State<DemandCollection> {
               ),
               child: Icon(
                 Icons.receipt_long_outlined,
-                color: const Color(0xFF008A3D),
+                color: AppColors.primary,
                 size: 18.sp,
               ),
             ),
@@ -932,7 +933,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF10472A),
+                      color: AppColors.primaryDarker,
                     ),
                   ),
                   Text(
@@ -994,8 +995,8 @@ class _DemandCollectionState extends State<DemandCollection> {
         Obx(() {
           final centers = _liveCollectionController.eligibleCenters;
           if (_liveCollectionController.isLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xFF008A3D)),
+            return Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
             );
           }
           final dropdownItems = centers.map((c) {
@@ -1072,7 +1073,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                 style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF008A3D),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor: const Color(0xFFA7D1B8),
                 shape: RoundedRectangleBorder(
@@ -1114,7 +1115,7 @@ class _DemandCollectionState extends State<DemandCollection> {
           ),
           child: Icon(
             _loaded ? Icons.check_circle_outline : Icons.receipt_long_outlined,
-            color: const Color(0xFF008A3D),
+            color: AppColors.primary,
             size: 30.sp,
           ),
         ),
@@ -1124,7 +1125,7 @@ class _DemandCollectionState extends State<DemandCollection> {
           style: TextStyle(
             fontSize: 15.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
         SizedBox(height: 6.h),
@@ -1236,14 +1237,14 @@ class _DemandCollectionState extends State<DemandCollection> {
               'Total Clients',
               '$totalClients',
               Icons.people_outline,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
             SizedBox(width: 8.w),
             _summaryMetricCard(
               'Total Demand',
               '₹${totalDemand.toStringAsFixed(2)}',
               Icons.currency_rupee,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
           ],
         ),
@@ -1254,14 +1255,14 @@ class _DemandCollectionState extends State<DemandCollection> {
               'Collected',
               '₹${collectedSum.toStringAsFixed(2)}',
               Icons.check_circle_outline,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
             SizedBox(width: 8.w),
             _summaryMetricCard(
               'Collection %',
               '${collectionPercent.toStringAsFixed(1)}%',
               Icons.trending_up_rounded,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
           ],
         ),
@@ -1290,14 +1291,14 @@ class _DemandCollectionState extends State<DemandCollection> {
               'Cur. Demand Principal',
               '₹${curDemandPrincipal.toStringAsFixed(2)}',
               Icons.account_balance_wallet_outlined,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
             SizedBox(width: 8.w),
             _summaryMetricCard(
               'Cur. Demand Interest',
               '₹${curDemandInterest.toStringAsFixed(2)}',
               Icons.percent_outlined,
-              const Color(0xFF008A3D),
+              AppColors.primary,
             ),
           ],
         ),
@@ -1344,7 +1345,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                 children: [
                   Checkbox(
                     value: allSelected,
-                    activeColor: const Color(0xFF008A3D),
+                    activeColor: AppColors.primary,
                     onChanged: list.isEmpty
                         ? null
                         : (value) => setState(() {
@@ -1360,7 +1361,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF10472A),
+                      color: AppColors.primaryDarker,
                     ),
                   ),
                 ],
@@ -1376,7 +1377,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF10472A),
+                  color: AppColors.primaryDarker,
                 ),
               ),
             ),
@@ -1426,7 +1427,7 @@ class _DemandCollectionState extends State<DemandCollection> {
           scale: 0.75,
           child: Switch(
             value: value,
-            activeThumbColor: const Color(0xFF008A3D),
+            activeThumbColor: AppColors.primary,
             onChanged: onChanged,
           ),
         ),
@@ -1647,7 +1648,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                     // if a stale `selected` flag slipped through — mirrors
                     // the web's `disabled={item.remainingDue === 0}`.
                     value: isFullyCollected ? false : selected,
-                    activeColor: const Color(0xFF008A3D),
+                    activeColor: AppColors.primary,
                     onChanged: isFullyCollected
                         ? null
                         : (value) => onSelected(value ?? false),
@@ -1663,7 +1664,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF10472A),
+                                color: AppColors.primaryDarker,
                               ),
                             ),
                             if (mobile.isNotEmpty) ...[
@@ -1793,7 +1794,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                             fontWeight: FontWeight.w700,
                             color: isFullyCollected
                                 ? const Color(0xFF64748B)
-                                : const Color(0xFF10472A),
+                                : AppColors.primaryDarker,
                           ),
                           decoration: InputDecoration(
                             isDense: true,
@@ -1809,7 +1810,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8.r),
-                              borderSide: const BorderSide(color: Color(0xFF008A3D), width: 1.5),
+                              borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                             ),
                           ),
                           onChanged: (val) {
@@ -1844,7 +1845,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF10472A),
+                            color: AppColors.primaryDarker,
                           ),
                           decoration: InputDecoration(
                             isDense: true,
@@ -1858,7 +1859,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8.r),
-                              borderSide: const BorderSide(color: Color(0xFF008A3D), width: 1.5),
+                              borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                             ),
                           ),
                           onChanged: (val) {
@@ -1884,21 +1885,21 @@ class _DemandCollectionState extends State<DemandCollection> {
                       Icon(
                         Icons.visibility_outlined,
                         size: 16.sp,
-                        color: const Color(0xFF008A3D),
+                        color: AppColors.primary,
                       ),
                       SizedBox(width: 5.w),
                       Text(
                         'View client details',
                         style: TextStyle(
                           fontSize: 11.sp,
-                          color: const Color(0xFF008A3D),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       Icon(
                         Icons.chevron_right_rounded,
                         size: 18.sp,
-                        color: const Color(0xFF008A3D),
+                        color: AppColors.primary,
                       ),
                     ],
                   ),
@@ -2003,7 +2004,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF008A3D),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor: const Color(0xFFA7D1B8),
                 shape: RoundedRectangleBorder(
@@ -2092,7 +2093,7 @@ class _DemandCollectionState extends State<DemandCollection> {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF10472A),
+                      color: AppColors.primaryDarker,
                     ),
                   ),
                 ],
@@ -2120,7 +2121,7 @@ class _DemandCollectionState extends State<DemandCollection> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: isBold ? FontWeight.w800 : FontWeight.w600,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
       ],

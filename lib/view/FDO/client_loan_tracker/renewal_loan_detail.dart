@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -41,7 +42,7 @@ class RenewalLoanDetail extends StatefulWidget {
 }
 
 class _RenewalLoanDetailState extends State<RenewalLoanDetail> {
-  static const _green = Color(0xFF0C5F34);
+  static final _green = AppColors.primaryDark;
   static const _ink = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
 
@@ -497,7 +498,7 @@ class _RenewalLoanDetailState extends State<RenewalLoanDetail> {
                 label: const Text('Change Product'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _green,
-                  side: const BorderSide(color: _green),
+                  side: BorderSide(color: _green),
                   visualDensity: VisualDensity.compact,
                 ),
               ),
@@ -632,7 +633,7 @@ class _RenewalLoanDetailState extends State<RenewalLoanDetail> {
     final working = _reviewingDocId == _s(doc['id'], '');
     final disabled = _busy || _reviewingDocId != null;
     if (working) {
-      return const SizedBox(
+      return SizedBox(
         height: 30,
         child: Align(
           alignment: Alignment.centerLeft,
@@ -1011,7 +1012,7 @@ class _RenewalLoanDetailState extends State<RenewalLoanDetail> {
 
   Widget _body() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _green));
+      return Center(child: CircularProgressIndicator(color: _green));
     }
     if (_error != null) {
       return Center(
@@ -1213,7 +1214,7 @@ class _ProductSheet extends StatefulWidget {
 }
 
 class _ProductSheetState extends State<_ProductSheet> {
-  static const _green = Color(0xFF0C5F34);
+  static final _green = AppColors.primaryDark;
 
   bool _loading = true;
   String? _error;
@@ -1287,7 +1288,7 @@ class _ProductSheetState extends State<_ProductSheet> {
             const SizedBox(height: 10),
             Flexible(
               child: _loading
-                  ? const Padding(
+                  ? Padding(
                       padding: EdgeInsets.all(24),
                       child: Center(
                         child: CircularProgressIndicator(color: _green),

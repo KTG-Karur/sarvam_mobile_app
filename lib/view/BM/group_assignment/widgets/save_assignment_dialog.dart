@@ -1,6 +1,7 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
-const Color _dialogGreen = Color(0xFF0D6842);
+final Color _dialogGreen = AppColors.primary;
 const Color _dialogDarkText = Color(0xFF064524);
 const Color _dialogBgLight = Color(0xFFF2F9F5);
 const Color _dialogBorderColor = Color(0xFFCBE8D5);
@@ -42,7 +43,7 @@ Future<bool> showSaveAssignmentsDialog(
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: _dialogBorderColor, width: 1.2),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.assignment_turned_in_rounded,
                     color: _dialogGreen,
                     size: 24,
@@ -75,7 +76,7 @@ Future<bool> showSaveAssignmentsDialog(
                           ),
                           child: Text(
                             '$count Member${count > 1 ? 's' : ''} Selected',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: _dialogGreen,
@@ -115,7 +116,7 @@ Future<bool> showSaveAssignmentsDialog(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Row(
+                  Row(
                     children: [
                       Icon(
                         Icons.info_outline_rounded,
@@ -146,7 +147,7 @@ Future<bool> showSaveAssignmentsDialog(
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.only(top: 2, right: 6),
                                 child: Icon(
                                   Icons.check_circle_rounded,

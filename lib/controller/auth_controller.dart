@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:io' as io;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class AuthController extends GetxController {
               ? 'OTP sent to registered mobile. (Dev OTP: $devOtp)'
               : 'OTP has been sent to your registered mobile number.',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
           duration: const Duration(seconds: 4),
         );
@@ -303,7 +304,7 @@ class AuthController extends GetxController {
             'MPIN Required',
             'MPIN is not set. Redirecting to set a 4-digit MPIN...',
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: const Color(0xFF008A3D),
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
             duration: const Duration(seconds: 2),
           );
@@ -321,7 +322,7 @@ class AuthController extends GetxController {
             'Credentials Verified',
             'Please enter your 4-digit MPIN to complete login.',
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: const Color(0xFF008A3D),
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
             duration: const Duration(seconds: 2),
           );
@@ -458,7 +459,7 @@ class AuthController extends GetxController {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               elevation: 0,
             ),
@@ -496,7 +497,7 @@ class AuthController extends GetxController {
           'Request Submitted',
           body['message']?.toString() ?? 'Device access request submitted. Please wait for Admin approval.',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
           duration: const Duration(seconds: 4),
         );
@@ -784,7 +785,7 @@ class AuthController extends GetxController {
           'Request Pending',
           errorMsg,
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
       } else {
@@ -895,7 +896,7 @@ class AuthController extends GetxController {
           body['message']?.toString() ??
               'Your face re-registration request was sent. Please wait for Admin approval.',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
           duration: const Duration(seconds: 4),
         );

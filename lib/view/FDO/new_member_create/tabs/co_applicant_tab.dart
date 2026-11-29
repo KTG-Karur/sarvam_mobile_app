@@ -115,7 +115,7 @@ class CoApplicantTab extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.info_outline, size: 17, color: enrollmentGreen),
+                Icon(Icons.info_outline, size: 17, color: enrollmentGreen),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -219,7 +219,7 @@ class CoApplicantTab extends StatelessWidget {
           errorText: controller.caPancardNoError.value,
           suffixIcon: IconButton(
             tooltip: 'Scan Co-Applicant PAN Card',
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             onPressed: () => _showScanDialog(
               context,
               'Co-Applicant PAN Card',
@@ -240,7 +240,7 @@ class CoApplicantTab extends StatelessWidget {
           errorText: controller.caVoterIdNoError.value,
           suffixIcon: IconButton(
             tooltip: 'Scan Co-Applicant Voter ID',
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             onPressed: () => _showScanDialog(
               context,
               'Co-Applicant Voter ID',
@@ -262,7 +262,7 @@ class CoApplicantTab extends StatelessWidget {
           errorText: controller.caOtherIdNoError.value,
           suffixIcon: IconButton(
             tooltip: 'Scan Co-Applicant Aadhaar Card',
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             onPressed: () => _showScanDialog(
               context,
               'Co-Applicant Aadhaar Card',
@@ -293,7 +293,7 @@ void _showScanDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       title: Row(
         children: [
-          const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+          Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -331,7 +331,7 @@ void _showScanDialog(
               const SizedBox(width: 8),
               Expanded(
                 child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: const BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
+                  style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
                   icon: const Icon(Icons.photo_library_outlined, size: 18),
                   label: const Text('Gallery'),
                   onPressed: () async {

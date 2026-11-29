@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -617,7 +618,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0D6842),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
@@ -694,7 +695,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                   Icon(
                     Icons.crop_free_rounded,
                     size: 18.sp,
-                    color: const Color(0xFF0D6842),
+                    color: AppColors.primary,
                   ),
                   SizedBox(width: 6.w),
                   Text(
@@ -702,7 +703,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF0D6842),
+                      color: AppColors.primary,
                     ),
                   ),
                 ],
@@ -718,7 +719,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF0D6842),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -739,7 +740,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                 child: ElevatedButton(
                   onPressed: _startTraining,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0D6842),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -768,7 +769,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
       padding: EdgeInsets.only(bottom: 10.h),
       child: Row(
         children: [
-          Icon(icon, size: 18.sp, color: const Color(0xFF0D6842)),
+          Icon(icon, size: 18.sp, color: AppColors.primary),
           SizedBox(width: 12.w),
           Expanded(
             child: Text(
@@ -940,7 +941,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                               decoration: BoxDecoration(
                                 color: _faceDetected
-                                    ? const Color(0xFF0D6842).withValues(alpha: 0.95)
+                                    ? AppColors.primary.withValues(alpha: 0.95)
                                     : _statusInstructionMessage.contains('far') ||
                                             _statusInstructionMessage.contains('close') ||
                                             _statusInstructionMessage.contains('eyes') ||
@@ -1199,7 +1200,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0D6842),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Row(
@@ -1260,8 +1261,8 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
 
               // Buttons: Confirm & Save vs Retake
               if (_isUploading)
-                const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF0D6842)),
+                Center(
+                  child: CircularProgressIndicator(color: AppColors.primary),
                 )
               else
                 Column(
@@ -1272,7 +1273,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                       child: ElevatedButton(
                         onPressed: _confirmAndUploadBiometric,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0D6842),
+                          backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
                           ),
@@ -1295,7 +1296,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                       child: OutlinedButton(
                         onPressed: _resetAndRetry,
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Color(0xFF0D6842), width: 1.5),
+                          side: BorderSide(color: AppColors.primary, width: 1.5),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
                           ),
@@ -1303,7 +1304,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                         child: Text(
                           'Retake Photo',
                           style: TextStyle(
-                            color: const Color(0xFF0D6842),
+                            color: AppColors.primary,
                             fontSize: 15.sp,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1327,7 +1328,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
         children: [
           Icon(
             passed ? Icons.check_circle : Icons.cancel,
-            color: passed ? const Color(0xFF0D6842) : Colors.red,
+            color: passed ? AppColors.primary : Colors.red,
             size: 18.sp,
           ),
           SizedBox(width: 10.w),
@@ -1419,7 +1420,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                 child: ElevatedButton(
                   onPressed: _onContinue,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0D6842),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -1444,7 +1445,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                 child: Text(
                   'Go to MPIN Login',
                   style: TextStyle(
-                    color: const Color(0xFF0D6842),
+                    color: AppColors.primary,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1530,7 +1531,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                 child: ElevatedButton(
                   onPressed: _resetAndRetry,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0D6842),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -1556,7 +1557,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                 child: OutlinedButton(
                   onPressed: _goToMpinLogin,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF0D6842), width: 1.5),
+                    side: BorderSide(color: AppColors.primary, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -1564,7 +1565,7 @@ class _FaceTrainingScreenState extends State<FaceTrainingScreen>
                   child: Text(
                     'Cancel',
                     style: TextStyle(
-                      color: const Color(0xFF0D6842),
+                      color: AppColors.primary,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                     ),

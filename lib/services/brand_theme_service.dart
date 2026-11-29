@@ -22,6 +22,10 @@ class BrandThemeService extends GetxService {
 
   final Rx<BrandTheme> theme = BrandTheme.defaults.obs;
 
+  /// Network URL for the company logo-icon, with updatedAt as cache-buster.
+  String get logoUrl =>
+      '${Api.baseUrl}/api/branding/asset/logo-icon?v=${theme.value.updatedAt}';
+
   static const Duration _refreshInterval = Duration(minutes: 15);
   static const String _prefKeyPrefix = 'brand_theme_cache_';
 

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _EmployeeIdCardPageState extends State<EmployeeIdCardPage> {
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _green = Color(0xFF037F35);
-  static const _greenDark = Color(0xFF025C27);
+  static final _greenDark = AppColors.primaryDark;
   static const _pageBg = Color(0xFFF1F5F9);
 
   // Native design size of one card (CR80 portrait ratio).
@@ -378,7 +379,7 @@ class _EmployeeIdCardPageState extends State<EmployeeIdCardPage> {
         border: Border.all(color: const Color(0xFFCBD5E1)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF025C27).withOpacity(0.12),
+            color: AppColors.primaryDark.withOpacity(0.12),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),

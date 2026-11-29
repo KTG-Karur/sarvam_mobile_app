@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use, unused_element
 
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class AdminHome extends StatefulWidget {
 class _AdminHomeState extends State<AdminHome>
     with SingleTickerProviderStateMixin {
   // Color palette
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _primaryGreenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -147,11 +148,11 @@ class _AdminHomeState extends State<AdminHome>
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.exit_to_app_rounded, color: const Color(0xFF0D6842), size: 22.sp),
+              child: Icon(Icons.exit_to_app_rounded, color: AppColors.primary, size: 22.sp),
             ),
             SizedBox(width: 10.w),
             Text(
@@ -176,7 +177,7 @@ class _AdminHomeState extends State<AdminHome>
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),
@@ -230,7 +231,7 @@ class _AdminHomeState extends State<AdminHome>
   // ============== MAIN CONTENT ==============
   Widget _buildMainContent() {
     if (!_roleChecked) {
-      return const Center(
+      return Center(
         child: CircularProgressIndicator(color: _primaryGreen, strokeWidth: 3),
       );
     }
@@ -544,7 +545,7 @@ class _AdminHomeState extends State<AdminHome>
                     'Active Members',
                     '${_dashController.activeMembers.value}',
                     Icons.group_rounded,
-                    color: const Color(0xFF0D6842),
+                    color: AppColors.primary,
                   ),
                 ),
                 SizedBox(width: 8.w),
@@ -859,7 +860,7 @@ class _AdminHomeState extends State<AdminHome>
           children: [
             Container(
               padding: EdgeInsets.all(12.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _primaryGreen,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               ),
@@ -1059,7 +1060,7 @@ class _AdminHomeState extends State<AdminHome>
           children: [
             Container(
               padding: EdgeInsets.all(12.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _primaryGreen,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               ),
@@ -1265,7 +1266,7 @@ class _AdminHomeState extends State<AdminHome>
           children: [
             Container(
               padding: EdgeInsets.all(12.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _primaryGreen,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               ),
@@ -1455,7 +1456,7 @@ class _AdminHomeState extends State<AdminHome>
           children: [
             Container(
               padding: EdgeInsets.all(12.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _primaryGreen,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
               ),
@@ -1671,7 +1672,7 @@ class _AdminHomeState extends State<AdminHome>
                 value: pct / 100.0,
                 minHeight: 8.h,
                 backgroundColor: const Color(0xFFE2E8F0),
-                valueColor: const AlwaysStoppedAnimation<Color>(_primaryGreen),
+                valueColor: AlwaysStoppedAnimation<Color>(_primaryGreen),
               ),
             ),
             SizedBox(height: 12.h),
@@ -1749,7 +1750,7 @@ class _AdminHomeState extends State<AdminHome>
               title: 'Member Approval',
               subtitle: 'Review & approve member applications',
               icon: Icons.assignment_ind_rounded,
-              color: const Color(0xFF0D6842),
+              color: AppColors.primary,
               badge: 'Pending',
               onTap: () => _push(const MemberApproval()),
             ),
@@ -2026,11 +2027,11 @@ class _AdminHomeState extends State<AdminHome>
   final TextEditingController _consoleSearchController =
       TextEditingController();
 
-  static const List<Map<String, dynamic>> _hubModules = [
+  static List<Map<String, dynamic>> _hubModules = [
     {
       'name': 'Dashboard',
       'icon': Icons.dashboard_rounded,
-      'color': Color(0xFF0D6842),
+      'color': AppColors.primary,
       'count': 'Live',
     },
     {
@@ -2087,7 +2088,7 @@ class _AdminHomeState extends State<AdminHome>
     {
       'name': 'Collections',
       'icon': Icons.receipt_rounded,
-      'color': Color(0xFF0D6842),
+      'color': AppColors.primary,
       'children': [
         'Collection Approval',
         'Demand Collection',
@@ -2212,7 +2213,7 @@ class _AdminHomeState extends State<AdminHome>
     {
       'name': 'MIS Reports',
       'icon': Icons.insights_rounded,
-      'color': Color(0xFF0D6842),
+      'color': AppColors.primary,
       'children': [
         'Company Profile',
         'All DCB',
@@ -2463,8 +2464,8 @@ class _AdminHomeState extends State<AdminHome>
                 child: Container(
                   padding: EdgeInsets.all(10.w),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0D6842), Color(0xFF1A8A5A)],
+                    gradient: LinearGradient(
+                      colors: [AppColors.primary, Color(0xFF1A8A5A)],
                     ),
                     borderRadius: BorderRadius.circular(14.r),
                     boxShadow: [
@@ -2523,8 +2524,8 @@ class _AdminHomeState extends State<AdminHome>
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0D6842), Color(0xFF1A8A5A)],
+                    gradient: LinearGradient(
+                      colors: [AppColors.primary, Color(0xFF1A8A5A)],
                     ),
                     borderRadius: BorderRadius.circular(20.r),
                     boxShadow: [
@@ -2680,7 +2681,7 @@ class _AdminHomeState extends State<AdminHome>
         'label': 'Total Users',
         'value': '156',
         'icon': Icons.people_rounded,
-        'color': const Color(0xFF0D6842),
+        'color': AppColors.primary,
       },
       {
         'label': 'Active Branches',
@@ -2879,15 +2880,15 @@ class _AdminHomeState extends State<AdminHome>
                             item.gradient ??
                             (item.danger
                                 ? const [Color(0xFFDC2626), Color(0xFFF87171)]
-                                : const [Color(0xFF0D6842), Color(0xFF1A8A5A)]),
+                                : [AppColors.primary, Color(0xFF1A8A5A)]),
                       ),
                       borderRadius: BorderRadius.circular(12.r),
                       boxShadow: [
                         BoxShadow(
                           color:
                               (item.gradient ??
-                                      const [
-                                        Color(0xFF0D6842),
+                                      [
+                                        AppColors.primary,
                                         Color(0xFF1A8A5A),
                                       ])[0]
                                   .withOpacity(0.2),
@@ -3262,7 +3263,7 @@ class _AdminHomeState extends State<AdminHome>
       {
         'name': 'Dashboard',
         'icon': Icons.dashboard_rounded,
-        'color': const Color(0xFF0D6842),
+        'color': AppColors.primary,
       },
       {
         'name': 'Hub',
@@ -3318,7 +3319,7 @@ class _AdminHomeState extends State<AdminHome>
       {
         'name': 'Collections',
         'icon': Icons.receipt_rounded,
-        'color': const Color(0xFF0D6842),
+        'color': AppColors.primary,
         'children': [
           'Collection Approval',
           'Demand Collection',
@@ -3443,7 +3444,7 @@ class _AdminHomeState extends State<AdminHome>
       {
         'name': 'MIS Reports',
         'icon': Icons.insights_rounded,
-        'color': const Color(0xFF0D6842),
+        'color': AppColors.primary,
         'children': [
           'Company Profile',
           'All DCB',
@@ -3501,7 +3502,7 @@ class _AdminHomeState extends State<AdminHome>
             Container(
               width: double.infinity,
               padding: EdgeInsets.all(18.w),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [_primaryGreen, Color(0xFF1A8A5A)],
                   begin: Alignment.topLeft,

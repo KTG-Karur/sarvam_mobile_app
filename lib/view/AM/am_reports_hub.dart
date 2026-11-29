@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -6,7 +7,7 @@ import 'package:sarvam/view/ADMIN/admin_home.dart';
 class AmReportsHub extends StatelessWidget {
   const AmReportsHub({super.key});
 
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
 
