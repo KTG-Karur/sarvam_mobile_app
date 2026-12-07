@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,6 +11,8 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/services/device_identity.dart';
 import 'package:sarvam/services/face_recognition_engine.dart';
+import 'package:sarvam/services/app_permission_service.dart';
+import 'package:sarvam/view/shared/tracking_setup_bar.dart';
 import 'package:sarvam/services/tracking_service.dart';
 import 'package:sarvam/services/tracking_watchdog.dart';
 import 'package:sarvam/services/loan_advance_config.dart';
@@ -63,8 +67,26 @@ Future<void> main() async {
       .on('deviceRemoved')
       .listen((_) => unawaited(AuthController.signOutIfPhoneRemoved()));
   AppLifecycleListener( // lives as long as the app
-    onResume: () => unawaited(AuthController.signOutIfPhoneRemoved()),
+    onResume: () {
+      unawaited(AuthController.signOutIfPhoneRemoved());
+      // Every return to the app (also from Settings): re-check "Allow all
+      // the time" and battery optimisation.
+      unawaited(AppPermissionService.remindIfSignedIn());
+    },
   );
+  // Inside the app too: location switched off from the quick settings shows at
+  // once, anything else within 15 seconds.
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    Geolocator.getServiceStatusStream().listen(
+      (_) => unawaited(AppPermissionService.refreshStatus()),
+      onError: (_) {},
+    );
+    Timer.periodic(const Duration(seconds: 15), (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(AppPermissionService.refreshStatus());
+      }
+    });
+  }
 
   // Registers the watchdog task that restarts Live Tracking if the phone kills
   // its background service while the employee is still punched in.
@@ -125,7 +147,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             title: 'Sarvam',
             debugShowCheckedModeBanner: false,
             theme: themeFrom(brandTheme),
-            builder: (context, widget) => widget!,
+            // Location / battery setup problems show as a bar on every screen.
+            builder: (context, widget) => TrackingSetupBar(child: widget!),
             home: const SplashScreen(),
           );
         });

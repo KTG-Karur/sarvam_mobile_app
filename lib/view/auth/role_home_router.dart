@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/roles.dart';
 import 'package:sarvam/services/face_biometric_service.dart';
 import 'package:sarvam/services/permission_service.dart';
+import 'package:sarvam/services/app_permission_service.dart';
 import 'package:sarvam/services/tracking_service.dart';
 import 'package:sarvam/view/FDO/home/home.dart';
 import 'package:sarvam/view/BM/BM_home.dart';
@@ -366,6 +367,8 @@ Future<void> reconcilePunchPrefs(
   } else {
     await TrackingService.stop();
   }
+  // Each time the app opens to the home screen, punched in or not.
+  unawaited(AppPermissionService.remindIfSignedIn());
 
   if (info.status != null) {
     await prefs.setString(kPunchStatusKey, info.status!);

@@ -446,11 +446,8 @@ class TrackingService {
       }
       if (defaultTargetPlatform == TargetPlatform.android) {
         // Oppo/Android battery management can terminate even foreground GPS
-        // work after the task is swiped away. Ask once for the OS-approved
-        // exemption; a user can decline without blocking punch-in.
-        await _permissionChannel.invokeMethod<bool>(
-          'requestBatteryOptimizationExemption',
-        );
+        // work after the task is swiped away. The reminder below explains it
+        // and opens the battery screen; declining never blocks punch-in.
         await _recordBatteryState();
       }
 

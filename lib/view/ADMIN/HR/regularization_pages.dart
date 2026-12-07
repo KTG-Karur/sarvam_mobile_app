@@ -183,6 +183,8 @@ class ApplyRegularizationPage extends StatefulWidget {
 class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
   final _reasonCtrl = TextEditingController();
   OpenDates? _openDates;
+  /// Days that already have a pending or approved regularization (one per day).
+  Set<DateTime> _takenDays = const {};
   List<Map<String, dynamic>> _shifts = const [];
   bool _loading = true;
   bool _submitting = false;
@@ -209,10 +211,17 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
     final results = await Future.wait([
       HrApiService.openDates(),
       HrApiService.activeShifts(),
+      HrApiService.myRegularizations().catchError((_) => <dynamic>[]),
     ]);
     if (!mounted) return;
     setState(() {
       _openDates = results[0] as OpenDates?;
+      _takenDays = (results[2] as List)
+          .whereType<Map>()
+          .map((e) => RegularizationItem.fromJson(Map<String, dynamic>.from(e)))
+          .where((r) => r.status == RegularizationStatus.pending || r.status == RegularizationStatus.approved)
+          .map((r) => OpenDates.dayOf(r.date))
+          .toSet();
       _shifts = (results[1] as List).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
       _loading = false;
     });
@@ -233,13 +242,27 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
     }
     final last = open?.till ?? _today.subtract(const Duration(days: 1));
     final first = open?.earliest ?? DateTime(_today.year - 1, _today.month, _today.day);
-    final current = _date;
+    // Closed and already requested days stay on the calendar, greyed out.
+    bool canPick(DateTime day) {
+      final d = OpenDates.dayOf(day);
+      return !d.isBefore(first) && !d.isAfter(last) && !_takenDays.contains(d);
+    }
+
+    DateTime? initial = _date != null && canPick(_date!) ? _date : null;
+    for (var d = last; initial == null && !d.isBefore(first); d = DateTime(d.year, d.month, d.day - 1)) {
+      if (canPick(d)) initial = d;
+    }
+    if (initial == null) {
+      _toast('Every open day already has a regularization request.', error: true);
+      return;
+    }
     final picked = await showDatePicker(
       context: context,
-      initialDate: current != null && !current.isBefore(first) && !current.isAfter(last) ? current : last,
-      firstDate: first,
-      lastDate: last,
-      helpText: 'Select the day to regularize',
+      initialDate: initial,
+      firstDate: DateTime(first.year, first.month - 2, first.day),
+      lastDate: _today,
+      selectableDayPredicate: canPick,
+      helpText: 'Select the day to regularize (grey days are closed or already requested)',
     );
     if (picked != null) setState(() => _date = picked);
   }

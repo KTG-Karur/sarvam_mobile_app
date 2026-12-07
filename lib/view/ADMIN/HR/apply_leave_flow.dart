@@ -113,7 +113,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
         : (_draft.fromDate ?? (earliest.isBefore(now) ? earliest : now));
 
     final List<DateTime> blockedDates = _controller.leaveApplications
-        .where((app) => app['status'] != 'CANCELLED')
+        .where((app) => app['status'] == 'PENDING' || app['status'] == 'APPROVED')
         .expand((app) {
       final start = DateTime.tryParse(app['fromDate'])?.toLocal();
       final end = DateTime.tryParse(app['toDate'])?.toLocal();
@@ -138,7 +138,8 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
-      firstDate: first,
+      // Closed days before the first open one stay on the calendar, greyed out.
+      firstDate: isFrom ? DateTime(first.year, first.month - 2, first.day) : first,
       lastDate: now.add(const Duration(days: 365)),
       selectableDayPredicate: (day) {
         final d = DateTime(day.year, day.month, day.day);
@@ -776,7 +777,7 @@ class _SelectLeaveDatesPageState extends State<SelectLeaveDatesPage> {
     );
 
     _blockedDates = _controller.leaveApplications
-        .where((app) => app['status'] != 'CANCELLED')
+        .where((app) => app['status'] == 'PENDING' || app['status'] == 'APPROVED')
         .expand((app) {
       final start = DateTime.tryParse(app['fromDate'] ?? '')?.toLocal();
       final end = DateTime.tryParse(app['toDate'] ?? '')?.toLocal();
