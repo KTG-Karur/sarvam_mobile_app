@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/services/hr_api_service.dart';
 
 import 'route_details.dart';
+import 'route_lines.dart';
 
 /// LiveTracking — HR module screen showing a field officer's day-by-day
 /// route/attendance history (punch-in, route status, locations visited,
@@ -122,8 +123,13 @@ class _LiveTrackingState extends State<LiveTracking>
     final visited = _visitedCount(detail, route);
     final isToday = _same(day, today);
     if (!isToday && punchIn == null && route.isEmpty && km == 0 && visited == 0) return null;
+    final lastLocation = _parseLatLng(detail['lastLocation']);
+    final lastBatteryPercent = (detail['lastBatteryPercent'] as num?)?.round();
+    final employeeMap = detail['employee'];
+    final employeeName = employeeMap is Map ? employeeMap['name']?.toString() : null;
     return _DayLog(
       employeeId: id,
+      employeeName: employeeName,
       date: day,
       day: day.day,
       month: _monthAbbr(day.month).toUpperCase(),
@@ -134,7 +140,13 @@ class _LiveTrackingState extends State<LiveTracking>
       routeTime: punchOut == null ? '--:--' : _time(punchOut),
       locationsVisited: visited,
       distanceKm: km,
+      gaps: parseRouteGaps(detail['routeGaps']),
+      untrackedKm: (detail['untrackedKm'] as num?)?.toDouble() ?? 0,
+      untrackedStretches: (detail['trackingGaps'] as num?)?.toInt() ?? 0,
       status: punchOut == null ? _RouteStatus.inProgress : _RouteStatus.completed,
+      currentStatus: currentStatus,
+      lastLocation: lastLocation,
+      lastBatteryPercent: lastBatteryPercent,
       routeHistory: route.whereType<Map>().map((point) => Map<String, dynamic>.from(point)).toList(),
       punchInAt: punchIn,
       punchOutAt: punchOut,
@@ -143,6 +155,16 @@ class _LiveTrackingState extends State<LiveTracking>
       // is no route. Missing (older server) = FULL.
       trackingAccess: detail['trackingAccess']?.toString() ?? 'FULL',
     );
+  }
+
+  LatLng? _parseLatLng(dynamic raw) {
+    if (raw is! Map) return null;
+    final lat = (raw['latitude'] as num?)?.toDouble();
+    final lng = (raw['longitude'] as num?)?.toDouble();
+    if (lat == null || lng == null) return null;
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+    if (lat == 0 && lng == 0) return null;
+    return LatLng(lat, lng);
   }
 
   /// "Locations" on a day card = places actually worked: client visits +
@@ -325,14 +347,19 @@ class _LiveTrackingState extends State<LiveTracking>
     return unique.asMap().entries.map((entry) {
       final index = entry.key;
       final point = entry.value;
-      final isFirst = index == 0;
-      final isLast = !inProgress && unique.length > 1 && index == unique.length - 1;
+      final isPunchIn = point.activityType == 'PUNCH_IN' ||
+          (point.activityType.isEmpty && index == 0);
+      final isPunchOut = point.activityType == 'PUNCH_OUT' ||
+          (point.activityType.isEmpty &&
+              !inProgress &&
+              unique.length > 1 &&
+              index == unique.length - 1);
       return RouteStop(
-        label: isFirst ? 'Start' : (isLast ? 'End' : '$index'),
+        label: isPunchIn ? 'Start' : (isPunchOut ? 'End' : '$index'),
         time: _time(point.timestamp),
-        title: isFirst
+        title: isPunchIn
             ? 'Punch-In'
-            : (isLast
+            : (isPunchOut
                 ? 'Punch-Out'
                 // Same text the web timeline shows ("Collection at <centre>"),
                 // falling back to the generic type name when there is no label.
@@ -340,9 +367,11 @@ class _LiveTrackingState extends State<LiveTracking>
                     ? point.label!.trim()
                     : _activityLabel(point.activityType))),
         address: '${point.latitude.toStringAsFixed(6)}, ${point.longitude.toStringAsFixed(6)}',
-        status: isFirst ? VisitStatus.completed : VisitStatus.visited,
+        status: isPunchIn ? VisitStatus.completed : VisitStatus.visited,
         position: LatLng(point.latitude, point.longitude),
         timestamp: point.timestamp,
+        activityType: point.activityType,
+        suspect: point.suspect,
       );
     }).toList();
   }
@@ -363,6 +392,7 @@ class _LiveTrackingState extends State<LiveTracking>
       raw['activityType']?.toString() ?? '',
       (raw['accuracyMeters'] as num?)?.toDouble(),
       raw['label']?.toString(),
+      raw['suspect'] == true,
     );
   }
 
@@ -406,9 +436,16 @@ class _LiveTrackingState extends State<LiveTracking>
           totalDuration: inProgress ? 'In progress' : _durationBetween(log),
           stops: _stopsForLog(log),
           employeeId: log.employeeId,
+          employeeName: log.employeeName,
           date: log.date,
           trackingAccess: log.trackingAccess,
           locationsVisited: log.locationsVisited,
+          gaps: log.gaps,
+          untrackedKm: log.untrackedKm,
+          untrackedStretches: log.untrackedStretches,
+          lastLocation: log.lastLocation,
+          currentStatus: log.currentStatus,
+          lastBatteryPercent: log.lastBatteryPercent,
         ),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(
@@ -910,6 +947,24 @@ class _LiveTrackingState extends State<LiveTracking>
                                     color: _darkText,
                                   ),
                                 ),
+                                if (log.untrackedKm > 0) ...[
+                                  SizedBox(height: 3.h),
+                                  Text(
+                                    'Untracked',
+                                    style: GoogleFonts.inter(
+                                      fontSize: 8.5.sp,
+                                      color: untrackedTextColor,
+                                    ),
+                                  ),
+                                  Text(
+                                    untrackedKmText(log.untrackedKm),
+                                    style: GoogleFonts.inter(
+                                      fontSize: 11.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: untrackedTextColor,
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -1046,6 +1101,7 @@ class _DayLog {
   /// Which employee and which day, so the route screens can ask the server for
   /// the same road-snapped path the web shows.
   final String employeeId;
+  final String? employeeName;
   final DateTime date;
   final int day;
   final String month;
@@ -1056,7 +1112,13 @@ class _DayLog {
   final String routeTime;
   final int locationsVisited;
   final double distanceKm;
+  final List<RouteGap> gaps;
+  final double untrackedKm;
+  final int untrackedStretches;
   final _RouteStatus status;
+  final String currentStatus;
+  final LatLng? lastLocation;
+  final int? lastBatteryPercent;
   final List<Map<String, dynamic>> routeHistory;
   final DateTime? punchInAt;
   final DateTime? punchOutAt;
@@ -1065,6 +1127,7 @@ class _DayLog {
 
   _DayLog({
     required this.employeeId,
+    this.employeeName,
     required this.date,
     required this.day,
     required this.month,
@@ -1075,7 +1138,13 @@ class _DayLog {
     required this.routeTime,
     required this.locationsVisited,
     required this.distanceKm,
+    this.gaps = const [],
+    this.untrackedKm = 0,
+    this.untrackedStretches = 0,
     required this.status,
+    this.currentStatus = 'OFFLINE',
+    this.lastLocation,
+    this.lastBatteryPercent,
     required this.routeHistory,
     this.punchInAt,
     this.punchOutAt,
@@ -1091,6 +1160,7 @@ class _TrackingPoint {
     this.activityType, [
     this.accuracyMeters,
     this.label,
+    this.suspect = false,
   ]);
   final double latitude;
   final double longitude;
@@ -1103,6 +1173,9 @@ class _TrackingPoint {
 
   /// Reported GPS error radius; null for older rows that never stored it.
   final double? accuracyMeters;
+
+  /// True when the server flagged this event's saved location as suspect.
+  final bool suspect;
 }
 
 /// Staggers each day-card's entrance — later cards start fading/sliding in

@@ -1,9 +1,9 @@
-import 'dart:io' as io;
-import 'package:flutter/foundation.dart';
+import 'package:sarvam/services/device_identity.dart';
+import 'package:sarvam/services/device_session.dart';
+import 'package:sarvam/services/tracking_diagnostics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sarvam/constant/api.dart';
 import 'package:sarvam/view/auth/login_screen.dart';
@@ -98,50 +98,47 @@ class AuthController extends GetxController {
   void _showAuthError(String title, String message) => Get.snackbar(title, message,
       snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent, colorText: Colors.white);
 
-  /// Retrieves the device's actual native identifier using device_info_plus.
-  /// Stores it in SharedPreferences so the same ID is reused consistently on every launch/login.
-  Future<String> getOrCreateDeviceId() async {
-    final prefs = await SharedPreferences.getInstance();
-    String? storedDeviceId = prefs.getString('deviceId');
-    if (storedDeviceId != null && storedDeviceId.isNotEmpty) {
-      return storedDeviceId;
-    }
+  /// This phone's id, read from the phone itself (see [DeviceIdentity]).
+  Future<String> getOrCreateDeviceId() async =>
+      (await DeviceIdentity.refresh()).deviceId;
 
-    String? nativeDeviceId;
-    final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  static bool _signingOutRemovedPhone = false;
 
+  static AuthController _instance() => Get.isRegistered<AuthController>()
+      ? Get.find<AuthController>()
+      : Get.put(AuthController());
+
+  /// Signs out a phone the server no longer accepts for this account, and says
+  /// why. Unsent fixes stay on the phone.
+  static Future<void> signOutRemovedPhone(String message) async {
+    if (_signingOutRemovedPhone) return;
+    _signingOutRemovedPhone = true;
     try {
-      if (kIsWeb) {
-        final webInfo = await deviceInfo.webBrowserInfo;
-        nativeDeviceId = webInfo.vendor != null && webInfo.vendor!.isNotEmpty
-            ? "${webInfo.vendor}_${webInfo.userAgent}"
-            : webInfo.userAgent;
-      } else if (io.Platform.isAndroid) {
-        final androidInfo = await deviceInfo.androidInfo;
-        nativeDeviceId = androidInfo.id;
-      } else if (io.Platform.isIOS) {
-        final iosInfo = await deviceInfo.iosInfo;
-        nativeDeviceId = iosInfo.identifierForVendor;
-      } else if (io.Platform.isWindows) {
-        final windowsInfo = await deviceInfo.windowsInfo;
-        nativeDeviceId = windowsInfo.deviceId;
-      } else if (io.Platform.isMacOS) {
-        final macInfo = await deviceInfo.macOsInfo;
-        nativeDeviceId = macInfo.systemGUID;
-      } else if (io.Platform.isLinux) {
-        final linuxInfo = await deviceInfo.linuxInfo;
-        nativeDeviceId = linuxInfo.machineId;
-      }
+      await _instance().logout();
+      await DeviceSession.clear();
+      Get.dialog(
+        AlertDialog(
+          title: const Text('Signed out'),
+          content: Text(message),
+          actions: [
+            TextButton(onPressed: () => Get.back(), child: const Text('OK')),
+          ],
+        ),
+      );
     } catch (e) {
-      debugPrint('Error retrieving native device identifier: $e');
+      debugPrint('Could not sign out a removed phone: $e');
+    } finally {
+      _signingOutRemovedPhone = false;
     }
+  }
 
-    final String finalDeviceId = (nativeDeviceId != null && nativeDeviceId.isNotEmpty)
-        ? nativeDeviceId
-        : 'unknown_device';
-
-    await prefs.setString('deviceId', finalDeviceId);
-    return finalDeviceId;
+  /// Signs out if the background service (or an earlier run) was told this
+  /// phone was removed. Returns true when it did.
+  static Future<bool> signOutIfPhoneRemoved() async {
+    final message = await DeviceSession.pending();
+    if (message == null) return false;
+    await signOutRemovedPhone(message);
+    return true;
   }
 
   Future<bool> login({
@@ -155,14 +152,17 @@ class AuthController extends GetxController {
       // Adjust timeout if needed
       _connect.timeout = const Duration(seconds: 15);
 
+      final ids = await DeviceIdentity.refresh();
       final String effectiveDeviceId = (deviceId != null && deviceId.isNotEmpty)
           ? deviceId
-          : await getOrCreateDeviceId();
+          : ids.deviceId;
+      await DeviceSession.clear();
 
       final Map<String, dynamic> payload = {
         "employeeId": employeeId,
         "password": password,
         "deviceId": effectiveDeviceId,
+        if (ids.legacyDeviceId != null) "legacyDeviceId": ids.legacyDeviceId,
       };
 
       final response = await _connect.post(
@@ -556,6 +556,15 @@ class AuthController extends GetxController {
         },
       );
 
+      final removed = DeviceSession.removalMessage(
+        response.statusCode,
+        response.body,
+      );
+      if (removed != null) {
+        await signOutRemovedPhone(removed);
+        return false;
+      }
+
       if (response.statusCode == 200 || response.statusCode == 201) {
         final body = response.body;
         if (body != null && body['success'] == true) {
@@ -641,6 +650,15 @@ class AuthController extends GetxController {
           if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
         },
       );
+
+      final removed = DeviceSession.removalMessage(
+        response.statusCode,
+        response.body,
+      );
+      if (removed != null) {
+        await signOutRemovedPhone(removed);
+        return false;
+      }
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final body = response.body;
@@ -737,7 +755,7 @@ class AuthController extends GetxController {
       isLoading.value = true;
       final prefs = await SharedPreferences.getInstance();
       final token = await SecureSessionService.readPendingToken() ?? await SecureSessionService.readAccessToken();
-      final effectiveDeviceId = deviceId ?? prefs.getString('deviceId') ?? await getOrCreateDeviceId();
+      final effectiveDeviceId = deviceId ?? await getOrCreateDeviceId();
 
       final response = await _connect.post(
         Api.mpinForgotUrl,
@@ -749,6 +767,15 @@ class AuthController extends GetxController {
           if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
         },
       );
+
+      final removed = DeviceSession.removalMessage(
+        response.statusCode,
+        response.body,
+      );
+      if (removed != null) {
+        await signOutRemovedPhone(removed);
+        return false;
+      }
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final body = response.body;
@@ -992,6 +1019,15 @@ class AuthController extends GetxController {
         },
       );
 
+      final removed = DeviceSession.removalMessage(
+        response.statusCode,
+        response.body,
+      );
+      if (removed != null) {
+        await signOutRemovedPhone(removed);
+        return false;
+      }
+
       if (response.statusCode == 200 || response.statusCode == 201) {
         final body = response.body;
         if (body != null && body['success'] == true) {
@@ -1096,6 +1132,7 @@ class AuthController extends GetxController {
       final prefs = await SharedPreferences.getInstance();
 
       // 1. Upload pending GPS points while the token still exists (up to 30s).
+      await TrackingDiagnostics.record('APP_LOGOUT');
       try {
         await TrackingService.flushAndStop()
             .timeout(const Duration(seconds: 30));
@@ -1103,6 +1140,8 @@ class AuthController extends GetxController {
         // If flush fails or times out, still proceed with logout.
         await TrackingService.stop();
       }
+      // When tracking was not running, nothing else would send this.
+      await TrackingDiagnostics.upload();
 
       // 2. Clear the session.
       await SecureSessionService.clearSession();

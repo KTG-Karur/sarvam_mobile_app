@@ -189,8 +189,8 @@ class _ApplyPermissionPageState extends State<ApplyPermissionPage> {
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: _date ?? _today,
-      firstDate: _today.subtract(const Duration(days: 90)),
+      initialDate: _date != null && !_date!.isBefore(_today) ? _date! : _today,
+      firstDate: _today, // permission is for today or later only
       lastDate: _today.add(const Duration(days: 90)),
       helpText: 'Select the day for the permission',
     );

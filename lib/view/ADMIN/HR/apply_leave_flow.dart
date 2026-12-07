@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sarvam/controller/leave_controller.dart';
+import 'package:sarvam/services/hr_api_service.dart';
+import 'package:sarvam/services/open_dates.dart';
 import 'package:sarvam/view/ADMIN/HR/my_leave_pages.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -20,6 +22,14 @@ class LeaveRequestDraft {
   DateTime? toDate;
   String duration = 'Full Day'; // Full Day | First Half | Second Half
   String reason = '';
+  /// Which past days can still be applied; null = only today and later.
+  OpenDates? openDates;
+
+  bool canPick(DateTime day) {
+    final open = openDates;
+    if (open != null) return open.isOpenForLeave(day);
+    return !OpenDates.dayOf(day).isBefore(OpenDates.dayOf(DateTime.now()));
+  }
   String? attachmentName;
   String? fileKey;
 
@@ -78,6 +88,14 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
   final _reasonCtrl = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    HrApiService.openDates().then((open) {
+      if (mounted) setState(() => _draft.openDates = open);
+    });
+  }
+
+  @override
   void dispose() {
     _reasonCtrl.dispose();
     super.dispose();
@@ -88,7 +106,10 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
     DateTime initial = isFrom
         ? (_draft.fromDate ?? now)
         : (_draft.toDate ?? _draft.fromDate ?? now);
-    final first = isFrom ? now : (_draft.fromDate ?? now);
+    final earliest = _draft.openDates?.earliest ?? now;
+    final first = isFrom
+        ? (earliest.isBefore(now) ? earliest : now)
+        : (_draft.fromDate ?? (earliest.isBefore(now) ? earliest : now));
 
     final List<DateTime> blockedDates = _controller.leaveApplications
         .where((app) => app['status'] != 'CANCELLED')
@@ -108,8 +129,8 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
       initial = first;
     }
 
-    // If initialDate is blocked, find the next available non-blocked date
-    while (blockedDates.any((bd) => bd.year == initial.year && bd.month == initial.month && bd.day == initial.day)) {
+    // If initialDate cannot be picked, find the next date that can
+    while (!_draft.canPick(initial) || blockedDates.any((bd) => bd.year == initial.year && bd.month == initial.month && bd.day == initial.day)) {
       initial = initial.add(const Duration(days: 1));
     }
 
@@ -120,7 +141,7 @@ class _ApplyLeavePageState extends State<ApplyLeavePage> {
       lastDate: now.add(const Duration(days: 365)),
       selectableDayPredicate: (day) {
         final d = DateTime(day.year, day.month, day.day);
-        return !blockedDates.any((bd) => bd.year == d.year && bd.month == d.month && bd.day == d.day);
+        return _draft.canPick(d) && !blockedDates.any((bd) => bd.year == d.year && bd.month == d.month && bd.day == d.day);
       },
       builder: (context, child) {
         return Theme(
@@ -783,10 +804,15 @@ class _SelectLeaveDatesPageState extends State<SelectLeaveDatesPage> {
   void _onDayTap(DateTime day) {
     if (_isBlocked(day)) return;
 
-    final today = DateTime.now();
     final d = DateTime(day.year, day.month, day.day);
-    final t = DateTime(today.year, today.month, today.day);
-    if (d.isBefore(t)) return;
+    if (!widget.draft.canPick(d)) {
+      final reason = widget.draft.openDates?.leaveClosedReason(d, DateFormat('dd MMM yyyy').format) ??
+          'Past dates cannot be selected.';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(reason), backgroundColor: _navy));
+      return;
+    }
 
     setState(() {
       if (_start == null || (_start != null && _end != null)) {
@@ -796,10 +822,11 @@ class _SelectLeaveDatesPageState extends State<SelectLeaveDatesPage> {
         _start = d;
         _end = null;
       } else {
-        // If range contains any blocked dates, don't allow selecting it
+        // If the range contains a date that cannot be picked, don't allow it
         bool hasBlocked = false;
         for (int i = 0; i <= d.difference(_start!).inDays; i++) {
-          if (_isBlocked(DateTime(_start!.year, _start!.month, _start!.day + i))) {
+          final inRange = DateTime(_start!.year, _start!.month, _start!.day + i);
+          if (_isBlocked(inRange) || !widget.draft.canPick(inRange)) {
             hasBlocked = true;
             break;
           }
@@ -871,14 +898,12 @@ class _SelectLeaveDatesPageState extends State<SelectLeaveDatesPage> {
       final date = DateTime(_visibleMonth.year, _visibleMonth.month, d);
       final selected = _isSelected(date);
       final edge = _isRangeEdge(date);
-      final past = date.isBefore(
-        DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day),
-      );
+      final past = !widget.draft.canPick(date); // a closed day
       final blocked = _isBlocked(date);
 
       days.add(
         GestureDetector(
-          onTap: (past || blocked) ? null : () => _onDayTap(date),
+          onTap: blocked ? null : () => _onDayTap(date), // a closed day says why
           child: Container(
             margin: EdgeInsets.all(3.w),
             decoration: BoxDecoration(

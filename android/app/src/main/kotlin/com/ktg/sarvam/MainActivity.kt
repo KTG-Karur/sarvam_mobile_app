@@ -30,9 +30,25 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     "requestNotificationPermission" -> requestNotificationPermission(result)
                     "requestCameraPermission" -> requestCameraPermission(result)
+                    "isIgnoringBatteryOptimizations" -> result.success(isIgnoringBatteryOptimizations())
                     else -> result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.ktg.sarvam/device")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    // Unique to this phone (and this app's signing key). Build.ID is not: phones share it.
+                    "androidId" -> result.success(
+                        Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID),
+                    )
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun isIgnoringBatteryOptimizations(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        return getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
     }
 
     private fun requestCameraPermission(result: MethodChannel.Result) {

@@ -6,6 +6,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sarvam/view/auth/splash_screen.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
+import 'package:sarvam/controller/auth_controller.dart';
+import 'package:sarvam/services/device_identity.dart';
 import 'package:sarvam/services/face_recognition_engine.dart';
 import 'package:sarvam/services/tracking_service.dart';
 import 'package:sarvam/services/tracking_watchdog.dart';
@@ -23,6 +26,10 @@ Future<void> main() async {
   if (savedUrl != null && savedUrl.isNotEmpty) {
     Api.setBaseUrl(savedUrl);
   }
+
+  // The background tracking service sends this id with its uploads. Read here
+  // so an updated app has it without signing in again.
+  await DeviceIdentity.refresh();
 
   // Lock mobile app strictly to Portrait Up mode (disable screen rotation)
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -47,6 +54,15 @@ Future<void> main() async {
     TrackingService.init().catchError((Object error, StackTrace stackTrace) {
       debugPrint('Live tracking initialization failed: $error\n$stackTrace');
     }),
+  );
+
+  // One phone per account: sign out as soon as the tracking service reports
+  // this phone was removed, or on returning to the app.
+  FlutterBackgroundService()
+      .on('deviceRemoved')
+      .listen((_) => unawaited(AuthController.signOutIfPhoneRemoved()));
+  AppLifecycleListener( // lives as long as the app
+    onResume: () => unawaited(AuthController.signOutIfPhoneRemoved()),
   );
 
   // Registers the watchdog task that restarts Live Tracking if the phone kills

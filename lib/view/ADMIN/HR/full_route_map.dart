@@ -8,9 +8,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sarvam/services/hr_api_service.dart';
 
 import 'route_details.dart';
+import 'route_lines.dart';
 
 /// FullRouteMap — a full-screen, edge-to-edge map view of a day's route with
 /// punch-in/punch-out markers and a route polyline. Auto-tracking points are
@@ -25,8 +25,15 @@ class FullRouteMap extends StatefulWidget {
     required this.totalDuration,
     required this.stops,
     this.employeeId,
+    this.employeeName,
     this.date,
     this.locationsVisited,
+    this.gaps = const [],
+    this.untrackedKm = 0,
+    this.untrackedStretches = 0,
+    this.lastLocation,
+    this.currentStatus = 'OFFLINE',
+    this.lastBatteryPercent,
   });
 
   /// Places actually worked that day; see RouteDetails.locationsVisited.
@@ -35,12 +42,23 @@ class FullRouteMap extends StatefulWidget {
   /// With [employeeId] and [date] the map draws the same server-snapped route
   /// as the web; without them it falls back to routing the points itself.
   final String? employeeId;
+  final String? employeeName;
   final DateTime? date;
   final String dateLabel;
   final bool inProgress;
   final double distanceKm;
   final String totalDuration;
   final List<RouteStop> stops;
+
+  /// Stretches with no recorded location, and their straight-line length.
+  final List<RouteGap> gaps;
+  final double untrackedKm;
+  final int untrackedStretches;
+
+  /// Live/last known location and status from the server.
+  final LatLng? lastLocation;
+  final String currentStatus;
+  final int? lastBatteryPercent;
 
   @override
   State<FullRouteMap> createState() => _FullRouteMapState();
@@ -61,20 +79,20 @@ class _FullRouteMapState extends State<FullRouteMap>
 
   GoogleMapController? _mapController;
   MapType _mapType = MapType.normal;
-  List<LatLng> _roadVisitedPoints = const [];
+  List<List<LatLng>> _routeRuns = const [];
   bool _roadSnapped = false;
 
   /// Once the route is snapped to roads, pin IN/OUT on the line itself: the
   /// raw punch fix is often a few metres inside a building.
   LatLng _pinPosition(LatLng raw, {required bool isEnd}) {
-    if (!_roadSnapped || _roadVisitedPoints.isEmpty) return raw;
-    return isEnd ? _roadVisitedPoints.last : _roadVisitedPoints.first;
+    if (!_roadSnapped || _routeRuns.isEmpty) return raw;
+    return isEnd ? _routeRuns.last.last : _routeRuns.first.first;
   }
 
   final Map<String, BitmapDescriptor> _bitmapCache = {};
   bool _bitmapsReady = false;
 
-  List<LatLng>? _arrowSource;
+  List<List<LatLng>>? _arrowSource;
   Set<Marker> _arrowCache = const {};
 
   Offset? _endLabelOffset;
@@ -89,55 +107,26 @@ class _FullRouteMapState extends State<FullRouteMap>
     _fade = CurvedAnimation(parent: _entranceCtrl, curve: Curves.easeOut);
     _entranceCtrl.forward();
     // Auto-tracking coordinates immediately form the visible route line
-    _roadVisitedPoints = orderedVisitedRouteStops(widget.stops)
-        .map((s) => s.position)
-        .toList();
+    _routeRuns = rawRouteRuns(widget.stops, widget.gaps);
     _prepareBitmaps();
     unawaited(_loadRoadRoute());
   }
 
   Future<void> _loadRoadRoute() async {
-    final employeeId = widget.employeeId;
-    final date = widget.date;
-    if (employeeId != null && date != null) {
-      // 1st choice: the same path as the web map. The IN / OUT pins stay on
-      // the real punch points (as on the web), so the snapped flag is not set.
-      final snapped = await HrApiService.snappedRoute(
-        employeeId: employeeId,
-        date: date,
-      );
-      if (!mounted) return;
-      if (snapped.length >= 2) {
-        setState(() {
-          _roadVisitedPoints = snapped
-              .map((point) => LatLng(point['latitude']!, point['longitude']!))
-              .toList();
-        });
-        return;
-      }
-      // The server's road snap failed or has nothing: fall back to the app's
-      // own road route below (server /api/geo/road-route, then OSRM). If that
-      // fails too, the raw route points already on screen stay.
-    }
-    final visited = orderedVisitedRouteStops(widget.stops)
-        .map((stop) => <String, double>{
-              'latitude': stop.position.latitude,
-              'longitude': stop.position.longitude,
-            })
-        .toList();
-    if (visited.length < 2) return;
-    try {
-      final roadPoints = await HrApiService.roadRoute(visited);
-      if (!mounted || roadPoints.length < 2) return;
-      setState(() {
-        _roadSnapped = true;
-        _roadVisitedPoints = roadPoints
-            .map((point) => LatLng(point['latitude']!, point['longitude']!))
-            .toList();
-      });
-    } catch (_) {
-      // Keep direct auto-tracking GPS points fallback already in place
-    }
+    final road = await loadRoadRuns(
+      stops: widget.stops,
+      gaps: widget.gaps,
+      employeeId: widget.employeeId,
+      date: widget.date,
+    );
+    // Otherwise the recorded points already on screen stay.
+    if (!mounted || road == null) return;
+    setState(() {
+      // With the server's path the IN / OUT pins stay on the real punch points
+      // (as on the web).
+      _roadSnapped = road.routedHere;
+      _routeRuns = road.runs;
+    });
   }
 
   @override
@@ -218,28 +207,45 @@ class _FullRouteMapState extends State<FullRouteMap>
   }
 
   Future<void> _prepareBitmaps() async {
-    if (widget.stops.isEmpty) return;
-    _bitmapCache['punch_in'] = await _badgePin(label: 'IN', color: _greenAccent);
-    _bitmapCache['punch_out'] = await _badgePin(label: 'OUT', color: _outRed);
-    _bitmapCache['arrow'] = await _arrowIcon();
-    for (final stop in milestoneStops(widget.stops)) {
-      _bitmapCache['stop_${stop.label}'] =
-          await roundBadgePin(label: stop.label, color: milestonePinColor);
+    if (widget.stops.isEmpty && widget.lastLocation == null) {
+      if (mounted) setState(() => _bitmapsReady = true);
+      return;
+    }
+    if (widget.lastLocation != null) {
+      _bitmapCache['live_location'] = await liveLocationDotIcon(
+        color: trackingStatusColor(widget.currentStatus),
+        isLive: widget.currentStatus != 'OFFLINE',
+      );
+    }
+    if (widget.stops.isNotEmpty) {
+      _bitmapCache['punch_in'] =
+          await eventTeardropPinIcon(eventWaypointColors['PUNCH_IN']!);
+      _bitmapCache['punch_out'] =
+          await eventTeardropPinIcon(eventWaypointColors['PUNCH_OUT']!);
+      _bitmapCache['arrow'] = await _arrowIcon();
+      final colorIcons = <Color, BitmapDescriptor>{};
+      for (final stop in milestoneStops(widget.stops)) {
+        final color = eventColorForStop(stop);
+        colorIcons[color] ??= await eventTeardropPinIcon(color);
+        _bitmapCache['stop_${stop.label}'] = colorIcons[color]!;
+      }
     }
     if (mounted) setState(() => _bitmapsReady = true);
   }
 
   /// Direction arrows spread along the path. Spacing scales with route length
   /// so short routes still get a few arrows and long ones don't get crowded.
-  Set<Marker> _arrowMarkers(List<LatLng> points) {
-    if (!identical(points, _arrowSource)) {
-      _arrowSource = points;
-      _arrowCache = _computeArrowMarkers(points);
+  Set<Marker> _arrowMarkers(List<List<LatLng>> runs) {
+    if (!identical(runs, _arrowSource)) {
+      _arrowSource = runs;
+      _arrowCache = {
+        for (var i = 0; i < runs.length; i++) ..._computeArrowMarkers(i, runs[i]),
+      };
     }
     return _arrowCache;
   }
 
-  Set<Marker> _computeArrowMarkers(List<LatLng> points) {
+  Set<Marker> _computeArrowMarkers(int run, List<LatLng> points) {
     final icon = _bitmapCache['arrow'];
     if (icon == null || points.length < 2) return const {};
 
@@ -271,7 +277,7 @@ class _FullRouteMapState extends State<FullRouteMap>
       sinceLast = 0;
       markers.add(
         Marker(
-          markerId: MarkerId('arrow_$i'),
+          markerId: MarkerId('arrow_${run}_$i'),
           position: LatLng(
             (a.latitude + b.latitude) / 2,
             (a.longitude + b.longitude) / 2,
@@ -302,121 +308,135 @@ class _FullRouteMapState extends State<FullRouteMap>
   }
 
   Set<Marker> _buildMarkers() {
-    final markers = <Marker>{};
+    final markers = <Marker>{..._arrowMarkers(_routeRuns)};
+
+    if (widget.lastLocation != null) {
+      final liveIcon = _bitmapCache['live_location'];
+      if (liveIcon != null) {
+        markers.add(
+          buildLiveLocationMarker(
+            position: widget.lastLocation!,
+            icon: liveIcon,
+            status: widget.currentStatus,
+            employeeName: widget.employeeName,
+            batteryPercent: widget.lastBatteryPercent,
+          ),
+        );
+      }
+    }
+
     if (widget.stops.isEmpty) return markers;
-    markers.addAll(_arrowMarkers(_roadVisitedPoints));
 
     // Auto-tracking locations supply the polyline only. Showing a pin for
-    // every 50m breadcrumb makes the map unreadable, so retain pins solely
-    // for punch-in and (once completed) punch-out.
+    // every 50m breadcrumb makes the map unreadable, so retain pins for
+    // punch-in, punch-out, and discrete business events.
     RouteStop? punchIn;
-    try {
-      punchIn = widget.stops.firstWhere(
-        (s) => s.title.toLowerCase().contains('punch-in') || s.label == 'Start',
-      );
-    } catch (_) {
-      punchIn = widget.stops.first;
+    for (final s in widget.stops) {
+      if (s.activityType == 'PUNCH_IN' ||
+          s.title.toLowerCase().contains('punch-in') ||
+          s.label == 'Start') {
+        punchIn = s;
+        break;
+      }
     }
+    punchIn ??= widget.stops.first;
     markers.add(
       Marker(
         markerId: const MarkerId('punch_in'),
         position: _pinPosition(punchIn.position, isEnd: false),
         icon: _bitmapFor(punchIn, false),
-        anchor: const Offset(0.5, 0.5),
+        anchor: const Offset(0.5, 1.0),
         zIndex: 2,
-        infoWindow: InfoWindow(title: 'Punch-In', snippet: punchIn.address),
+        infoWindow: InfoWindow(
+          title: 'Punch-In',
+          snippet: '${punchIn.time} · ${punchIn.address}',
+        ),
       ),
     );
 
     if (!widget.inProgress && widget.stops.length > 1) {
       RouteStop? punchOut;
-      try {
-        punchOut = widget.stops.lastWhere(
-          (s) => s.title.toLowerCase().contains('punch-out') || s.label == 'End',
-        );
-      } catch (_) {
-        punchOut = widget.stops.last;
+      for (final s in widget.stops.reversed) {
+        if (s.activityType == 'PUNCH_OUT' ||
+            s.title.toLowerCase().contains('punch-out') ||
+            s.label == 'End') {
+          punchOut = s;
+          break;
+        }
       }
-      markers.add(
-        Marker(
-          markerId: const MarkerId('punch_out'),
-          position: _pinPosition(punchOut.position, isEnd: true),
-          icon: _bitmapFor(punchOut, true),
-          anchor: const Offset(0.5, 0.5),
-          zIndex: 3,
-          infoWindow: InfoWindow(title: 'Punch-Out', snippet: punchOut.address),
-        ),
-      );
+      if (punchOut != null) {
+        markers.add(
+          Marker(
+            markerId: const MarkerId('punch_out'),
+            position: _pinPosition(punchOut.position, isEnd: true),
+            icon: _bitmapFor(punchOut, true),
+            anchor: const Offset(0.5, 1.0),
+            zIndex: 3,
+            infoWindow: InfoWindow(
+              title: 'Punch-Out',
+              snippet: '${punchOut.time} · ${punchOut.address}',
+            ),
+          ),
+        );
+      }
     }
 
-    // Visits, collections, centre creation, enrolments — numbered like the
-    // Location Details list.
+    // Visits, collections, centre creation, enrolments — coloured by event type
+    // matching the web map.
     for (final stop in milestoneStops(widget.stops)) {
       final icon = _bitmapCache['stop_${stop.label}'];
       if (icon == null) continue;
+      final snippet = stop.suspect
+          ? '${stop.time} · Location looks wrong'
+          : '${stop.time} · ${stop.address}';
       markers.add(
         Marker(
           markerId: MarkerId('stop_${stop.label}'),
           position: stop.position,
           icon: icon,
-          anchor: const Offset(0.5, 0.5),
+          anchor: const Offset(0.5, 1.0),
           zIndex: 2.5,
-          infoWindow: InfoWindow(
-            title: stop.title,
-            snippet: '${stop.time} · ${stop.address}',
-          ),
+          infoWindow: InfoWindow(title: stop.title, snippet: snippet),
         ),
       );
     }
     return markers;
   }
 
-  Set<Polyline> _buildPolylines() {
-    final points = _roadVisitedPoints.isNotEmpty
-        ? _roadVisitedPoints
-        : orderedVisitedRouteStops(widget.stops).map((s) => s.position).toList();
-    // A wider white casing under the blue line keeps the route legible on
-    // both the map and satellite layers.
-    return {
-      if (points.length > 1) ...[
-        Polyline(
-          polylineId: const PolylineId('visited_casing'),
-          points: points,
-          color: Colors.white,
-          width: 10,
-          geodesic: false,
-          startCap: Cap.roundCap,
-          endCap: Cap.roundCap,
-          jointType: JointType.round,
-          zIndex: 1,
-        ),
-        Polyline(
-          polylineId: const PolylineId('visited'),
-          points: points,
-          color: _routeBlue,
-          width: 7,
-          geodesic: false,
-          startCap: Cap.roundCap,
-          endCap: Cap.roundCap,
-          jointType: JointType.round,
-          zIndex: 2,
-        ),
-      ],
-    };
-  }
+  // A wider white casing under the blue line keeps the route legible on both
+  // the map and satellite layers.
+  Set<Polyline> _buildPolylines() => routePolylines(
+    _routeRuns,
+    widget.gaps,
+    casingWidth: 10,
+    width: 7,
+    color: _routeBlue,
+  );
 
   Future<void> _fitBounds() async {
     final controller = _mapController;
-    if (controller == null || widget.stops.isEmpty) return;
-    double minLat = widget.stops.first.position.latitude;
+    if (controller == null) return;
+    final points = <LatLng>[
+      for (final s in widget.stops) s.position,
+      if (widget.lastLocation != null) widget.lastLocation!,
+    ];
+    if (points.isEmpty) return;
+    if (points.length == 1) {
+      await controller.animateCamera(
+        CameraUpdate.newLatLngZoom(points.first, 15),
+      );
+      await _updateOverlayPositions();
+      return;
+    }
+    double minLat = points.first.latitude;
     double maxLat = minLat;
-    double minLng = widget.stops.first.position.longitude;
+    double minLng = points.first.longitude;
     double maxLng = minLng;
-    for (final s in widget.stops) {
-      minLat = minLat < s.position.latitude ? minLat : s.position.latitude;
-      maxLat = maxLat > s.position.latitude ? maxLat : s.position.latitude;
-      minLng = minLng < s.position.longitude ? minLng : s.position.longitude;
-      maxLng = maxLng > s.position.longitude ? maxLng : s.position.longitude;
+    for (final p in points) {
+      minLat = minLat < p.latitude ? minLat : p.latitude;
+      maxLat = maxLat > p.latitude ? maxLat : p.latitude;
+      minLng = minLng < p.longitude ? minLng : p.longitude;
+      maxLng = maxLng > p.longitude ? maxLng : p.longitude;
     }
     await controller.animateCamera(
       CameraUpdate.newLatLngBounds(
@@ -461,6 +481,14 @@ class _FullRouteMapState extends State<FullRouteMap>
           children: [
             _buildHeader(context),
             _buildStatsBar(),
+            if (widget.untrackedKm > 0)
+              Padding(
+                padding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 10.h),
+                child: UntrackedNote(
+                  km: widget.untrackedKm,
+                  stretches: widget.untrackedStretches,
+                ),
+              ),
             Expanded(
               child: FadeTransition(
                 opacity: _fade,
@@ -470,7 +498,10 @@ class _FullRouteMapState extends State<FullRouteMap>
                       child: _bitmapsReady
                           ? GoogleMap(
                               initialCameraPosition: CameraPosition(
-                                target: widget.stops.first.position,
+                                target: widget.stops.isNotEmpty
+                                    ? widget.stops.first.position
+                                    : (widget.lastLocation ??
+                                        const LatLng(11.1271, 78.6569)),
                                 zoom: 11.5,
                               ),
                               mapType: _mapType,
@@ -676,13 +707,28 @@ class _FullRouteMapState extends State<FullRouteMap>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _legendRow('IN', _greenAccent, 'Punch-In'),
-            SizedBox(height: 6.h),
-            _legendRow('OUT', _outRed, 'Punch-Out'),
-            if (milestoneStops(widget.stops).isNotEmpty) ...[
+            if (widget.lastLocation != null) ...[
+              _legendDotRow(
+                trackingStatusColor(widget.currentStatus),
+                'Live (${trackingStatusLabel(widget.currentStatus)})',
+              ),
               SizedBox(height: 6.h),
-              _legendRow('1', milestonePinColor, 'Visit / Centre'),
             ],
+            _legendDotRow(eventWaypointColors['PUNCH_IN']!, 'Punch In'),
+            SizedBox(height: 6.h),
+            _legendDotRow(eventWaypointColors['PUNCH_OUT']!, 'Punch Out'),
+            SizedBox(height: 6.h),
+            _legendDotRow(eventWaypointColors['COLLECTION']!, 'Collection'),
+            SizedBox(height: 6.h),
+            _legendDotRow(
+              eventWaypointColors['CENTER_CREATED']!,
+              'Center Created',
+            ),
+            SizedBox(height: 6.h),
+            _legendDotRow(
+              eventWaypointColors['MEMBER_ENROLLED']!,
+              'Member Enrolled',
+            ),
             SizedBox(height: 6.h),
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -702,29 +748,24 @@ class _FullRouteMapState extends State<FullRouteMap>
                 ),
               ],
             ),
+            if (widget.gaps.isNotEmpty) ...[
+              SizedBox(height: 6.h),
+              const UntrackedLegend(),
+            ],
           ],
         ),
       ),
     );
   }
 
-  Widget _legendRow(String badge, Color color, String label) {
+  Widget _legendDotRow(Color color, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 24.w,
-          height: 24.w,
-          alignment: Alignment.center,
+          width: 10.w,
+          height: 10.w,
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          child: Text(
-            badge,
-            style: GoogleFonts.inter(
-              fontSize: 7.5.sp,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-            ),
-          ),
         ),
         SizedBox(width: 8.w),
         Text(label, style: GoogleFonts.inter(fontSize: 10.5.sp, color: _darkText)),

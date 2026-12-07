@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/api.dart';
+import 'package:sarvam/controller/auth_controller.dart';
+import 'package:sarvam/services/device_session.dart';
 import 'package:sarvam/services/secure_session_service.dart';
 
 /// One refresh at a time across every ApiClient instance.
@@ -99,6 +101,16 @@ class ApiClient extends GetConnect {
             request.headers['Authorization'] = 'Bearer $newAccessToken';
             return request;
           }
+        }
+
+        // This phone was removed from the account → sign it out.
+        final removed = DeviceSession.removalMessage(
+          response.statusCode,
+          response.body,
+        );
+        if (removed != null) {
+          unawaited(AuthController.signOutRemovedPhone(removed));
+          return request;
         }
 
         // 403 with account inactive/exited → real logout.
