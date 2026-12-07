@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -261,7 +262,7 @@ class ArrearCollectionController extends GetxController {
                 resBody['message'] ??
                 'Arrear collection submitted for Review.',
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: const Color(0xFF008A3D),
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
           );
           return true;

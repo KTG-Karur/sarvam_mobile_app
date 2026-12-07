@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class HrDashboard extends StatefulWidget {
 
 class _HrDashboardState extends State<HrDashboard>
     with SingleTickerProviderStateMixin {
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -53,7 +54,7 @@ class _HrDashboardState extends State<HrDashboard>
     _HrShortcutDef(
       icon: Icons.dashboard_customize_rounded,
       label: 'HR\nDashboard',
-      color: const Color(0xFF0D6842),
+      color: AppColors.primary,
       destination: const HrSectionScreen(section: HrSection.dashboard),
     ),
     _HrShortcutDef(
@@ -109,7 +110,7 @@ class _HrDashboardState extends State<HrDashboard>
             Container(
               padding: EdgeInsets.all(6.w),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F5E9),
+                color: AppColors.primaryTint,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Icon(
@@ -134,7 +135,7 @@ class _HrDashboardState extends State<HrDashboard>
             margin: EdgeInsets.only(right: 16.w),
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F5E9),
+              color: AppColors.primaryTint,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Text(
@@ -208,7 +209,7 @@ class _HrDashboardState extends State<HrDashboard>
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0D6842).withOpacity(0.2),
+            color: AppColors.primary.withOpacity(0.2),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -300,7 +301,7 @@ class _HrDashboardState extends State<HrDashboard>
                 style: TextStyle(
                   fontSize: 11.sp,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0D6842),
+                  color: AppColors.primary,
                   height: 1.2,
                 ),
               ),
@@ -324,7 +325,7 @@ class _HrDashboardState extends State<HrDashboard>
         icon: Icons.event_available_rounded,
         label: "Today's Attendance",
         value: '118 / 124',
-        color: const Color(0xFF0D6842),
+        color: AppColors.primary,
       ),
       _HrHighlight(
         icon: Icons.beach_access_rounded,
@@ -495,7 +496,7 @@ class HrSectionScreen extends StatelessWidget {
   Color get _accent {
     switch (section) {
       case HrSection.dashboard:
-        return const Color(0xFF0D6842);
+        return AppColors.primary;
       case HrSection.attendance:
         return const Color(0xFF0284C7);
       case HrSection.employees:

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/utils/center_formatter.dart';
 
@@ -159,7 +160,7 @@ class IdDropdown extends StatelessWidget {
             Icon(
               Icons.search_rounded,
               size: 18,
-              color: enabled ? const Color(0xFF0D6842) : const Color(0xFF94A3B8),
+              color: enabled ? AppColors.primary : const Color(0xFF94A3B8),
             ),
             const SizedBox(width: 4),
             Icon(
@@ -272,7 +273,7 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
               decoration: InputDecoration(
                 hintText: 'Search ${widget.label.toLowerCase()}...',
                 hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF0D6842), size: 20),
+                prefixIcon: Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear, size: 18, color: Color(0xFF64748B)),
@@ -296,7 +297,7 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: Color(0xFF0D6842), width: 1.5),
+                  borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                 ),
               ),
             ),
@@ -347,14 +348,14 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                                      color: isSelected ? const Color(0xFF0D6842) : const Color(0xFF1E293B),
+                                      color: isSelected ? AppColors.primary : const Color(0xFF1E293B),
                                     ),
                                   ),
                                 ),
                                 if (isSelected)
-                                  const Icon(
+                                  Icon(
                                     Icons.check_circle_rounded,
-                                    color: Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                     size: 18,
                                   ),
                               ],

@@ -1,3 +1,5 @@
+import 'package:sarvam/theme/app_colors.dart';
+import 'package:sarvam/services/brand_theme_service.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/api.dart';
 import 'package:sarvam/constant/companies.dart';
@@ -160,7 +162,7 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                       child: IconButton(
                         icon: Icon(
                           Icons.arrow_back,
-                          color: const Color(0xFF0D6842),
+                          color: AppColors.primary,
                           size: 26.sp,
                         ),
                         onPressed: () => Get.back(),
@@ -175,11 +177,16 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                           SizedBox(height: 4.h),
 
                           Center(
-                            child: Image.asset(
-                              Companies.logoForUrl(Api.baseUrl),
+                            child: Obx(() => Image.network(
+                              BrandThemeService.to.logoUrl,
                               height: 75.h,
                               fit: BoxFit.contain,
-                            ),
+                              errorBuilder: (_, __, ___) => Image.asset(
+                                Companies.logoForUrl(Api.baseUrl),
+                                height: 75.h,
+                                fit: BoxFit.contain,
+                              ),
+                            )),
                           ),
                           SizedBox(height: 16.h),
 
@@ -292,8 +299,8 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                                           borderRadius: BorderRadius.circular(
                                             10.r,
                                           ),
-                                          borderSide: const BorderSide(
-                                            color: Color(0xFF0D6842),
+                                          borderSide: BorderSide(
+                                            color: AppColors.primary,
                                             width: 1.5,
                                           ),
                                         ),
@@ -313,12 +320,12 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                                   _showEnterMpin
                                       ? Icons.visibility_off_outlined
                                       : Icons.visibility_outlined,
-                                  color: const Color(0xFF0D6842),
+                                  color: AppColors.primary,
                                   size: 18.sp,
                                 ),
-                                label: const Text(
+                                label: Text(
                                   '',
-                                  style: TextStyle(color: Color(0xFF0D6842)),
+                                  style: TextStyle(color: AppColors.primary),
                                 ),
                                 style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
@@ -411,8 +418,8 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                                           borderRadius: BorderRadius.circular(
                                             10.r,
                                           ),
-                                          borderSide: const BorderSide(
-                                            color: Color(0xFF0D6842),
+                                          borderSide: BorderSide(
+                                            color: AppColors.primary,
                                             width: 1.5,
                                           ),
                                         ),
@@ -432,12 +439,12 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                                   _showConfirmMpin
                                       ? Icons.visibility_off_outlined
                                       : Icons.visibility_outlined,
-                                  color: const Color(0xFF0D6842),
+                                  color: AppColors.primary,
                                   size: 18.sp,
                                 ),
-                                label: const Text(
+                                label: Text(
                                   '',
-                                  style: TextStyle(color: Color(0xFF0D6842)),
+                                  style: TextStyle(color: AppColors.primary),
                                 ),
                                 style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
@@ -460,7 +467,7 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                               color: const Color(0xFFF4FAF7),
                               borderRadius: BorderRadius.circular(12.r),
                               border: Border.all(
-                                color: const Color(0xFFE8F5E9),
+                                color: AppColors.primaryTint,
                                 width: 1,
                               ),
                             ),
@@ -469,13 +476,13 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                               children: [
                                 Container(
                                   padding: EdgeInsets.all(6.w),
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFFE8F5E9),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primaryTint,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Icon(
                                     Icons.verified_user,
-                                    color: const Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                     size: 16.sp,
                                   ),
                                 ),
@@ -503,8 +510,8 @@ class _SetMpinScreenState extends State<SetMpinScreen> {
                             child: ElevatedButton(
                               onPressed: _submitting ? null : _handleSetMpin,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF0D6842),
-                                disabledBackgroundColor: const Color(0xFF0D6842).withValues(alpha: 0.6),
+                                backgroundColor: AppColors.primary,
+                                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(27.r),
                                 ),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,7 +53,7 @@ class AmHome extends StatefulWidget {
 
 class _AmHomeState extends State<AmHome>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   late final DashboardController _dashboardController;
@@ -182,7 +183,7 @@ class _AmHomeState extends State<AmHome>
       return const Color(0xFFB45309);
     }
     if (_punchedOutToday || _presentToday) {
-      return const Color(0xFF0D6842);
+      return AppColors.primary;
     }
     return const Color(0xFFDC2626);
   }
@@ -192,7 +193,7 @@ class _AmHomeState extends State<AmHome>
       return const Color(0xFFFEF3C7);
     }
     if (_punchedOutToday || _presentToday) {
-      return const Color(0xFFE8F5E9);
+      return AppColors.primaryTint;
     }
     return const Color(0xFFFEF2F2);
   }
@@ -216,11 +217,11 @@ class _AmHomeState extends State<AmHome>
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.exit_to_app_rounded, color: const Color(0xFF0D6842), size: 22.sp),
+              child: Icon(Icons.exit_to_app_rounded, color: AppColors.primary, size: 22.sp),
             ),
             SizedBox(width: 10.w),
             Text(
@@ -245,7 +246,7 @@ class _AmHomeState extends State<AmHome>
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),
@@ -370,7 +371,7 @@ class _AmHomeState extends State<AmHome>
   Widget _buildDashboardBody() {
     final data = _dashboardController.taskDetails;
     if (_dashboardController.isTaskDetailsLoading.value && data.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: _green));
+      return Center(child: CircularProgressIndicator(color: _green));
     }
 
     if (data.isEmpty) {
@@ -591,7 +592,7 @@ class _AmHomeState extends State<AmHome>
 
   Widget _buildModulesBody() {
     if (!_roleChecked) {
-      return const Center(child: CircularProgressIndicator(color: _green));
+      return Center(child: CircularProgressIndicator(color: _green));
     }
     if (!_isAreaManager) {
       return _buildAccessDenied();
@@ -1280,7 +1281,7 @@ class _AmHomeState extends State<AmHome>
                       ? SizedBox(
                           width: 22.sp,
                           height: 22.sp,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
                             color: _green,
                           ),
@@ -1416,7 +1417,7 @@ class _AmHomeState extends State<AmHome>
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0D6842),
+                backgroundColor: AppColors.primary,
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.r),
@@ -1460,7 +1461,7 @@ class _AmHomeState extends State<AmHome>
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return SizedBox(
                   height: 200.h,
-                  child: const Center(
+                  child: Center(
                     child: CircularProgressIndicator(color: _green),
                   ),
                 );

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -16,7 +17,7 @@ class ForeclosureApproval extends StatefulWidget {
 }
 
 class _ForeclosureApprovalState extends State<ForeclosureApproval> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _border = Color(0xFFE8F0EB);
@@ -149,7 +150,7 @@ class _ForeclosureApprovalState extends State<ForeclosureApproval> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: _green),
+            icon: Icon(Icons.refresh_rounded, color: _green),
             onPressed: () => _controller.fetchPendingForeclosures(),
           ),
         ],
@@ -161,7 +162,7 @@ class _ForeclosureApprovalState extends State<ForeclosureApproval> {
             Expanded(
               child: Obx(() {
                 if (_controller.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator(color: _green));
+                  return Center(child: CircularProgressIndicator(color: _green));
                 }
 
                 if (_controller.pendingItems.isEmpty) {

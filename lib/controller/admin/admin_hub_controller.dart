@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/constant/api.dart';
@@ -227,7 +228,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Region created successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Region created successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadRegions();
         return true;
       } else {
@@ -254,7 +255,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Region updated successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Region updated successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadRegions();
         return true;
       } else {
@@ -318,7 +319,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Division created successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Division created successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadDivisions();
         return true;
       } else {
@@ -346,7 +347,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Division updated successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Division updated successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadDivisions();
         return true;
       } else {
@@ -410,7 +411,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Area created successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Area created successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadAreas();
         return true;
       } else {
@@ -438,7 +439,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Area updated successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Area updated successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadAreas();
         return true;
       } else {
@@ -498,7 +499,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Branch created successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Branch created successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadBranches();
         return true;
       } else {
@@ -522,7 +523,7 @@ class AdminHubController extends GetxController {
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
-        Get.snackbar('Success', 'Branch updated successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Branch updated successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadBranches();
         return true;
       } else {
@@ -545,7 +546,7 @@ class AdminHubController extends GetxController {
       final response = await _connect.delete('${Api.regionsUrl}/$id');
       if (response.statusCode == 200 || (response.body != null && response.body['success'] == true)) {
         regions.removeWhere((r) => r.id == id);
-        Get.snackbar('Success', 'Region deleted successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Region deleted successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadRegions();
         return true;
       } else {
@@ -567,7 +568,7 @@ class AdminHubController extends GetxController {
       final response = await _connect.delete('${Api.divisionsUrl}/$id');
       if (response.statusCode == 200 || (response.body != null && response.body['success'] == true)) {
         divisions.removeWhere((d) => d.id == id);
-        Get.snackbar('Success', 'Division deleted successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Division deleted successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadDivisions();
         return true;
       } else {
@@ -589,7 +590,7 @@ class AdminHubController extends GetxController {
       final response = await _connect.delete('${Api.areasUrl}/$id');
       if (response.statusCode == 200 || (response.body != null && response.body['success'] == true)) {
         areas.removeWhere((a) => a.id == id);
-        Get.snackbar('Success', 'Area deleted successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Area deleted successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadAreas();
         return true;
       } else {
@@ -611,7 +612,7 @@ class AdminHubController extends GetxController {
       final response = await _connect.delete('${Api.branchesUrl}/$id');
       if (response.statusCode == 200 || (response.body != null && response.body['success'] == true)) {
         branches.removeWhere((b) => b.id == id);
-        Get.snackbar('Success', 'Branch deleted successfully', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Success', 'Branch deleted successfully', backgroundColor: AppColors.primary, colorText: Colors.white);
         await loadBranches();
         return true;
       } else {
@@ -675,7 +676,7 @@ class AdminHubController extends GetxController {
     Get.snackbar(
       'Reset Successful',
       'Reverted to previous saved configuration.',
-      backgroundColor: const Color(0xFF0D6842),
+      backgroundColor: AppColors.primary,
       colorText: Colors.white,
     );
   }
@@ -743,7 +744,7 @@ class AdminHubController extends GetxController {
 
       if (response.statusCode == 200 && response.body != null && response.body['success'] == true) {
         originalMappings.assignAll(Map.from(productMappings));
-        Get.snackbar('Mapping Updated', 'Branch product access mapped successfully.', backgroundColor: const Color(0xFF0D6842), colorText: Colors.white);
+        Get.snackbar('Mapping Updated', 'Branch product access mapped successfully.', backgroundColor: AppColors.primary, colorText: Colors.white);
         return true;
       } else {
         final msg = response.body?['error'] ?? response.body?['message'] ?? 'Failed to update mappings';
@@ -798,7 +799,7 @@ class AdminHubController extends GetxController {
         Get.snackbar(
           'Success',
           'Branch lock extended successfully',
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
           snackPosition: SnackPosition.TOP,
           margin: const EdgeInsets.all(16),
@@ -871,7 +872,7 @@ class AdminHubController extends GetxController {
         Get.snackbar(
           'Saved',
           'Maximum members per group is now $maxMembers.',
-          backgroundColor: const Color(0xFF0D6842),
+          backgroundColor: AppColors.primary,
           colorText: Colors.white,
         );
         return true;

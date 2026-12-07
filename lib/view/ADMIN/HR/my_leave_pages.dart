@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,7 @@ extension LeaveStatusX on LeaveStatus {
       case LeaveStatus.pending:
         return const Color(0xFFB45309);
       case LeaveStatus.approved:
-        return const Color(0xFF0D6842);
+        return AppColors.primary;
       case LeaveStatus.rejected:
         return const Color(0xFFDC2626);
       case LeaveStatus.cancelled:
@@ -135,7 +136,7 @@ class LeaveRequestItem {
   }
 }
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _navy = Color(0xFF0F172A);
 const _muted = Color(0xFF64748B);
 
@@ -227,7 +228,7 @@ class _MyLeaveRequestsPageState extends State<MyLeaveRequestsPage> {
           Expanded(
             child: Obx(() {
               if (_controller.isLoading.value && _controller.leaveApplications.isEmpty) {
-                return const Center(child: CircularProgressIndicator(color: _green));
+                return Center(child: CircularProgressIndicator(color: _green));
               }
               final items = _filtered(_controller.leaveApplications);
 
@@ -351,7 +352,7 @@ class _LeaveRequestCard extends StatelessWidget {
                 width: 40.w,
                 height: 40.w,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F5E9),
+                  color: AppColors.primaryTint,
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
@@ -511,7 +512,7 @@ class LeaveRequestDetailsPage extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(14.w),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F5E9),
+                color: AppColors.primaryTint,
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Row(
@@ -575,8 +576,8 @@ class LeaveRequestDetailsPage extends StatelessWidget {
                     Container(
                       width: 36.w,
                       height: 36.w,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFE8F5E9),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryTint,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(r.$1, color: _green, size: 18.sp),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,7 +11,7 @@ import 'package:sarvam/services/member_individual_api_service.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 import 'package:sarvam/view/shared/highmark_report_sheet.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -111,14 +112,14 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
           backgroundColor: Colors.white,
           leading: IconButton(
             onPressed: () => Navigator.maybePop(context),
-            icon: const Icon(Icons.arrow_back, color: _green),
+            icon: Icon(Icons.arrow_back, color: _green),
           ),
           title: Text(
             'Disbursement Approval',
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF10472A),
+              color: AppColors.primaryDarker,
             ),
           ),
         ),
@@ -126,7 +127,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
           top: false,
           child: Obx(() {
             if (controller.isLoadingBranches.value && controller.branches.isEmpty) {
-              return const Center(child: CircularProgressIndicator(color: _green));
+              return Center(child: CircularProgressIndicator(color: _green));
             }
             return RefreshIndicator(
               color: _green,
@@ -386,7 +387,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
           ),
           SizedBox(height: 10.h),
           if (controller.isFetchingPending.value)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator(color: _green)),
             )
@@ -593,7 +594,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
               return Container(
                 height: 250.h,
                 alignment: Alignment.center,
-                child: const CircularProgressIndicator(color: _green),
+                child: CircularProgressIndicator(color: _green),
               );
             }
 
@@ -711,7 +712,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.4),
+                      borderSide: BorderSide(color: _green, width: 1.4),
                     ),
                   ),
                   hint: const Text('Select Frequency'),
@@ -809,7 +810,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
                               Get.snackbar(
                                 'Success',
                                 'Loan product updated successfully.',
-                                backgroundColor: const Color(0xFF00843D),
+                                backgroundColor: AppColors.primary,
                                 colorText: Colors.white,
                               );
                               if (ctx.mounted) Navigator.pop(ctx);
@@ -990,7 +991,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
+                    color: AppColors.primaryTint,
                     borderRadius: BorderRadius.circular(6.r),
                     border: Border.all(color: const Color(0xFFA7F3D0)),
                   ),
@@ -1025,7 +1026,7 @@ class _DisbursementApprovalState extends State<DisbursementApproval> {
               ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _green,
-                side: const BorderSide(color: _green),
+                side: BorderSide(color: _green),
                 padding: EdgeInsets.symmetric(vertical: 6.h),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.r),
@@ -1432,7 +1433,7 @@ class _MemberVerificationBottomSheetState
           const Divider(height: 1),
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator(color: _green))
+                ? Center(child: CircularProgressIndicator(color: _green))
                 : _errorMessage != null
                     ? Center(
                         child: Text(
@@ -1448,7 +1449,7 @@ class _MemberVerificationBottomSheetState
   }
 
   Widget _buildStatusPill(String label, bool isDone) {
-    final color = isDone ? const Color(0xFF00843D) : const Color(0xFFD97706);
+    final color = isDone ? AppColors.primary : const Color(0xFFD97706);
     final bg = isDone ? const Color(0xFFE8F7EE) : const Color(0xFFFEF3C7);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
@@ -2017,7 +2018,7 @@ class _MemberVerificationBottomSheetState
         child: SizedBox(
           width: 16.sp,
           height: 16.sp,
-          child: const CircularProgressIndicator(strokeWidth: 2, color: _green),
+          child: CircularProgressIndicator(strokeWidth: 2, color: _green),
         ),
       );
     } else {

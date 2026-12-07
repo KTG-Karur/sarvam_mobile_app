@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -89,7 +90,7 @@ class MemberUpdateForm extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Update Member'),
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF10472A),
+        foregroundColor: AppColors.primaryDarker,
         elevation: 0,
       ),
       body: Obx(() {
@@ -98,12 +99,12 @@ class MemberUpdateForm extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const CircularProgressIndicator(color: Color(0xFF00843D)),
+                CircularProgressIndicator(color: AppColors.primary),
                 const SizedBox(height: 16),
                 Text(
                   controller.loadingMessage.value,
-                  style: const TextStyle(
-                    color: Color(0xFF10472A),
+                  style: TextStyle(
+                    color: AppColors.primaryDarker,
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -427,7 +428,7 @@ class MemberUpdateForm extends StatelessWidget {
                 ? const SizedBox(width: 20, height: 20, child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator(strokeWidth: 2)))
                 : TextButton(
                     onPressed: () => controller.onIfscChanged(controller.ifscCodeCtrl.text),
-                    child: const Text('Verify', style: TextStyle(color: enrollmentGreen, fontWeight: FontWeight.bold)),
+                    child: Text('Verify', style: TextStyle(color: enrollmentGreen, fontWeight: FontWeight.bold)),
                   ),
           ),
           if (controller.ifscLookupAddress.value.isNotEmpty)
@@ -946,7 +947,7 @@ class MemberUpdateForm extends StatelessWidget {
                       api: controller.api,
                       rawUrlOrKey: url,
                       fit: BoxFit.cover,
-                      errorWidget: const Icon(Icons.qr_code_2_rounded, size: 40, color: enrollmentGreen),
+                      errorWidget: Icon(Icons.qr_code_2_rounded, size: 40, color: enrollmentGreen),
                     ),
                   ),
                 ),
@@ -982,7 +983,7 @@ class MemberUpdateForm extends StatelessWidget {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: enrollmentGreen,
             borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
           ),
@@ -1189,7 +1190,7 @@ class MemberUpdateForm extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined, color: enrollmentGreen),
+                leading: Icon(Icons.camera_alt_outlined, color: enrollmentGreen),
                 title: const Text('Take Photo (Camera)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                 onTap: () {
                   Navigator.pop(bottomContext);
@@ -1202,7 +1203,7 @@ class MemberUpdateForm extends StatelessWidget {
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: enrollmentGreen),
+                leading: Icon(Icons.photo_library_outlined, color: enrollmentGreen),
                 title: const Text('Choose from Photo Gallery', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                 onTap: () {
                   Navigator.pop(bottomContext);
@@ -1216,7 +1217,7 @@ class MemberUpdateForm extends StatelessWidget {
               if (allowPdf) ...[
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.picture_as_pdf_outlined, color: enrollmentGreen),
+                  leading: Icon(Icons.picture_as_pdf_outlined, color: enrollmentGreen),
                   title: const Text('Choose PDF / Document File', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                   onTap: () {
                     Navigator.pop(bottomContext);
@@ -1319,12 +1320,12 @@ class MemberUpdateForm extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(_steps[index].$2, color: isActive ? const Color(0xFF00843D) : Colors.grey),
+                Icon(_steps[index].$2, color: isActive ? AppColors.primary : Colors.grey),
                 Text(
                   _steps[index].$1,
                   style: TextStyle(
                     fontSize: 10,
-                    color: isActive ? const Color(0xFF00843D) : Colors.grey,
+                    color: isActive ? AppColors.primary : Colors.grey,
                     fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                   ),
                   textAlign: TextAlign.center,
@@ -1363,7 +1364,7 @@ class MemberUpdateForm extends StatelessWidget {
                 controller.submitUpdate();
               }
             },
-            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF00843D)),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
             child: Text(controller.currentStep.value == _steps.length - 1 ? 'Update Member' : 'Next'),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -115,7 +116,7 @@ CbLoanStatus cbLoanStatus(Map<String, dynamic> loan) {
 
 // ── Shared styling ────────────────────────────────────────────────────────
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkGreen = Color(0xFF073E23);
 const _muted = Color(0xFF64748B);
 const _border = Color(0xFFD2E9DB);
@@ -217,7 +218,7 @@ class HighmarkCbSummary extends StatelessWidget {
             label: const Text('CRIF Original View'),
             style: OutlinedButton.styleFrom(
               foregroundColor: _green,
-              side: const BorderSide(color: _green),
+              side: BorderSide(color: _green),
             ),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,7 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sarvam/controller/final_disbursement_controller.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -78,14 +79,14 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
           backgroundColor: Colors.white,
           leading: IconButton(
             onPressed: () => Navigator.maybePop(context),
-            icon: const Icon(Icons.arrow_back, color: _green),
+            icon: Icon(Icons.arrow_back, color: _green),
           ),
           title: Text(
             'Final Disbursement',
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF10472A),
+              color: AppColors.primaryDarker,
             ),
           ),
         ),
@@ -93,7 +94,7 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
           top: false,
           child: Obx(() {
             if (controller.isLoading.value && controller.branch.value == null) {
-              return const Center(child: CircularProgressIndicator(color: _green));
+              return Center(child: CircularProgressIndicator(color: _green));
             }
             return RefreshIndicator(
               color: _green,
@@ -378,7 +379,7 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
                     : controller.refreshMemberIndividualStatuses,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _green,
-                  side: const BorderSide(color: _green),
+                  side: BorderSide(color: _green),
                   padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -387,7 +388,7 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
                     ? SizedBox(
                         width: 12.sp,
                         height: 12.sp,
-                        child: const CircularProgressIndicator(
+                        child: CircularProgressIndicator(
                           strokeWidth: 2,
                           color: _green,
                         ),
@@ -503,7 +504,7 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
               onPressed: () => controller.setAttendanceForAll('PRESENT'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _green,
-                side: const BorderSide(color: _green),
+                side: BorderSide(color: _green),
                 padding: EdgeInsets.symmetric(vertical: 9.h),
               ),
               icon: const Icon(Icons.check_circle_outline_rounded, size: 15),
@@ -1293,7 +1294,7 @@ class _FinalDisbursementState extends State<FinalDisbursement> {
           SizedBox(height: 10.h),
           Obx(() {
             if (controller.isLoadingIndexes.value) {
-              return const Padding(
+              return Padding(
                 padding: EdgeInsets.all(24.0),
                 child: Center(child: CircularProgressIndicator(color: _green)),
               );

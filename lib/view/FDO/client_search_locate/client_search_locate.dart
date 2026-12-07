@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sarvam/view/FDO/client_search_locate/tabs/locate_client_tab.dart';
@@ -11,7 +12,7 @@ class ClientSearchLocate extends StatefulWidget {
 }
 
 class _ClientSearchLocateState extends State<ClientSearchLocate> with SingleTickerProviderStateMixin {
-  static const _green = Color(0xFF008A3D);
+  static final _green = AppColors.primary;
   late TabController _tabController;
 
   @override

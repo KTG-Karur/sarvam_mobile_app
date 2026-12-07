@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/foundation.dart';
@@ -37,9 +38,9 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
   // ── Colors ────────────────────────────────────────────────────────────────
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
-  static const _greenAccent = Color(0xFF0D6842);
+  static final _greenAccent = AppColors.primary;
   static const _yellowText = Color(0xFFB45309);
-  static const _lightGreenBg = Color(0xFFE8F5E9);
+  static final _lightGreenBg = AppColors.primaryTint;
   static const _lightYellowBg = Color(0xFFFFF8E1);
   static const _borderColor = Color(0xFFE2E8F0);
 
@@ -692,7 +693,7 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
                 SizedBox(
                   width: 16.w,
                   height: 16.w,
-                  child: const CircularProgressIndicator(
+                  child: CircularProgressIndicator(
                     strokeWidth: 2,
                     color: _greenAccent,
                   ),

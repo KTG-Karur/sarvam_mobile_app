@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,7 +17,7 @@ class _MeetingPlacesListState extends State<MeetingPlacesList> {
   final TextEditingController _searchController = TextEditingController();
   String _filterQuery = '';
 
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -48,7 +49,7 @@ class _MeetingPlacesListState extends State<MeetingPlacesList> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: _primaryGreen),
+            icon: Icon(Icons.refresh_rounded, color: _primaryGreen),
             onPressed: () => _controller.loadMeetingPlaces(),
           ),
         ],
@@ -60,7 +61,7 @@ class _MeetingPlacesListState extends State<MeetingPlacesList> {
             Expanded(
               child: Obx(() {
                 if (_controller.isLoading.value) {
-                  return const Center(
+                  return Center(
                     child: CircularProgressIndicator(color: _primaryGreen),
                   );
                 }

@@ -48,7 +48,7 @@ class MemberDetailsTab extends StatelessWidget {
                 maxLength: 12,
                 suffixIcon: IconButton(
                   tooltip: 'Scan Aadhaar Card',
-                  icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+                  icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
                   onPressed: () => _showScanDialog(
                     context,
                     'Aadhaar Card',
@@ -90,7 +90,7 @@ class MemberDetailsTab extends StatelessWidget {
                 errorText: controller.pancardNoError.value,
                 suffixIcon: IconButton(
                   tooltip: 'Scan PAN Card',
-                  icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+                  icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
                   onPressed: () => _showScanDialog(
                     context,
                     'PAN Card',
@@ -114,7 +114,7 @@ class MemberDetailsTab extends StatelessWidget {
                 errorText: controller.votersIdNoError.value,
                 suffixIcon: IconButton(
                   tooltip: 'Scan Voter ID',
-                  icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+                  icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
                   onPressed: () => _showScanDialog(
                     context,
                     'Voter ID',
@@ -181,9 +181,9 @@ class MemberDetailsTab extends StatelessWidget {
                   ),
                   if (controller.isFetchingPincode.value)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
+                      padding: EdgeInsets.only(bottom: 8),
                       child: Row(
-                        children: const [
+                        children: [
                           SizedBox(
                             width: 12,
                             height: 12,
@@ -269,7 +269,7 @@ class MemberDetailsTab extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Row(
           children: [
-            const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -307,7 +307,7 @@ class MemberDetailsTab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: const BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
+                    style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
                     label: const Text('Gallery'),
                     onPressed: () async {

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/client_enrollment/enrollment_options.dart';
@@ -376,7 +377,7 @@ mixin EnrollmentSubmitMixin on GetxController {
       Get.snackbar(
         'Enrollment Submitted',
         'Client ${result['clientId'] ?? ''} enrolled successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;

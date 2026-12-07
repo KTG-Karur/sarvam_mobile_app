@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/services/enrollment_api_service.dart';
@@ -585,7 +586,7 @@ mixin EnrollmentLookupsMixin on GetxController {
       Get.snackbar(
         'Credit Check Complete',
         'Highmark report retrieved successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     } catch (e) {

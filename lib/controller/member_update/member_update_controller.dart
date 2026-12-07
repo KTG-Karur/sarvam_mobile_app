@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -486,7 +487,7 @@ class MemberUpdateController extends GetxController
     if (state?.id != null) {
       try {
         Get.dialog(
-          const Center(child: CircularProgressIndicator(color: Color(0xFF00843D))),
+          Center(child: CircularProgressIndicator(color: AppColors.primary)),
           barrierDismissible: false,
         );
         await api.deleteKycDocument(clientId: clientId, documentId: state!.id!);

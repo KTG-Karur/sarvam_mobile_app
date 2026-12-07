@@ -1,10 +1,11 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/group_assignment_controller.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/save_assignment_dialog.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _removeFromGroupValue = '';
 
 class ReassignGroupTab extends StatefulWidget {
@@ -66,7 +67,7 @@ class _ReassignGroupTabState extends State<ReassignGroupTab> {
               );
             }
             if (controller.isLoadingReassignCenter.value) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: _green),
               );
             }

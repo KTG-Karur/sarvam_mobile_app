@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -620,7 +621,7 @@ mixin EnrollmentRenewalMixin on GetxController {
       Get.snackbar(
         'Renewal loan submitted',
         'Loan ${result['loanNumber'] ?? ''} is now in the BM → AM → QC → Admin approval queue.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;

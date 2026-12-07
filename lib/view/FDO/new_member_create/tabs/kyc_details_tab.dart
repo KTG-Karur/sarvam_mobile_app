@@ -343,7 +343,7 @@ class KycDetailsTab extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined, color: enrollmentGreen),
+                leading: Icon(Icons.camera_alt_outlined, color: enrollmentGreen),
                 title: const Text('Take Photo (Camera)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                 onTap: () {
                   Navigator.pop(bottomContext);
@@ -356,7 +356,7 @@ class KycDetailsTab extends StatelessWidget {
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: enrollmentGreen),
+                leading: Icon(Icons.photo_library_outlined, color: enrollmentGreen),
                 title: const Text('Choose from Photo Gallery', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                 onTap: () {
                   Navigator.pop(bottomContext);
@@ -372,10 +372,10 @@ class KycDetailsTab extends StatelessWidget {
                   documentType.toLowerCase().contains('pan')) ...[
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+                  leading: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
                   title: Text(
                     'Scan & Auto-Fill ${documentType.toLowerCase().contains('aadhaar') ? 'Aadhaar No' : 'PAN Card No'}',
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: enrollmentGreen),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: enrollmentGreen),
                   ),
                   onTap: () {
                     Navigator.pop(bottomContext);
@@ -386,7 +386,7 @@ class KycDetailsTab extends StatelessWidget {
               if (allowPdf) ...[
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.picture_as_pdf_outlined, color: enrollmentGreen),
+                  leading: Icon(Icons.picture_as_pdf_outlined, color: enrollmentGreen),
                   title: const Text('Choose PDF / Document File', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                   onTap: () {
                     Navigator.pop(bottomContext);
@@ -416,7 +416,7 @@ class KycDetailsTab extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
         title: Row(
           children: [
-            const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             SizedBox(width: 8.w),
             Expanded(
               child: Text(

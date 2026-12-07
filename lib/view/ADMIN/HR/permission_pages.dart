@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -18,7 +19,7 @@ import 'package:sarvam/view/ADMIN/HR/regularization_pages.dart' show Regularizat
 // overlap with another request that day, approval flow, hours quota).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _navy = Color(0xFF0F172A);
 const _muted = Color(0xFF64748B);
 const _border = Color(0xFFE2E8F0);
@@ -319,7 +320,7 @@ class _ApplyPermissionPageState extends State<ApplyPermissionPage> {
         ],
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _green))
+          ? Center(child: CircularProgressIndicator(color: _green))
           : _loadError != null
               ? Center(
                   child: Padding(
@@ -342,7 +343,7 @@ class _ApplyPermissionPageState extends State<ApplyPermissionPage> {
                     children: [
                       Container(
                         padding: EdgeInsets.all(12.w),
-                        decoration: BoxDecoration(color: const Color(0xFFE8F5E9), borderRadius: BorderRadius.circular(12.r)),
+                        decoration: BoxDecoration(color: AppColors.primaryTint, borderRadius: BorderRadius.circular(12.r)),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -610,7 +611,7 @@ class _MyPermissionPageState extends State<MyPermissionPage> {
   }
 
   Widget _body() {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: _green));
+    if (_loading) return Center(child: CircularProgressIndicator(color: _green));
     if (_error != null && _items.isEmpty) return _message(Icons.cloud_off_rounded, _error!);
     final items = _visible;
     if (items.isEmpty) {

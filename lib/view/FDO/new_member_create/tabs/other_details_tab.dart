@@ -200,7 +200,7 @@ class OtherDetailsTab extends StatelessWidget {
               errorText: controller.ifscCodeError.value,
               suffixIcon: IconButton(
                 tooltip: 'Scan Bank Passbook / Cheque for IFSC',
-                icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+                icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
                 onPressed: () => _showScanDialog(
                   context,
                   'IFSC Code',
@@ -212,7 +212,7 @@ class OtherDetailsTab extends StatelessWidget {
               ),
             ),
             if (controller.isFetchingIfsc.value)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(bottom: 8),
                 child: Text(
                   'Fetching bank details...',
@@ -225,7 +225,7 @@ class OtherDetailsTab extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   'Bank Address: ${controller.ifscLookupAddress.value}',
-                  style: const TextStyle(fontSize: 11, color: enrollmentGreen),
+                  style: TextStyle(fontSize: 11, color: enrollmentGreen),
                 ),
               ),
           ],
@@ -242,7 +242,7 @@ class OtherDetailsTab extends StatelessWidget {
           errorText: controller.bankAcNoError.value,
           suffixIcon: IconButton(
             tooltip: 'Scan Bank Passbook for Account Number',
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             onPressed: () => _showScanDialog(
               context,
               'Bank Account Number',
@@ -305,7 +305,7 @@ class OtherDetailsTab extends StatelessWidget {
           required: controller.isRequired('smartCardNo'),
           suffixIcon: IconButton(
             tooltip: 'Scan Smart Card / Ration Card',
-            icon: const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            icon: Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             onPressed: () => _showScanDialog(
               context,
               'Smart Card Number',
@@ -338,7 +338,7 @@ class OtherDetailsTab extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Row(
           children: [
-            const Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
+            Icon(Icons.qr_code_scanner_rounded, color: enrollmentGreen),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -377,7 +377,7 @@ class OtherDetailsTab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: const BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
+                    style: OutlinedButton.styleFrom(foregroundColor: enrollmentGreen, side: BorderSide(color: enrollmentGreen), padding: const EdgeInsets.symmetric(vertical: 10)),
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
                     label: const Text('Gallery'),
                     onPressed: () async {

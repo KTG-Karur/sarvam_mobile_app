@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -26,7 +27,7 @@ class CorrectSingleCollection extends StatefulWidget {
 }
 
 class _CorrectSingleCollectionState extends State<CorrectSingleCollection> {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _darkGreen = Color(0xFF0B4A2C);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -274,7 +275,7 @@ class _CorrectSingleCollectionState extends State<CorrectSingleCollection> {
         if (_controller.isLoading.value && rows.isEmpty) {
           return Padding(
             padding: EdgeInsets.symmetric(vertical: 24.h),
-            child: const Center(child: CircularProgressIndicator(color: _green)),
+            child: Center(child: CircularProgressIndicator(color: _green)),
           );
         }
         if (_selectedClientId == null) {

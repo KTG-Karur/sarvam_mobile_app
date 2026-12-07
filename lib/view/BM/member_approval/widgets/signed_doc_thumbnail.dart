@@ -1,8 +1,9 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/member_approval_controller.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 
 /// Opens [url] in a full-screen, pinch-to-zoom dialog. Used for both the
 /// Member Approval detail screen and the Co-Applicant Approval row.
@@ -101,7 +102,7 @@ class _SignedDocThumbnailState extends State<SignedDocThumbnail> {
                   color: const Color(0xFFF7FBF7),
                 ),
                 child: url == null
-                    ? const Center(
+                    ? Center(
                         child: SizedBox(
                           width: 18,
                           height: 18,
@@ -112,7 +113,7 @@ class _SignedDocThumbnailState extends State<SignedDocThumbnail> {
                         ),
                       )
                     : !_isImage
-                    ? const Center(
+                    ? Center(
                         child: Icon(
                           Icons.picture_as_pdf_outlined,
                           color: _green,

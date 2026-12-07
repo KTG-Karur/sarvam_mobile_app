@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/page_access.dart';
 import 'package:sarvam/constant/roles.dart';
@@ -13,7 +14,7 @@ import 'package:sarvam/view/BM/member_individual/grt_session_conduct_screen.dart
 import 'package:sarvam/view/BM/member_individual/grt_session_create_dialog.dart';
 import 'package:sarvam/view/BM/member_individual/member_individual_detail.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -93,14 +94,14 @@ class _MemberIndividualState extends State<MemberIndividual> {
           backgroundColor: Colors.white,
           leading: IconButton(
             onPressed: () => Navigator.maybePop(context),
-            icon: const Icon(Icons.arrow_back, color: _green),
+            icon: Icon(Icons.arrow_back, color: _green),
           ),
           title: Text(
             'Member Individual',
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF10472A),
+              color: AppColors.primaryDarker,
             ),
           ),
         ),
@@ -108,7 +109,7 @@ class _MemberIndividualState extends State<MemberIndividual> {
           top: false,
           child: Obx(() {
             if (controller.isLoadingCenters.value && controller.centers.isEmpty) {
-              return const Center(child: CircularProgressIndicator(color: _green));
+              return Center(child: CircularProgressIndicator(color: _green));
             }
             return RefreshIndicator(
               color: _green,
@@ -195,7 +196,7 @@ class _MemberIndividualState extends State<MemberIndividual> {
         ),
         SizedBox(height: 10.h),
         if (_isLoadingGrtSessions)
-          const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator(color: _green)))
+          Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator(color: _green)))
         else if (_grtSessions.isEmpty)
           Container(
             width: double.infinity,
@@ -494,14 +495,14 @@ class _MemberIndividualState extends State<MemberIndividual> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10.r),
-                  borderSide: const BorderSide(color: _green, width: 1.5),
+                  borderSide: BorderSide(color: _green, width: 1.5),
                 ),
               ),
             ),
             SizedBox(height: 10.h),
           ],
           if (controller.isLoadingRoster.value)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator(color: _green)),
             )

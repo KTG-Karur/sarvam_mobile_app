@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,7 +20,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
   String _phone = '+91 98765 43210';
   bool _notificationsEnabled = true;
 
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -100,7 +101,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
           Container(
             width: 54.w,
             height: 54.w,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [_primaryGreen, Color(0xFF1A8A5A)],
               ),

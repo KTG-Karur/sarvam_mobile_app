@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/client_enrollment_controller.dart';
@@ -9,7 +10,7 @@ import 'package:sarvam/view/FDO/new_member_create/tabs/member_details_tab.dart';
 import 'package:sarvam/view/FDO/new_member_create/tabs/other_details_tab.dart';
 import 'package:sarvam/view/FDO/new_member_create/widgets/enrollment_field_widgets.dart';
 
-const _green = Color(0xFF00843D);
+final _green = AppColors.primary;
 
 class NewMemberCreate extends StatefulWidget {
   const NewMemberCreate({super.key});
@@ -98,7 +99,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
 
   Widget _header() => Container(
     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       color: Color(0xFFF8FFFA),
       border: Border(top: BorderSide(color: _green, width: 4)),
     ),
@@ -128,7 +129,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
               const SizedBox(height: 3),
               Obx(() {
                 if (controller.isAutoSaving.value) {
-                  return const Row(
+                  return Row(
                     children: [
                       SizedBox(
                         width: 10,
@@ -149,7 +150,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
                       "${savedAt.hour.toString().padLeft(2, '0')}:${savedAt.minute.toString().padLeft(2, '0')}";
                   return Row(
                     children: [
-                      const Icon(Icons.cloud_done_outlined, size: 12, color: _green),
+                      Icon(Icons.cloud_done_outlined, size: 12, color: _green),
                       const SizedBox(width: 4),
                       Text(
                         'Auto-saved at $timeStr',

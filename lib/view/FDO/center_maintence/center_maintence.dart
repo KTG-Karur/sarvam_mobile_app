@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,9 +26,9 @@ class CenterMaintence extends StatefulWidget {
 
 class _CenterMaintenceState extends State<CenterMaintence>
     with SingleTickerProviderStateMixin {
-  static const _primaryGreen = Color(0xFF00843D);
+  static final _primaryGreen = AppColors.primary;
   static const _darkGreen = Color(0xFF075E2E);
-  static const _headerGreen = Color(0xFF10472A);
+  static final _headerGreen = AppColors.primaryDarker;
   static const _bgLight = Color(0xFFF8FAFC);
   static const _cardBg = Colors.white;
   static const _borderColor = Color(0xFFE2E8F0);
@@ -261,7 +262,7 @@ class _CenterMaintenceState extends State<CenterMaintence>
   Widget _buildTopHeaderCard() {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [_headerGreen, _primaryGreen],
           begin: Alignment.topCenter,
@@ -774,7 +775,7 @@ class _CenterMaintenceState extends State<CenterMaintence>
                               Container(
                                 width: 6.w,
                                 height: 6.w,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   color: _primaryGreen,
                                   shape: BoxShape.circle,
                                 ),
@@ -961,7 +962,7 @@ class _CenterMaintenceState extends State<CenterMaintence>
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10.r),
-              borderSide: const BorderSide(color: _primaryGreen, width: 1.5),
+              borderSide: BorderSide(color: _primaryGreen, width: 1.5),
             ),
           ),
         ),

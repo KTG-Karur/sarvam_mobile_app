@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,7 +15,7 @@ class AdminReportsOverview extends StatefulWidget {
 class _AdminReportsOverviewState extends State<AdminReportsOverview> {
   final AdminDashboardController _controller = Get.put(AdminDashboardController());
 
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -24,7 +25,7 @@ class _AdminReportsOverviewState extends State<AdminReportsOverview> {
       'title': 'Demand vs Collection Report',
       'subtitle': 'Daily & monthly repayment collection analysis',
       'icon': Icons.pie_chart_rounded,
-      'color': const Color(0xFF0D6842),
+      'color': AppColors.primary,
     },
     {
       'title': 'Portfolio Quality & PAR Report',
@@ -103,7 +104,7 @@ class _AdminReportsOverviewState extends State<AdminReportsOverview> {
       return Container(
         padding: EdgeInsets.all(18.w),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             colors: [_primaryGreen, Color(0xFF1A8A5A)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

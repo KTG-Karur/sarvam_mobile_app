@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -15,7 +16,7 @@ import 'package:sarvam/services/loan_api_service.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 import 'package:sarvam/view/shared/highmark_report_sheet.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -102,14 +103,14 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
           backgroundColor: Colors.white,
           leading: IconButton(
             onPressed: () => Navigator.maybePop(context),
-            icon: const Icon(Icons.arrow_back, color: _green),
+            icon: Icon(Icons.arrow_back, color: _green),
           ),
           title: Text(
             'Loan Index Approval',
             style: TextStyle(
               fontSize: 17.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF10472A),
+              color: AppColors.primaryDarker,
             ),
           ),
         ),
@@ -118,7 +119,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
           child: Obx(() {
             if (controller.isLoadingCenters.value &&
                 controller.centers.isEmpty) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: _green),
               );
             }
@@ -352,7 +353,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
         children: [
           Row(
             children: [
-              const Icon(Icons.location_city_rounded, size: 16, color: _green),
+              Icon(Icons.location_city_rounded, size: 16, color: _green),
               SizedBox(width: 6.w),
               Expanded(
                 child: Text(
@@ -445,7 +446,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
           ),
           SizedBox(height: 10.h),
           if (controller.isLoadingLoans.value)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator(color: _green)),
             )
@@ -811,14 +812,14 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                       vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5E9),
+                      color: AppColors.primaryTint,
                       borderRadius: BorderRadius.circular(8.r),
                       border: Border.all(color: const Color(0xFFA7F3D0)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.edit_rounded, size: 12, color: _green),
+                        Icon(Icons.edit_rounded, size: 12, color: _green),
                         SizedBox(width: 4.w),
                         Text(
                           'Edit',
@@ -992,7 +993,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
               return Container(
                 height: 250.h,
                 alignment: Alignment.center,
-                child: const CircularProgressIndicator(color: _green),
+                child: CircularProgressIndicator(color: _green),
               );
             }
 
@@ -1103,7 +1104,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.4),
+                      borderSide: BorderSide(color: _green, width: 1.4),
                     ),
                   ),
                   hint: const Text('Select Product Type'),
@@ -1145,7 +1146,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.4),
+                      borderSide: BorderSide(color: _green, width: 1.4),
                     ),
                   ),
                   hint: const Text('Select Frequency'),
@@ -1186,7 +1187,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.4),
+                      borderSide: BorderSide(color: _green, width: 1.4),
                     ),
                   ),
                   hint: const Text('Select Loan Product'),
@@ -1307,7 +1308,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                               Get.snackbar(
                                 'Product Updated',
                                 'Loan product updated successfully.',
-                                backgroundColor: const Color(0xFF00843D),
+                                backgroundColor: AppColors.primary,
                                 colorText: Colors.white,
                               );
                               if (ctx.mounted) Navigator.pop(ctx);
@@ -1377,7 +1378,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
           ),
           SizedBox(height: 10.h),
           if (controller.isLoadingIndexes.value)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: CircularProgressIndicator(color: _green)),
             )
@@ -1558,11 +1559,11 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
           const Color(0xFF065F46),
         );
       case 'BM_APPROVED':
-        return (const Color(0xFFE6F5EC), 'Sent to AM', const Color(0xFF025C27));
+        return (const Color(0xFFE6F5EC), 'Sent to AM', AppColors.primaryDark);
       case 'PARTIALLY_APPROVED':
         return (const Color(0xFFFFEDD5), 'Partial', const Color(0xFF9A3412));
       default:
-        return (const Color(0xFFE6F5EC), 'Pending', const Color(0xFF025C27));
+        return (const Color(0xFFE6F5EC), 'Pending', AppColors.primaryDark);
     }
   }
 
@@ -1692,7 +1693,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
               return Container(
                 height: 300,
                 alignment: Alignment.center,
-                child: const CircularProgressIndicator(color: _green),
+                child: CircularProgressIndicator(color: _green),
               );
             }
 
@@ -1758,7 +1759,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                         children: [
                           Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.menu_book_rounded,
                                 color: _green,
                                 size: 22,
@@ -1917,7 +1918,7 @@ class _LoanIndexApprovalState extends State<LoanIndexApproval> {
                                   DataCell(
                                     Text(
                                       '₹${emi.toStringAsFixed(2)}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
                                         color: _green,

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ import 'package:sarvam/services/enrollment_api_service.dart';
 import 'package:sarvam/services/photo_stamp_service.dart';
 import 'package:sarvam/view/BM/member_approval/widgets/doc_type_labels.dart';
 
-const _green = Color(0xFF0C5F34);
+final _green = AppColors.primaryDark;
 const _amber = Color(0xFFB45309);
 
 /// FDO-side counterpart to the web app's `FDORecheckDialog.tsx`: lets the
@@ -95,12 +96,12 @@ class _FdoRecheckDialogState extends State<FdoRecheckDialog> {
           child: Wrap(
             children: [
               ListTile(
-                leading: const Icon(Icons.photo_camera_outlined, color: _green),
+                leading: Icon(Icons.photo_camera_outlined, color: _green),
                 title: const Text('Take Photo'),
                 onTap: () => Navigator.pop(ctx, ImageSource.camera),
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined, color: _green),
+                leading: Icon(Icons.photo_library_outlined, color: _green),
                 title: const Text('Choose from Gallery'),
                 onTap: () => Navigator.pop(ctx, ImageSource.gallery),
               ),
@@ -237,7 +238,7 @@ class _FdoRecheckDialogState extends State<FdoRecheckDialog> {
             const Divider(height: 1),
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator(color: _green))
+                  ? Center(child: CircularProgressIndicator(color: _green))
                   : _loadError != null
                       ? Center(
                           child: Padding(

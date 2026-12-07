@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,7 @@ import 'package:sarvam/services/enrollment_api_service.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 import 'package:sarvam/view/shared/highmark_report_sheet.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -126,7 +127,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
         body: SafeArea(
           child: Obx(() {
             if (controller.isLoading.value && controller.record.value == null) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(color: _green),
               );
             }
@@ -172,10 +173,10 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(8.w, 10.h, 14.w, 14.h),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF013318), Color(0xFF025C27), Color(0xFF037F35)],
+          colors: [AppColors.primaryDarker, AppColors.primaryDark, Color(0xFF037F35)],
         ),
         borderRadius: BorderRadius.circular(16.r),
       ),
@@ -608,7 +609,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.r),
-                  borderSide: const BorderSide(color: _green, width: 1.4),
+                  borderSide: BorderSide(color: _green, width: 1.4),
                 ),
               ),
             ),
@@ -746,7 +747,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                       : null,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: _green,
-                    side: const BorderSide(color: _green, width: 1.2),
+                    side: BorderSide(color: _green, width: 1.2),
                     padding: EdgeInsets.symmetric(vertical: 12.h),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10.r),
@@ -843,7 +844,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
               return Container(
                 height: 250.h,
                 alignment: Alignment.center,
-                child: const CircularProgressIndicator(color: _green),
+                child: CircularProgressIndicator(color: _green),
               );
             }
 
@@ -962,7 +963,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10.r)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10.r),
-                      borderSide: const BorderSide(color: _green, width: 1.4),
+                      borderSide: BorderSide(color: _green, width: 1.4),
                     ),
                   ),
                   hint: const Text('Select Frequency'),
@@ -1164,7 +1165,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
           child: SizedBox(
             width: 16.sp,
             height: 16.sp,
-            child: const CircularProgressIndicator(strokeWidth: 2, color: _green),
+            child: CircularProgressIndicator(strokeWidth: 2, color: _green),
           ),
         );
       }
@@ -1397,7 +1398,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                             ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: _green,
-                        side: const BorderSide(color: _green),
+                        side: BorderSide(color: _green),
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.r),
@@ -1407,7 +1408,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                           ? SizedBox(
                               width: 15.sp,
                               height: 15.sp,
-                              child: const CircularProgressIndicator(
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
                                 color: _green,
                               ),
@@ -1501,7 +1502,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                 Container(
                   padding: EdgeInsets.all(6.w),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
+                    color: AppColors.primaryTint,
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Icon(Icons.my_location_rounded, size: 16.sp, color: _green),
@@ -1523,7 +1524,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                       ? SizedBox(
                           width: 14.sp,
                           height: 14.sp,
-                          child: const CircularProgressIndicator(
+                          child: CircularProgressIndicator(
                             strokeWidth: 2,
                             color: _green,
                           ),
@@ -1612,7 +1613,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
                   SizedBox(
                     width: 14.sp,
                     height: 14.sp,
-                    child: const CircularProgressIndicator(strokeWidth: 2, color: _green),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: _green),
                   ),
                   SizedBox(width: 8.w),
                   Text(
@@ -1799,7 +1800,7 @@ class _MemberIndividualDetailState extends State<MemberIndividualDetail>
     ),
     child: Row(
       children: [
-        const Icon(Icons.check_circle_rounded, color: _green, size: 18),
+        Icon(Icons.check_circle_rounded, color: _green, size: 18),
         SizedBox(width: 8.w),
         Expanded(
           child: Text(

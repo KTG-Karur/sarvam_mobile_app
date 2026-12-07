@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -17,7 +18,7 @@ class CreateNewCenter extends StatefulWidget {
 }
 
 class _CreateNewCenterState extends State<CreateNewCenter> {
-  static const _green = Color(0xFF00843D);
+  static final _green = AppColors.primary;
   final _formKey = GlobalKey<FormState>();
 
   final CentreController _controller = Get.isRegistered<CentreController>()
@@ -1140,7 +1141,7 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
               decoration: InputDecoration(
                 hintText: 'Search options...',
                 hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
-                prefixIcon: const Icon(Icons.search_rounded, size: 18, color: Color(0xFF00843D)),
+                prefixIcon: Icon(Icons.search_rounded, size: 18, color: AppColors.primary),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear_rounded, size: 16),
@@ -1163,7 +1164,7 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: Color(0xFF00843D), width: 1.5),
+                  borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                 ),
               ),
             ),
@@ -1176,15 +1177,15 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
                 color: const Color(0xFFF0FDF4),
                 child: Row(
                   children: [
-                    const Icon(Icons.add_circle_outline_rounded, size: 18, color: Color(0xFF00843D)),
+                    Icon(Icons.add_circle_outline_rounded, size: 18, color: AppColors.primary),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Use custom value: "${_searchQuery.trim()}"',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF00843D),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -1215,11 +1216,11 @@ class _SearchablePickerSheetState extends State<_SearchablePickerSheet> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                            color: isSelected ? const Color(0xFF00843D) : const Color(0xFF0F172A),
+                            color: isSelected ? AppColors.primary : const Color(0xFF0F172A),
                           ),
                         ),
                         trailing: isSelected
-                            ? const Icon(Icons.check_circle_rounded, size: 18, color: Color(0xFF00843D))
+                            ? Icon(Icons.check_circle_rounded, size: 18, color: AppColors.primary)
                             : null,
                         onTap: () => widget.onSelected(item),
                       );

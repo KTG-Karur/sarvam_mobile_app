@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -431,7 +432,7 @@ class _LiveFaceRegistrationScreenState extends State<LiveFaceRegistrationScreen>
               style: GoogleFonts.poppins(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF0D6842),
+                color: AppColors.primary,
               ),
             ),
             SizedBox(height: 8.h),
@@ -449,7 +450,7 @@ class _LiveFaceRegistrationScreenState extends State<LiveFaceRegistrationScreen>
               height: 46.h,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0D6842),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
                   ),
@@ -499,7 +500,7 @@ class _LiveFaceRegistrationScreenState extends State<LiveFaceRegistrationScreen>
           style: GoogleFonts.poppins(
             fontSize: 16.sp,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
         content: Text(
@@ -509,7 +510,7 @@ class _LiveFaceRegistrationScreenState extends State<LiveFaceRegistrationScreen>
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
             ),
             onPressed: () {
               Navigator.pop(ctx);

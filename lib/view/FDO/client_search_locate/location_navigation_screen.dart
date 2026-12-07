@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -52,8 +53,8 @@ class LocationNavigationScreen extends StatefulWidget {
 }
 
 class _LocationNavigationScreenState extends State<LocationNavigationScreen> {
-  static const _green = Color(0xFF008A3D);
-  static const _darkGreen = Color(0xFF10472A);
+  static final _green = AppColors.primary;
+  static final _darkGreen = AppColors.primaryDarker;
   static const _mutedGreen = Color(0xFF4B8A68);
   static const _border = Color(0xFFD2E9DB);
   static const _lightGreen = Color(0xFFE4F5EB);

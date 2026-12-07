@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,7 +24,7 @@ class AdvanceCollectionView extends StatefulWidget {
 }
 
 class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
-  static const _green = Color(0xFF008A3D);
+  static final _green = AppColors.primary;
 
   final BulkCentreCollectionController _controller = Get.put(
     BulkCentreCollectionController(),
@@ -114,7 +115,7 @@ class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
                   SizedBox(height: 16.h),
                   if (_controller.isLoading.value &&
                       _controller.demandSheet.isEmpty)
-                    const Center(
+                    Center(
                       child: Padding(
                         padding: EdgeInsets.all(24),
                         child: CircularProgressIndicator(color: _green),
@@ -159,7 +160,7 @@ class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
         Obx(() {
           final centers = _controller.centersList;
           if (_controller.isLoading.value && centers.isEmpty) {
-            return const Center(child: CircularProgressIndicator(color: _green));
+            return Center(child: CircularProgressIndicator(color: _green));
           }
           return DropdownButtonFormField<String>(
             isExpanded: true,
@@ -204,7 +205,7 @@ class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
             child: Row(
               children: [
                 Expanded(child: Text(_displayDate)),
-                const Icon(Icons.calendar_month_outlined, color: _green),
+                Icon(Icons.calendar_month_outlined, color: _green),
               ],
             ),
           ),
@@ -244,7 +245,7 @@ class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF10472A),
+                  color: AppColors.primaryDarker,
                 ),
               ),
               if (mobile.isNotEmpty) ...[
@@ -354,7 +355,7 @@ class _AdvanceCollectionViewState extends State<AdvanceCollectionView> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: _green),
+      borderSide: BorderSide(color: _green),
     ),
   );
 }

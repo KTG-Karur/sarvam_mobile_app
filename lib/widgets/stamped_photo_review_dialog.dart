@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class _StampedPhotoReviewDialog extends StatefulWidget {
 }
 
 class _StampedPhotoReviewDialogState extends State<_StampedPhotoReviewDialog> {
-  static const _green = Color(0xFF00843D);
+  static final _green = AppColors.primary;
 
   int _turns = 0;
   bool _busy = true;
@@ -74,7 +75,7 @@ class _StampedPhotoReviewDialogState extends State<_StampedPhotoReviewDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
             child: Row(
               children: [
@@ -114,7 +115,7 @@ class _StampedPhotoReviewDialogState extends State<_StampedPhotoReviewDialog> {
                     opacity: _busy ? 0.4 : 1,
                     child: Image.memory(_preview!, fit: BoxFit.contain),
                   ),
-                if (_busy) const CircularProgressIndicator(color: _green),
+                if (_busy) CircularProgressIndicator(color: _green),
                 if (!_busy && _preview == null)
                   const Padding(
                     padding: EdgeInsets.all(16),
@@ -132,7 +133,7 @@ class _StampedPhotoReviewDialogState extends State<_StampedPhotoReviewDialog> {
               children: [
                 IconButton.filledTonal(
                   onPressed: _busy ? null : _rotate,
-                  icon: const Icon(Icons.rotate_right_rounded, color: _green),
+                  icon: Icon(Icons.rotate_right_rounded, color: _green),
                   style: IconButton.styleFrom(
                     backgroundColor: const Color(0xFFF0FAF4),
                     foregroundColor: _green,

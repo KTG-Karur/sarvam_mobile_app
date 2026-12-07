@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,7 +41,7 @@ class _ModuleDirectoryScreenState extends State<ModuleDirectoryScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _filterQuery = '';
 
-  static const _primaryGreen = Color(0xFF0D6842);
+  static final _primaryGreen = AppColors.primary;
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
   static const _lightBg = Color(0xFFF8FAFC);
@@ -61,7 +62,7 @@ class _ModuleDirectoryScreenState extends State<ModuleDirectoryScreen> {
     {
       'name': 'Dashboard',
       'icon': Icons.dashboard_rounded,
-      'color': const Color(0xFF0D6842),
+      'color': AppColors.primary,
       'count': 'Live',
     },
     {
@@ -118,7 +119,7 @@ class _ModuleDirectoryScreenState extends State<ModuleDirectoryScreen> {
     {
       'name': 'Collections',
       'icon': Icons.receipt_rounded,
-      'color': const Color(0xFF0D6842),
+      'color': AppColors.primary,
       'children': [
         'Collection Approval',
         'Demand Collection',
@@ -243,7 +244,7 @@ class _ModuleDirectoryScreenState extends State<ModuleDirectoryScreen> {
     {
       'name': 'MIS Reports',
       'icon': Icons.insights_rounded,
-      'color': const Color(0xFF0D6842),
+      'color': AppColors.primary,
       'children': [
         'Company Profile',
         'All DCB',

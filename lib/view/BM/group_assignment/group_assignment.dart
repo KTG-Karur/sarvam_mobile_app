@@ -1,10 +1,11 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/group_assignment_controller.dart';
 import 'package:sarvam/view/BM/group_assignment/tabs/assign_center_tab.dart';
 import 'package:sarvam/view/BM/group_assignment/tabs/reassign_group_tab.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 
 /// BM-only "Center & Group Assignment" screen — a Flutter port of the web
 /// app's `GroupAssignClient.tsx` ("Assign Center" + "Reassign Group" tabs).

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -690,7 +691,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
             'Attendance',
             conflictMessage,
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: const Color(0xFF0D6842),
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
             duration: const Duration(seconds: 4),
           );
@@ -833,7 +834,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: isMatched ? const Color(0xFF0D6842) : const Color(0xFFD32F2F),
+                                color: isMatched ? AppColors.primary : const Color(0xFFD32F2F),
                                 width: 3.w,
                               ),
                               boxShadow: [
@@ -861,7 +862,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                               height: 26.w,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: isMatched ? const Color(0xFF0D6842) : const Color(0xFFD32F2F),
+                                color: isMatched ? AppColors.primary : const Color(0xFFD32F2F),
                                 border: Border.all(color: Colors.white, width: 2.w),
                               ),
                               child: Icon(
@@ -956,7 +957,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                     _finishAndNavigate();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0D6842),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -991,7 +992,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0D6842),
+                        backgroundColor: AppColors.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12.r),
                         ),
@@ -1019,17 +1020,17 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                         await _stopImageStream();
                         await _handleReRegisterRequest();
                       },
-                      icon: Icon(Icons.face_retouching_natural_rounded, size: 18.sp, color: const Color(0xFF0D6842)),
+                      icon: Icon(Icons.face_retouching_natural_rounded, size: 18.sp, color: AppColors.primary),
                       label: Text(
                         'Re-register / Update Face',
                         style: TextStyle(
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF0D6842),
+                          color: AppColors.primary,
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: const Color(0xFF0D6842), width: 1.5.w),
+                        side: BorderSide(color: AppColors.primary, width: 1.5.w),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12.r),
                         ),
@@ -1062,7 +1063,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
         'Shift Completed',
         'Your punch-out for today has been recorded successfully at $nowTimeStr.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF0D6842),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
         duration: const Duration(seconds: 4),
       );
@@ -1156,7 +1157,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, controller.text),
             style:
-                ElevatedButton.styleFrom(backgroundColor: const Color(0xFF0D6842)),
+                ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: const Text('Submit Request',
                 style: TextStyle(color: Colors.white)),
           ),
@@ -1305,7 +1306,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                                 decoration: BoxDecoration(
                                   color: _faceDetected
-                                      ? const Color(0xFF0D6842).withValues(alpha: 0.95)
+                                      ? AppColors.primary.withValues(alpha: 0.95)
                                       : _statusGuidanceText.contains('far') ||
                                               _statusGuidanceText.contains('close') ||
                                               _statusGuidanceText.contains('eyes') ||

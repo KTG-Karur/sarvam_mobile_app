@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,7 +82,7 @@ class _MemberUpdateSelectionState extends State<MemberUpdateSelection> {
       appBar: AppBar(
         title: const Text('Select Member to Update'),
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF10472A),
+        foregroundColor: AppColors.primaryDarker,
         elevation: 0,
       ),
       body: Padding(
@@ -151,7 +152,7 @@ class _MemberUpdateSelectionState extends State<MemberUpdateSelection> {
                   });
                 },
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF00843D),
+                  backgroundColor: AppColors.primary,
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                 ),
                 child: const Text('Proceed to Update'),

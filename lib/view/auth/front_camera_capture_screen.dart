@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:camera/camera.dart';
@@ -212,7 +213,7 @@ class _FrontCameraCaptureScreenState extends State<FrontCameraCaptureScreen>
             Expanded(
               child: Center(
                 child: _isInitializing
-                    ? const CircularProgressIndicator(color: Color(0xFF008A3D))
+                    ? CircularProgressIndicator(color: AppColors.primary)
                     : _errorMessage != null
                     ? Padding(
                         padding: EdgeInsets.all(24.w),
@@ -252,9 +253,9 @@ class _FrontCameraCaptureScreenState extends State<FrontCameraCaptureScreen>
                                       _controller!.value.isInitialized &&
                                       !_controller!.value.hasError)
                                   ? CameraPreview(_controller!)
-                                  : const Center(
+                                  : Center(
                                       child: CircularProgressIndicator(
-                                        color: Color(0xFF008A3D),
+                                        color: AppColors.primary,
                                       ),
                                     ),
                             ),
@@ -267,7 +268,7 @@ class _FrontCameraCaptureScreenState extends State<FrontCameraCaptureScreen>
                                 Radius.elliptical(140.w, 170.h),
                               ),
                               border: Border.all(
-                                color: const Color(0xFF008A3D),
+                                color: AppColors.primary,
                                 width: 3.5,
                               ),
                             ),
@@ -319,8 +320,8 @@ class _FrontCameraCaptureScreenState extends State<FrontCameraCaptureScreen>
                     ],
                   ),
                   SizedBox(height: 20.h),
-                  const CircularProgressIndicator(
-                    color: Color(0xFF008A3D),
+                  CircularProgressIndicator(
+                    color: AppColors.primary,
                   ),
                   SizedBox(height: 10.h),
                   Text(

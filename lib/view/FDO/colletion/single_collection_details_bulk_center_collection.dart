@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:sarvam/services/punch_location_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -202,20 +203,20 @@ class _SingleCollectionDetailsBulkCenterCollectionState
         backgroundColor: const Color(0xFFF7FBF8),
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0D6842)),
+          icon: Icon(Icons.arrow_back, color: AppColors.primary),
         ),
         title: Text(
           _isBulk ? 'Bulk Center Collection' : 'Single Collection Details',
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
         actions: [
           IconButton(
             tooltip: 'Refresh Data',
-            icon: const Icon(Icons.refresh, color: Color(0xFF0D6842)),
+            icon: Icon(Icons.refresh, color: AppColors.primary),
             onPressed: () async {
               await _handleRefresh();
             },
@@ -230,7 +231,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
           ),
           Expanded(
             child: RefreshIndicator(
-              color: const Color(0xFF008A3D),
+              color: AppColors.primary,
               onRefresh: _handleRefresh,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(
@@ -283,7 +284,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
               icon,
               size: 16.sp,
               color: selected
-                  ? const Color(0xFF008A3D)
+                  ? AppColors.primary
                   : const Color(0xFF64748B),
             ),
             SizedBox(width: 5.w),
@@ -293,7 +294,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                 fontSize: 13.sp,
                 fontWeight: FontWeight.w700,
                 color: selected
-                    ? const Color(0xFF008A3D)
+                    ? AppColors.primary
                     : const Color(0xFF64748B),
               ),
             ),
@@ -338,8 +339,8 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                   return Container(
                     height: 46.h,
                     alignment: Alignment.center,
-                    child: const CircularProgressIndicator(
-                      color: Color(0xFF008A3D),
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
                     ),
                   );
                 }
@@ -419,8 +420,8 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                   return Container(
                     height: 46.h,
                     alignment: Alignment.center,
-                    child: const CircularProgressIndicator(
-                      color: Color(0xFF008A3D),
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
                     ),
                   );
                 }
@@ -620,8 +621,8 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                   return Container(
                     height: 46.h,
                     alignment: Alignment.center,
-                    child: const CircularProgressIndicator(
-                      color: Color(0xFF008A3D),
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
                     ),
                   );
                 }
@@ -724,10 +725,10 @@ class _SingleCollectionDetailsBulkCenterCollectionState
         Obx(() {
           final sheet = _bulkController.demandSheet;
           if (_bulkController.isLoading.value && sheet.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(20),
-                child: CircularProgressIndicator(color: Color(0xFF008A3D)),
+                child: CircularProgressIndicator(color: AppColors.primary),
               ),
             );
           }
@@ -769,14 +770,14 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                             }
                           });
                         },
-                        activeColor: const Color(0xFF008A3D),
+                        activeColor: AppColors.primary,
                       ),
                       Text(
                         'Select All',
                         style: TextStyle(
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF10472A),
+                          color: AppColors.primaryDarker,
                         ),
                       ),
                     ],
@@ -840,7 +841,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
           color: Color(0xFFE4F5EB),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: const Color(0xFF008A3D), size: 19.sp),
+        child: Icon(icon, color: AppColors.primary, size: 19.sp),
       ),
       SizedBox(width: 10.w),
       Expanded(
@@ -852,7 +853,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF10472A),
+                color: AppColors.primaryDarker,
               ),
             ),
             Text(
@@ -1021,7 +1022,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
             onChanged: (_) => setState(() {}),
             style: TextStyle(
               fontSize: 12.sp,
-              color: const Color(0xFF008A3D),
+              color: AppColors.primary,
               fontWeight: FontWeight.w700,
             ),
             decoration: InputDecoration(
@@ -1133,7 +1134,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                     }
                   });
                 },
-                activeColor: const Color(0xFF008A3D),
+                activeColor: AppColors.primary,
               ),
               Expanded(
                 child: InkWell(
@@ -1158,7 +1159,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: const Color(0xFF10472A),
+                                  color: AppColors.primaryDarker,
                                 ),
                               ),
                               if (mobile.isNotEmpty) ...[
@@ -1177,7 +1178,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                         ),
                         Icon(
                           Icons.chevron_right_rounded,
-                          color: const Color(0xFF008A3D),
+                          color: AppColors.primary,
                           size: 22.sp,
                         ),
                       ],
@@ -1209,7 +1210,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                       style: TextStyle(
                         fontSize: 11.sp,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF008A3D),
+                        color: AppColors.primary,
                       ),
                     ),
                   ],
@@ -1390,14 +1391,14 @@ class _SingleCollectionDetailsBulkCenterCollectionState
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(6.r),
-      borderSide: const BorderSide(color: Color(0xFF008A3D)),
+      borderSide: BorderSide(color: AppColors.primary),
     ),
   );
 
   Widget _stat(String value, String label, IconData icon, {Color? color}) =>
       Row(
         children: [
-          Icon(icon, color: color ?? const Color(0xFF008A3D), size: 20.sp),
+          Icon(icon, color: color ?? AppColors.primary, size: 20.sp),
           SizedBox(width: 6.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1414,7 +1415,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w800,
-                  color: color ?? const Color(0xFF008A3D),
+                  color: color ?? AppColors.primary,
                 ),
               ),
             ],
@@ -1608,7 +1609,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
               icon: const Icon(Icons.check_circle_outline),
               label: Text(_isBulk ? 'Approve Collection' : 'Submit Collection'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF008A3D),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 disabledBackgroundColor: const Color(0xFFA7D1B8),
                 padding: EdgeInsets.symmetric(vertical: 13.h),
@@ -1635,7 +1636,7 @@ class _SingleCollectionDetailsBulkCenterCollectionState
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.r),
-      borderSide: const BorderSide(color: Color(0xFF008A3D)),
+      borderSide: BorderSide(color: AppColors.primary),
     ),
   );
 

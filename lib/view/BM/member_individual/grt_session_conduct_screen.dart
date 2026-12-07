@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,7 +8,7 @@ import 'package:sarvam/constant/api.dart';
 import 'package:sarvam/services/api_client.dart';
 import 'package:sarvam/services/grt_api_service.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 const _darkText = Color(0xFF172033);
 const _muted = Color(0xFF64748B);
 
@@ -150,7 +151,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
       Get.snackbar(
         'Saved',
         'GRT Answers saved.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       return true;
@@ -192,7 +193,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
       Get.snackbar(
         'Uploaded',
         'Photo uploaded successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await _loadSession();
@@ -214,7 +215,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
       Get.snackbar(
         'Deleted',
         'Photo removed.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await _loadSession();
@@ -238,7 +239,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
       Get.snackbar(
         'Completed',
         'GRT Session marked complete.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       if (mounted) Navigator.pop(context, true);
@@ -288,7 +289,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
           child: SizedBox(
             width: 14.sp,
             height: 14.sp,
-            child: const CircularProgressIndicator(
+            child: CircularProgressIndicator(
               strokeWidth: 2,
               color: _green,
             ),
@@ -332,20 +333,20 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
           backgroundColor: Colors.white,
           leading: IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back, color: _green),
+            icon: Icon(Icons.arrow_back, color: _green),
           ),
           title: Text(
             'Conduct GRT Session',
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF10472A),
+              color: AppColors.primaryDarker,
             ),
           ),
         ),
         body: SafeArea(
           child: _isLoading
-              ? const Center(child: CircularProgressIndicator(color: _green))
+              ? Center(child: CircularProgressIndicator(color: _green))
               : _sessionData == null
               ? const Center(child: Text('Session data not found.'))
               : SingleChildScrollView(
@@ -369,7 +370,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
                                 onPressed: _isSaving ? null : _saveAnswers,
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: _green,
-                                  side: const BorderSide(color: _green),
+                                  side: BorderSide(color: _green),
                                   padding: EdgeInsets.symmetric(vertical: 13.h),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10.r),
@@ -379,7 +380,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
                                     ? SizedBox(
                                         width: 16.sp,
                                         height: 16.sp,
-                                        child: const CircularProgressIndicator(
+                                        child: CircularProgressIndicator(
                                           strokeWidth: 2,
                                           color: _green,
                                         ),
@@ -660,7 +661,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
 
   Widget _toggleAnswerBtn(String qId, bool val, String label, bool isComplete) {
     final selected = _answersBool[qId] == val;
-    final color = val ? const Color(0xFF00843D) : Colors.redAccent;
+    final color = val ? AppColors.primary : Colors.redAccent;
 
     return InkWell(
       onTap: isComplete
@@ -765,7 +766,7 @@ class _GrtSessionConductScreenState extends State<GrtSessionConductScreen> {
                 : () => _uploadPhoto(useCamera: true),
             style: OutlinedButton.styleFrom(
               foregroundColor: _green,
-              side: const BorderSide(color: _green),
+              side: BorderSide(color: _green),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8.r),
               ),

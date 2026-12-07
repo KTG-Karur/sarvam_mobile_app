@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/services/api_client.dart';
@@ -383,7 +384,7 @@ class RenewalLoanController extends GetxController {
         'Success',
         'Renewal loan application created successfully.'
             '${loanNumber != null ? ' Loan Number: $loanNumber' : ''}',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
 
@@ -412,7 +413,7 @@ class RenewalLoanController extends GetxController {
       Get.snackbar(
         'Success',
         'Loan deleted successfully.',
-        backgroundColor: const Color(0xFF00843D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       await onCenterChanged(centerId.value);

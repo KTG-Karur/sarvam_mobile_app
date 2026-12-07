@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -16,7 +17,7 @@ class UserList extends StatefulWidget {
 }
 
 class _UserListState extends State<UserList> with TickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -262,8 +263,8 @@ class _UserListState extends State<UserList> with TickerProviderStateMixin {
           icon: Container(
             padding: EdgeInsets.all(6.w),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF0D6842), Color(0xFF1A8A5A)],
+              gradient: LinearGradient(
+                colors: [AppColors.primary, Color(0xFF1A8A5A)],
               ),
               borderRadius: BorderRadius.circular(10.r),
             ),
@@ -347,7 +348,7 @@ class _UserListState extends State<UserList> with TickerProviderStateMixin {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),
-                  borderSide: const BorderSide(color: _green, width: 2),
+                  borderSide: BorderSide(color: _green, width: 2),
                 ),
               ),
             ),
@@ -699,7 +700,7 @@ class _UserListState extends State<UserList> with TickerProviderStateMixin {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isActive
-              ? [const Color(0xFF0D6842), const Color(0xFF1A8A5A)]
+              ? [AppColors.primary, const Color(0xFF1A8A5A)]
               : [Colors.grey.shade400, Colors.grey.shade600],
         ),
         borderRadius: BorderRadius.circular(14.r),
@@ -1047,7 +1048,7 @@ class _UserListState extends State<UserList> with TickerProviderStateMixin {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: _green,
                                 width: 2,
                               ),
@@ -1072,7 +1073,7 @@ class _UserListState extends State<UserList> with TickerProviderStateMixin {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
+                              borderSide: BorderSide(
                                 color: _green,
                                 width: 2,
                               ),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -29,14 +30,14 @@ class LoanDisbursement extends StatelessWidget {
         backgroundColor: Colors.white,
         leading: IconButton(
           onPressed: () => Navigator.maybePop(context),
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0D6842)),
+          icon: Icon(Icons.arrow_back, color: AppColors.primary),
         ),
         title: Text(
           'Loan Disbursement',
           style: TextStyle(
             fontSize: 19.sp,
             fontWeight: FontWeight.w800,
-            color: const Color(0xFF10472A),
+            color: AppColors.primaryDarker,
           ),
         ),
       ),
@@ -115,7 +116,7 @@ class LoanDisbursement extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.info_outline,
-                      color: const Color(0xFF008A3D),
+                      color: AppColors.primary,
                       size: 20.sp,
                     ),
                     SizedBox(width: 9.w),
@@ -177,7 +178,7 @@ class LoanDisbursement extends StatelessWidget {
                       height: 60.w,
                       fit: BoxFit.contain,
                     )
-                  : Icon(icon, size: 40.sp, color: const Color(0xFF0D6842)),
+                  : Icon(icon, size: 40.sp, color: AppColors.primary),
             ),
             SizedBox(width: 13.w),
             Expanded(

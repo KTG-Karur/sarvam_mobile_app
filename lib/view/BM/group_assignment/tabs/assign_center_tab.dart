@@ -1,10 +1,11 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/group_assignment_controller.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/id_dropdown.dart';
 import 'package:sarvam/view/BM/group_assignment/widgets/save_assignment_dialog.dart';
 
-const _green = Color(0xFF0D6842);
+final _green = AppColors.primary;
 
 class AssignCenterTab extends StatefulWidget {
   const AssignCenterTab({super.key, required this.controller});
@@ -115,7 +116,7 @@ class _AssignCenterTabState extends State<AssignCenterTab> {
         Expanded(
           child: Obx(() {
             if (controller.isLoadingUnassigned.value) {
-              return const Center(child: CircularProgressIndicator(color: _green));
+              return Center(child: CircularProgressIndicator(color: _green));
             }
             final clients = _filtered(controller.unassignedClients);
             if (clients.isEmpty) {
@@ -176,7 +177,7 @@ class _AssignCenterTabState extends State<AssignCenterTab> {
                 client['memberGroupStatus'] == 'NEW_CENTER_NEW_MEMBER'
                     ? 'New Center New Member'
                     : 'Existing Center New Member',
-                style: const TextStyle(fontSize: 9.5, color: _green),
+                style: TextStyle(fontSize: 9.5, color: _green),
               ),
             ),
           ],

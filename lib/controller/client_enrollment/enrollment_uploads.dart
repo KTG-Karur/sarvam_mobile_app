@@ -1,9 +1,12 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'dart:io' as io;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image/image.dart' as img;
@@ -230,6 +233,38 @@ mixin EnrollmentUploadsMixin on GetxController {
           isUploading: false,
         ),
       );
+      // Camera or gallery permission denied — show a dialog to open settings.
+      if (e is PlatformException &&
+          (e.code == 'camera_access_denied' ||
+              e.code == 'photo_access_denied' ||
+              e.code == 'camera_access_restricted')) {
+        final ctx = Get.context;
+        if (ctx != null) {
+          await showDialog<void>(
+            context: ctx,
+            builder: (ctx) => AlertDialog(
+              title: const Text('Camera permission needed'),
+              content: const Text(
+                'Allow camera access in Settings so you can upload documents.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    Geolocator.openAppSettings();
+                  },
+                  child: const Text('Open Settings'),
+                ),
+              ],
+            ),
+          );
+        }
+        return;
+      }
       Get.snackbar(
         'Upload Failed',
         'Failed to upload document: $e',
@@ -307,11 +342,11 @@ mixin EnrollmentUploadsMixin on GetxController {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
               child: Row(
                 children: [
-                  Icon(Icons.rotate_right_rounded, color: Color(0xFF00843D)),
+                  Icon(Icons.rotate_right_rounded, color: AppColors.primary),
                   SizedBox(width: 10),
                   Text(
                     'Review & Rotate',
@@ -335,10 +370,10 @@ mixin EnrollmentUploadsMixin on GetxController {
                 children: [
                   IconButton.filledTonal(
                     onPressed: () => rxRotation.value = (rxRotation.value + 1) % 4,
-                    icon: const Icon(Icons.rotate_right_rounded, color: Color(0xFF00843D)),
+                    icon: Icon(Icons.rotate_right_rounded, color: AppColors.primary),
                     style: IconButton.styleFrom(
                       backgroundColor: const Color(0xFFF0FAF4),
-                      foregroundColor: const Color(0xFF00843D),
+                      foregroundColor: AppColors.primary,
                     ),
                   ),
                   const Spacer(),
@@ -354,7 +389,7 @@ mixin EnrollmentUploadsMixin on GetxController {
                         return;
                       }
                       Get.dialog(
-                        const Center(child: CircularProgressIndicator(color: Color(0xFF00843D))),
+                        Center(child: CircularProgressIndicator(color: AppColors.primary)),
                         barrierDismissible: false,
                       );
                       try {
@@ -376,7 +411,7 @@ mixin EnrollmentUploadsMixin on GetxController {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00843D),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

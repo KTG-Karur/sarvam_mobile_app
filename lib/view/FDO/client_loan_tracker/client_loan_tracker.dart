@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -772,7 +773,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(primary: Color(0xFF0C5F34)),
+            colorScheme: ColorScheme.light(primary: AppColors.primaryDark),
           ),
           child: child!,
         );
@@ -868,7 +869,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: error ? Colors.red.shade700 : const Color(0xFF0C5F34),
+        backgroundColor: error ? Colors.red.shade700 : AppColors.primaryDark,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -1009,7 +1010,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Application for ${item.name} resubmitted for review.'),
-          backgroundColor: const Color(0xFF0C5F34),
+          backgroundColor: AppColors.primaryDark,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1029,7 +1030,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
 
             Expanded(
               child: RefreshIndicator(
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
                 onRefresh: _refresh,
                 child: ListView(
                   controller: _scrollController,
@@ -1073,7 +1074,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                               Icon(
                                 Icons.list_alt_rounded,
                                 size: 16.sp,
-                                color: const Color(0xFF0C5F34),
+                                color: AppColors.primaryDark,
                               ),
                               SizedBox(width: 6.w),
                               Expanded(
@@ -1112,11 +1113,11 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                     // Dynamic cards listing
                     if (_isLoading &&
                         (_isRenewalTab ? _renewalItems : _items).isEmpty)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.symmetric(vertical: 48),
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: Color(0xFF0C5F34),
+                            color: AppColors.primaryDark,
                           ),
                         ),
                       )
@@ -1128,11 +1129,11 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                       else
                         ..._items.map(_buildTrackerCard),
                       if (_isLoadingMore)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.symmetric(vertical: 16),
                           child: Center(
                             child: CircularProgressIndicator(
-                              color: Color(0xFF0C5F34),
+                              color: AppColors.primaryDark,
                             ),
                           ),
                         ),
@@ -1165,7 +1166,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
               ),
               child: Icon(
                 Icons.arrow_back,
-                color: const Color(0xFF0C5F34),
+                color: AppColors.primaryDark,
                 size: 20.sp,
               ),
             ),
@@ -1182,7 +1183,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                   ),
                   child: Icon(
                     Icons.trending_up,
-                    color: const Color(0xFF0C5F34),
+                    color: AppColors.primaryDark,
                     size: 22.sp,
                   ),
                 ),
@@ -1196,7 +1197,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF0C5F34),
+                          color: AppColors.primaryDark,
                         ),
                       ),
                       Text(
@@ -1216,7 +1217,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
           ),
           IconButton(
             onPressed: _refresh,
-            icon: const Icon(Icons.refresh, color: Color(0xFF0C5F34)),
+            icon: Icon(Icons.refresh, color: AppColors.primaryDark),
             style: IconButton.styleFrom(
               backgroundColor: const Color(0xFFE5F7EA),
               shape: RoundedRectangleBorder(
@@ -1247,7 +1248,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
     };
 
     final statusColors = {
-      'All': const Color(0xFF0C5F34),
+      'All': AppColors.primaryDark,
       'Draft': Colors.grey.shade700,
       'New Loan': Colors.orange.shade700,
       'Renewal Loan': Colors.cyan.shade700,
@@ -1262,7 +1263,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
           final status = entry.key;
           final count = entry.value;
           final isSelected = _selectedStatus == status;
-          final color = statusColors[status] ?? const Color(0xFF0C5F34);
+          final color = statusColors[status] ?? AppColors.primaryDark;
 
           return GestureDetector(
             onTap: () => _selectStatus(status),
@@ -1423,7 +1424,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? const Color(0xFF0C5F34)
+                    ? AppColors.primaryDark
                     : const Color(0xFFE5F7EA),
                 borderRadius: BorderRadius.circular(20.r),
               ),
@@ -1435,7 +1436,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                     fontWeight: isSelected
                         ? FontWeight.bold
                         : FontWeight.normal,
-                    color: isSelected ? Colors.white : const Color(0xFF0C5F34),
+                    color: isSelected ? Colors.white : AppColors.primaryDark,
                   ),
                 ),
               ),
@@ -1581,7 +1582,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
       switch (item.queueStage) {
         case 'BM Approval':
           return (
-            color: const Color(0xFF025C27),
+            color: AppColors.primaryDark,
             bg: const Color(0xFFF0FAF4),
             label: 'BM APPROVAL',
           );
@@ -1633,8 +1634,8 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
         );
       case 'Disbursed':
         return (
-          color: const Color(0xFF0D6842),
-          bg: const Color(0xFFE8F5E9),
+          color: AppColors.primary,
+          bg: AppColors.primaryTint,
           label: 'DISBURSED',
         );
       case 'Approved':
@@ -1657,7 +1658,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
         );
       default:
         return (
-          color: const Color(0xFF0C5F34),
+          color: AppColors.primaryDark,
           bg: const Color(0xFFE5F7EA),
           label: item.status.toUpperCase(),
         );
@@ -1730,7 +1731,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                             style: TextStyle(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0C5F34),
+                              color: AppColors.primaryDark,
                               letterSpacing: 0.2,
                             ),
                           ),
@@ -1811,7 +1812,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                                 style: TextStyle(
                                   fontSize: 11.sp,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF0C5F34),
+                                  color: AppColors.primaryDark,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -1834,7 +1835,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                           style: TextStyle(
                             fontSize: 17.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF0C5F34),
+                            color: AppColors.primaryDark,
                           ),
                         ),
                     ],
@@ -2050,7 +2051,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                             style: TextStyle(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0C5F34),
+                              color: AppColors.primaryDark,
                               letterSpacing: 0.2,
                             ),
                           ),
@@ -2400,7 +2401,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF0C5F34),
+                                color: AppColors.primaryDark,
                               ),
                             ),
                           ],
@@ -2447,7 +2448,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF0C5F34),
+                                  color: AppColors.primaryDark,
                                 ),
                               ),
                               if (item.amount.isNotEmpty && item.amount != '—')
@@ -2456,7 +2457,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                                   style: TextStyle(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF0C5F34),
+                                    color: AppColors.primaryDark,
                                   ),
                                 ),
                             ],
@@ -2519,8 +2520,8 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
           textColor = Colors.orange.shade800;
           icon = Icons.hourglass_top_rounded;
         } else {
-          circleColor = const Color(0xFF0C5F34);
-          textColor = const Color(0xFF0C5F34);
+          circleColor = AppColors.primaryDark;
+          textColor = AppColors.primaryDark;
           icon = Icons.check_circle_rounded;
         }
 
@@ -2556,7 +2557,7 @@ class _ClientLoanTrackerState extends State<ClientLoanTracker> {
                     width: 2.w,
                     height: 36.h,
                     color: isDone
-                        ? const Color(0xFF0C5F34)
+                        ? AppColors.primaryDark
                         : const Color(0xFFE2E8F0),
                   ),
               ],
@@ -2863,7 +2864,7 @@ class _ReaccessDialogState extends State<_ReaccessDialog> {
         ),
         ElevatedButton.icon(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF0C5F34),
+            backgroundColor: AppColors.primaryDark,
             foregroundColor: Colors.white,
           ),
           onPressed: _submitting || _remarks.text.trim().isEmpty

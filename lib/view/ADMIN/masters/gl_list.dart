@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,7 +14,7 @@ class GlList extends StatefulWidget {
 }
 
 class _GlListState extends State<GlList> with TickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -28,8 +29,8 @@ class _GlListState extends State<GlList> with TickerProviderStateMixin {
     'EQUITY',
   ];
 
-  static const Map<String, Color> _typeColors = {
-    'ASSET': Color(0xFF0D6842),
+  static Map<String, Color> _typeColors = {
+    'ASSET': AppColors.primary,
     'LIABILITY': Color(0xFFDC2626),
     'INCOME': Color(0xFF7C3AED),
     'EXPENSE': Color(0xFFB45309),
@@ -203,8 +204,8 @@ class _GlListState extends State<GlList> with TickerProviderStateMixin {
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF0D6842), Color(0xFF1A8A5A)],
+              gradient: LinearGradient(
+                colors: [AppColors.primary, Color(0xFF1A8A5A)],
               ),
               borderRadius: BorderRadius.circular(10.r),
             ),
@@ -811,7 +812,7 @@ class _CreateGlSheet extends StatefulWidget {
 
 class _CreateGlSheetState extends State<_CreateGlSheet>
     with TickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -824,8 +825,8 @@ class _CreateGlSheetState extends State<_CreateGlSheet>
     'EQUITY',
   ];
 
-  static const Map<String, Color> _typeColors = {
-    'ASSET': Color(0xFF0D6842),
+  static Map<String, Color> _typeColors = {
+    'ASSET': AppColors.primary,
     'LIABILITY': Color(0xFFDC2626),
     'INCOME': Color(0xFF7C3AED),
     'EXPENSE': Color(0xFFB45309),
@@ -1007,7 +1008,7 @@ class _CreateGlSheetState extends State<_CreateGlSheet>
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
-          borderSide: const BorderSide(color: _green, width: 2),
+          borderSide: BorderSide(color: _green, width: 2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
@@ -1036,7 +1037,7 @@ class _CreateGlSheetState extends State<_CreateGlSheet>
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
-          borderSide: const BorderSide(color: _green, width: 2),
+          borderSide: BorderSide(color: _green, width: 2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),

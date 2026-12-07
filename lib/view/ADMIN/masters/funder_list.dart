@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,7 +15,7 @@ class FunderList extends StatefulWidget {
 }
 
 class _FunderListState extends State<FunderList> with TickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -182,8 +183,8 @@ class _FunderListState extends State<FunderList> with TickerProviderStateMixin {
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF0D6842), Color(0xFF1A8A5A)],
+              gradient: LinearGradient(
+                colors: [AppColors.primary, Color(0xFF1A8A5A)],
               ),
               borderRadius: BorderRadius.circular(10.r),
             ),
@@ -777,7 +778,7 @@ class _CreateFunderSheet extends StatefulWidget {
 
 class _CreateFunderSheetState extends State<_CreateFunderSheet>
     with TickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _greenLight = Color(0xFF1A8A5A);
   static const _darkText = Color(0xFF0F172A);
   static const _muted = Color(0xFF64748B);
@@ -1023,7 +1024,7 @@ class _CreateFunderSheetState extends State<_CreateFunderSheet>
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
-          borderSide: const BorderSide(color: _green, width: 2),
+          borderSide: BorderSide(color: _green, width: 2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
@@ -1054,7 +1055,7 @@ class _CreateFunderSheetState extends State<_CreateFunderSheet>
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),
-          borderSide: const BorderSide(color: _green, width: 2),
+          borderSide: BorderSide(color: _green, width: 2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12.r),

@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:typed_data';
 
 import 'package:sarvam/services/punch_location_service.dart';
@@ -351,9 +352,9 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back,
-                      color: Color(0xFF0D6842),
+                      color: AppColors.primary,
                     ),
                     style: IconButton.styleFrom(
                       backgroundColor: const Color(0xFFEAF6EF),
@@ -369,7 +370,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                           style: TextStyle(
                             fontSize: 19.sp,
                             fontWeight: FontWeight.w800,
-                            color: const Color(0xFF10472A),
+                            color: AppColors.primaryDarker,
                           ),
                         ),
                         Text(
@@ -384,9 +385,9 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                   ),
                   IconButton(
                     tooltip: 'Refresh Data',
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.refresh,
-                      color: Color(0xFF0D6842),
+                      color: AppColors.primary,
                     ),
                     style: IconButton.styleFrom(
                       backgroundColor: const Color(0xFFEAF6EF),
@@ -404,7 +405,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
             Expanded(
               child: Obx(() {
                 return RefreshIndicator(
-                  color: const Color(0xFF008A3D),
+                  color: AppColors.primary,
                   onRefresh: () async {
                     await _controller.loadBranchInfo();
                     if (_controller.selectedCenterId.value.isNotEmpty) {
@@ -474,8 +475,8 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
               return Container(
                 height: 50.h,
                 alignment: Alignment.center,
-                child: const CircularProgressIndicator(
-                  color: Color(0xFF008A3D),
+                child: CircularProgressIndicator(
+                  color: AppColors.primary,
                 ),
               );
             }
@@ -559,7 +560,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                 _controller.isLoading.value ? 'Loading...' : 'Load Data',
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF008A3D),
+                backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.r),
@@ -611,7 +612,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
         'Arrear Clients',
         '${_controller.arrearCollections.length}',
         Icons.people_outline,
-        const Color(0xFF008A3D),
+        AppColors.primary,
       ),
       SizedBox(width: 8.w),
       _summary(
@@ -625,7 +626,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
         'Collected',
         '₹${_totalCollected.toStringAsFixed(2)}',
         Icons.check_circle_outline,
-        const Color(0xFF008A3D),
+        AppColors.primary,
       ),
       SizedBox(width: 8.w),
       _summary(
@@ -634,7 +635,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
             ? '${((_totalCollected / _totalArrearDue) * 100).toStringAsFixed(1)}%'
             : '0.0%',
         Icons.trending_up,
-        const Color(0xFF008A3D),
+        AppColors.primary,
       ),
     ],
   );
@@ -789,7 +790,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
               children: [
                 Checkbox(
                   value: allSelected,
-                  activeColor: const Color(0xFF008A3D),
+                  activeColor: AppColors.primary,
                   onChanged: list.isEmpty
                       ? null
                       : (val) => setState(() {
@@ -805,7 +806,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF10472A),
+                    color: AppColors.primaryDarker,
                   ),
                 ),
               ],
@@ -1010,7 +1011,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
                       decoration: TextDecoration.underline,
-                      color: const Color(0xFF0D6842),
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -1067,7 +1068,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
           fontSize: 11.sp,
           fontWeight: FontWeight.w800,
           color: _attendance[index] == 'A'
-              ? const Color(0xFF008A3D)
+              ? AppColors.primary
               : const Color(0xFFC5221F),
         ),
       ),
@@ -1104,7 +1105,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6.r),
-          borderSide: const BorderSide(color: Color(0xFF008A3D)),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
       ),
     ),
@@ -1118,7 +1119,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
     final status = item['status']?.toString() ?? 'PENDING';
     final label = isCollected ? 'Collected' : (isOverdue ? 'Overdue' : status);
     final color = isCollected
-        ? const Color(0xFF008A3D)
+        ? AppColors.primary
         : (isOverdue ? const Color(0xFFC5221F) : const Color(0xFF64748B));
     final bg = isCollected
         ? const Color(0xFFE4F5EB)
@@ -1153,7 +1154,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
         child: Switch(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: const Color(0xFF008A3D),
+          activeThumbColor: AppColors.primary,
         ),
       ),
       Text(label, style: TextStyle(fontSize: 9.sp)),
@@ -1271,7 +1272,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
         overflow: TextOverflow.ellipsis,
       ),
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         disabledBackgroundColor: const Color(0xFFA7D1B8),
         shape: RoundedRectangleBorder(
@@ -1358,7 +1359,7 @@ class _ArrearCollectionDetailsState extends State<ArrearCollectionDetails> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10.r),
-      borderSide: const BorderSide(color: Color(0xFF008A3D)),
+      borderSide: BorderSide(color: AppColors.primary),
     ),
   );
 

@@ -134,7 +134,7 @@ class LoanProductStep extends StatelessWidget {
         SizedBox(
           width: 14.w,
           height: 14.w,
-          child: const CircularProgressIndicator(strokeWidth: 2, color: enrollmentGreen),
+          child: CircularProgressIndicator(strokeWidth: 2, color: enrollmentGreen),
         ),
         SizedBox(width: 8.w),
         Text(label, style: TextStyle(fontSize: 11.5.sp, color: enrollmentHelperColor)),

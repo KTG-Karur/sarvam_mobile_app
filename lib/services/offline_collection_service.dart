@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -370,7 +371,7 @@ class OfflineCollectionService extends GetxService {
         message,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: syncedCount > 0
-            ? const Color(0xFF008A3D)
+            ? AppColors.primary
             : Colors.redAccent,
         colorText: Colors.white,
       );

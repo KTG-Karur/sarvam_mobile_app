@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -158,7 +159,7 @@ class MemberApprovalController extends GetxController {
       Get.snackbar(
         'Success',
         result['message']?.toString() ?? 'Action completed successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       approvalQueue.removeWhere(
@@ -235,7 +236,7 @@ class MemberApprovalController extends GetxController {
       Get.snackbar(
         'Success',
         result['message']?.toString() ?? 'Bulk action completed successfully.',
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       approvalQueue.removeWhere(
@@ -313,7 +314,7 @@ class MemberApprovalController extends GetxController {
         'Success',
         result['message']?.toString() ??
             (action == 'approve' ? 'Approved' : 'Rejected'),
-        backgroundColor: const Color(0xFF008A3D),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
       coApplicantQueue.removeWhere(

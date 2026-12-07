@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -22,7 +23,7 @@ class CollectionViewHub extends StatefulWidget {
 
 class _CollectionViewHubState extends State<CollectionViewHub>
     with SingleTickerProviderStateMixin {
-  static const _green = Color(0xFF0D6842);
+  static final _green = AppColors.primary;
   static const _muted = Color(0xFF64748B);
 
   late final AnimationController _animationController;
@@ -213,7 +214,7 @@ class _CollectionViewHubState extends State<CollectionViewHub>
               SizedBox(
                 width: 36.w,
                 height: 36.w,
-                child: const CircularProgressIndicator(
+                child: CircularProgressIndicator(
                   color: _green,
                   strokeWidth: 3,
                 ),
@@ -461,7 +462,7 @@ class _CollectionViewOptionState extends State<_CollectionViewOption>
                 ],
                 border: Border.all(
                   color: _isHovered && widget.enabled
-                      ? const Color(0xFF0D6842).withValues(alpha: 0.2)
+                      ? AppColors.primary.withValues(alpha: 0.2)
                       : const Color(0xFFF1F5F9),
                 ),
               ),
@@ -472,10 +473,10 @@ class _CollectionViewOptionState extends State<_CollectionViewOption>
                   onTap: widget.enabled ? widget.onTap : null,
                   borderRadius: BorderRadius.circular(16.r),
                   splashColor: widget.enabled
-                      ? const Color(0xFF0D6842).withValues(alpha: 0.08)
+                      ? AppColors.primary.withValues(alpha: 0.08)
                       : Colors.transparent,
                   highlightColor: widget.enabled
-                      ? const Color(0xFF0D6842).withValues(alpha: 0.04)
+                      ? AppColors.primary.withValues(alpha: 0.04)
                       : Colors.transparent,
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -548,13 +549,13 @@ class _CollectionViewOptionState extends State<_CollectionViewOption>
         height: 52.w,
         decoration: BoxDecoration(
           color: widget.enabled
-              ? const Color(0xFFE8F5E9)
+              ? AppColors.primaryTint
               : const Color(0xFFF1F5F9),
           shape: BoxShape.circle,
           boxShadow: [
             if (_isHovered && widget.enabled)
               BoxShadow(
-                color: const Color(0xFF0D6842).withValues(alpha: 0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -569,7 +570,7 @@ class _CollectionViewOptionState extends State<_CollectionViewOption>
             height: 52.w,
             errorBuilder: (context, error, stackTrace) {
               return Container(
-                color: const Color(0xFFE8F5E9),
+                color: AppColors.primaryTint,
                 child: Icon(
                   Icons.image_not_supported_rounded,
                   color: const Color(0xFF084E33),

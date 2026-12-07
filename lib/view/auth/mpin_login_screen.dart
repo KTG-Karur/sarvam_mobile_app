@@ -1,3 +1,4 @@
+import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sarvam/constant/api.dart';
@@ -173,7 +174,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
             'Shift Completed',
             'You have already completed your punch-out for today.',
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: const Color(0xFF0D6842),
+            backgroundColor: AppColors.primary,
             colorText: Colors.white,
           );
         } else {
@@ -225,7 +226,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
         'Request Pending',
         'Your MPIN reset request is awaiting administrator approval.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF0D6842),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
         duration: const Duration(seconds: 3),
       );
@@ -249,7 +250,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
       'Request Submitted',
       'Your MPIN reset request has been sent. Set a new MPIN after administrator approval.',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: const Color(0xFF0D6842),
+      backgroundColor: AppColors.primary,
       colorText: Colors.white,
       duration: const Duration(seconds: 3),
     );
@@ -266,11 +267,11 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
           children: [
             Container(
               padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.exit_to_app_rounded, color: const Color(0xFF0D6842), size: 22.sp),
+              child: Icon(Icons.exit_to_app_rounded, color: AppColors.primary, size: 22.sp),
             ),
             SizedBox(width: 10.w),
             Text(
@@ -295,7 +296,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0D6842),
+              backgroundColor: AppColors.primary,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
             ),
@@ -398,13 +399,13 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                                 children: [
                                   Container(
                                     padding: EdgeInsets.all(8.w),
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFFE8F5E9),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryTint,
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(
                                       Icons.lock_outline,
-                                      color: const Color(0xFF0D6842),
+                                      color: AppColors.primary,
                                       size: 20.sp,
                                     ),
                                   ),
@@ -518,8 +519,8 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                                             borderRadius: BorderRadius.circular(
                                               10.r,
                                             ),
-                                            borderSide: const BorderSide(
-                                              color: Color(0xFF0D6842),
+                                            borderSide: BorderSide(
+                                              color: AppColors.primary,
                                               width: 1.5,
                                             ),
                                           ),
@@ -539,12 +540,12 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                                     _showMpin
                                         ? Icons.visibility_off_outlined
                                         : Icons.visibility_outlined,
-                                    color: const Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                     size: 18.sp,
                                   ),
-                                  label: const Text(
+                                  label: Text(
                                     '',
-                                    style: TextStyle(color: Color(0xFF0D6842)),
+                                    style: TextStyle(color: AppColors.primary),
                                   ),
                                   style: TextButton.styleFrom(
                                     padding: EdgeInsets.zero,
@@ -567,7 +568,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                               child: Text(
                                 'Forgot MPIN?',
                                 style: TextStyle(
-                                  color: const Color(0xFF0D6842),
+                                  color: AppColors.primary,
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -583,8 +584,8 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                               child: ElevatedButton(
                                 onPressed: _isLoading ? null : _handleLogin,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0D6842),
-                                  disabledBackgroundColor: const Color(0xFF0D6842).withValues(alpha: 0.6),
+                                  backgroundColor: AppColors.primary,
+                                  disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(27.r),
                                   ),
@@ -668,7 +669,7 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
                                   style: TextStyle(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF0D6842),
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               ),
