@@ -297,81 +297,57 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         SizedBox(height: 36.h),
 
-                        // Company
-                        Text(
-                          'COMPANY',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF64748B),
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-
-                        SizedBox(height: 8.h),
-
-                        // A plain dropdown, not a form field: a form field here
-                        // would count as "the user touched the form", and the
-                        // form would immediately validate Employee ID and
-                        // Password as required. Those errors should appear
-                        // only when Login is tapped.
-                        InputDecorator(
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(
-                              Icons.business_outlined,
-                              color: const Color(0xFF64748B),
-                              size: 20.sp,
-                            ),
-                            filled: true,
-                            fillColor: const Color(0xFFF8F9FA),
-                            contentPadding: EdgeInsets.symmetric(
-                              vertical: 4.h,
-                              horizontal: 16.w,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE2E8F0),
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE2E8F0),
-                              ),
-                            ),
-                          ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                              value: _company,
-                              isExpanded: true,
-                              borderRadius: BorderRadius.circular(12.r),
-                              style: TextStyle(
-                                fontSize: 15.sp,
-                                color: const Color(0xFF0F172A),
-                              ),
-                              icon: Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                color: AppColors.primary,
-                              ),
-                              items: Companies.names
-                                  .map(
-                                    (name) => DropdownMenuItem<String>(
-                                      value: name,
-                                      child: Text(name),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (name) {
-                                if (name != null && name != _company) {
-                                  _selectCompany(name);
-                                }
-                              },
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(height: 24.h),
+                        // TODO: uncomment company label + dropdown when needed
+                        // // Company
+                        // Text(
+                        //   'COMPANY',
+                        //   style: TextStyle(
+                        //     fontSize: 12.sp,
+                        //     fontWeight: FontWeight.bold,
+                        //     color: const Color(0xFF64748B),
+                        //     letterSpacing: 0.5,
+                        //   ),
+                        // ),
+                        // SizedBox(height: 8.h),
+                        // InputDecorator(
+                        //   decoration: InputDecoration(
+                        //     prefixIcon: Icon(
+                        //       Icons.business_outlined,
+                        //       color: const Color(0xFF64748B),
+                        //       size: 20.sp,
+                        //     ),
+                        //     filled: true,
+                        //     fillColor: const Color(0xFFF8F9FA),
+                        //     contentPadding: EdgeInsets.symmetric(
+                        //       vertical: 4.h,
+                        //       horizontal: 16.w,
+                        //     ),
+                        //     border: OutlineInputBorder(
+                        //       borderRadius: BorderRadius.circular(12.r),
+                        //       borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                        //     ),
+                        //     enabledBorder: OutlineInputBorder(
+                        //       borderRadius: BorderRadius.circular(12.r),
+                        //       borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                        //     ),
+                        //   ),
+                        //   child: DropdownButtonHideUnderline(
+                        //     child: DropdownButton<String>(
+                        //       value: _company,
+                        //       isExpanded: true,
+                        //       borderRadius: BorderRadius.circular(12.r),
+                        //       style: TextStyle(fontSize: 15.sp, color: const Color(0xFF0F172A)),
+                        //       icon: Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary),
+                        //       items: Companies.names
+                        //           .map((name) => DropdownMenuItem<String>(value: name, child: Text(name)))
+                        //           .toList(),
+                        //       onChanged: (name) {
+                        //         if (name != null && name != _company) _selectCompany(name);
+                        //       },
+                        //     ),
+                        //   ),
+                        // ),
+                        // SizedBox(height: 24.h),
 
                         // Employee ID Field Label
                         Text(
