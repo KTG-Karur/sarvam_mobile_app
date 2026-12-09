@@ -11,9 +11,9 @@ import 'package:sarvam/view/FDO/client_search_locate/client_search_locate.dart';
 import 'package:sarvam/view/FDO/colletion/collection.dart';
 import 'package:sarvam/view/FDO/loan_disbursement/loan_disbursement.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/controller/dashboard_controller.dart';
 import 'package:sarvam/view/auth/role_home_router.dart';
-import 'package:sarvam/widgets/punch_out_dialog.dart';
 import 'package:sarvam/services/face_biometric_service.dart';
 import 'package:sarvam/view/auth/punch_method_screen.dart';
 import 'package:sarvam/view/ADMIN/HR/hr_home.dart';
@@ -369,39 +369,34 @@ class _HomeState extends State<Home>
                       ),
                     ),
                     SizedBox(width: 14.w),
-                    // Refresh button
-
-                    if (_isWorkingDay &&
-                        !_punchedOutToday &&
-                        _presentToday) ...[
-                      SizedBox(width: 14.w),
-                      // Punch out button
-                      GestureDetector(
-                        onTap: () {
-                          PunchOutDialog.show(
-                            context,
-                          ).then((_) => _loadUserDetails());
-                        },
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.logout_rounded,
+                    // Logout button
+                    GestureDetector(
+                      onTap: () {
+                        final AuthController authController =
+                            Get.isRegistered<AuthController>()
+                                ? Get.find<AuthController>()
+                                : Get.put(AuthController());
+                        authController.confirmLogout(context);
+                      },
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.logout_rounded,
+                            color: const Color(0xFFDC2626),
+                            size: 22.sp,
+                          ),
+                          Text(
+                            'Logout',
+                            style: TextStyle(
+                              fontSize: 10.5.sp,
                               color: const Color(0xFFDC2626),
-                              size: 22.sp,
+                              fontWeight: FontWeight.w500,
                             ),
-                            Text(
-                              'Punch Out',
-                              style: TextStyle(
-                                fontSize: 10.5.sp,
-                                color: const Color(0xFFDC2626),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),
@@ -413,6 +408,7 @@ class _HomeState extends State<Home>
                   onRefresh: () async {
                     await _controller.getDashboardStats();
                     await _loadUserDetails();
+                    await PermissionService.refresh();
                   },
                   child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),

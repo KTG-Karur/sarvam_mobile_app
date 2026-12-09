@@ -498,6 +498,26 @@ class TrackingService {
     }
   }
 
+  /// Asks the already-running background tracking service to upload pending
+  /// points immediately, without stopping it. Used before opening a fuel
+  /// claim form, so the day's distance is already on the server when the
+  /// server computes the claim (mobile-app-corrections, Claim guide 8.6) —
+  /// waits up to [wait] for the upload to land, best-effort only: this is a
+  /// nudge, not a guarantee the sync has finished by the time it returns. A
+  /// no-op if the service isn't running (e.g. the employee hasn't punched in
+  /// today).
+  static Future<void> flushNow({Duration wait = const Duration(seconds: 2)}) async {
+    try {
+      final service = FlutterBackgroundService();
+      if (await service.isRunning()) {
+        service.invoke('flushNow');
+        await Future<void>.delayed(wait);
+      }
+    } catch (e) {
+      _log('flushNow error: $e');
+    }
+  }
+
   /// Stops the tracking loop. Safe to call even if it never started. The
   /// service uploads whatever is still waiting before it shuts down.
   static Future<void> stop() async {

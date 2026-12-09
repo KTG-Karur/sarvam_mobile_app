@@ -26,6 +26,7 @@ import 'package:sarvam/view/FDO/client_loan_tracker/client_loan_tracker.dart';
 import 'package:sarvam/view/FDO/client_search_locate/client_search_locate.dart';
 import 'package:sarvam/view/auth/punch_method_screen.dart';
 import 'package:sarvam/services/face_biometric_service.dart';
+import 'package:sarvam/services/permission_service.dart';
 import 'package:sarvam/view/auth/role_home_router.dart';
 import 'package:sarvam/widgets/punch_out_dialog.dart';
 
@@ -283,6 +284,7 @@ class _AmHomeState extends State<AmHome>
                     onRefresh: () async {
                       await _dashboardController.getTaskDetails();
                       await _loadUserDetails();
+                      await PermissionService.refresh();
                     },
                     child: _tabIndex == 0
                         ? _buildDashboardBody()
@@ -1299,31 +1301,35 @@ class _AmHomeState extends State<AmHome>
               ),
             ),
           ),
-          if (_isWorkingDay && !_punchedOutToday && _presentToday) ...[
-            SizedBox(width: 14.w),
-            // Punch Out
-            GestureDetector(
-              onTap: () => PunchOutDialog.show(context).then((_) => _loadUserDetails()),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.logout_rounded,
+          SizedBox(width: 14.w),
+          // Logout
+          GestureDetector(
+            onTap: () {
+              final AuthController authController =
+                  Get.isRegistered<AuthController>()
+                      ? Get.find<AuthController>()
+                      : Get.put(AuthController());
+              authController.confirmLogout(context);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.logout_rounded,
+                  color: const Color(0xFFDC2626),
+                  size: 22.sp,
+                ),
+                Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
                     color: const Color(0xFFDC2626),
-                    size: 22.sp,
+                    fontWeight: FontWeight.w500,
                   ),
-                  Text(
-                    'Punch Out',
-                    style: TextStyle(
-                      fontSize: 10.5.sp,
-                      color: const Color(0xFFDC2626),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ],
       ),
     );
@@ -1547,6 +1553,34 @@ class _AmHomeState extends State<AmHome>
                   SizedBox(height: 14.h),
                   _buildProfileRow(Icons.store_outlined, 'Branch', branch),
                   SizedBox(height: 24.h),
+                  if (_isWorkingDay && !_punchedOutToday && _presentToday) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE1F5E7),
+                          foregroundColor: _green,
+                          elevation: 0,
+                          padding: EdgeInsets.symmetric(vertical: 14.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          PunchOutDialog.show(context).then((_) => _loadUserDetails());
+                        },
+                        child: Text(
+                          'Punch Out',
+                          style: GoogleFonts.inter(
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+                  ],
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(

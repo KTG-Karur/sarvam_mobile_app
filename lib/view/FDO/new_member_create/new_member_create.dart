@@ -325,6 +325,15 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
           return Expanded(
             child: InkWell(
               onTap: () {
+                if (index > 0 && controller.otpLocksFields) {
+                  Get.snackbar(
+                    'Mobile Number Not Verified',
+                    'Please verify the mobile number with OTP before continuing.',
+                    backgroundColor: Colors.orange,
+                    colorText: Colors.white,
+                  );
+                  return;
+                }
                 controller.saveDraft(silent: true);
                 controller.currentStep.value = index;
               },
@@ -476,6 +485,15 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
   );
 
   Future<void> _next() async {
+    if (controller.otpLocksFields) {
+      Get.snackbar(
+        'Mobile Number Not Verified',
+        'Please verify the mobile number with OTP before continuing.',
+        backgroundColor: Colors.orange,
+        colorText: Colors.white,
+      );
+      return;
+    }
     controller.saveDraft(silent: true);
     if (controller.currentStep.value < _steps.length - 1) {
       controller.currentStep.value++;

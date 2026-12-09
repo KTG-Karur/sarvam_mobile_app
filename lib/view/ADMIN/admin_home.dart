@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/roles.dart';
 import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/controller/admin/admin_dashboard_controller.dart';
+import 'package:sarvam/services/permission_service.dart';
 import 'package:sarvam/services/excel_export_service.dart';
 import 'package:sarvam/services/loan_advance_config.dart';
 import 'package:sarvam/view/ADMIN/HR/hr_home.dart';
@@ -240,6 +241,7 @@ class _AdminHomeState extends State<AdminHome>
       color: _primaryGreen,
       onRefresh: () async {
         await _dashController.reloadDashboard();
+        await PermissionService.refresh();
       },
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(

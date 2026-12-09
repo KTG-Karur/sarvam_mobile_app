@@ -268,6 +268,7 @@ class _BmHomeState extends State<BmHome>
                     onRefresh: () async {
                       await _ctrl.getTaskDetails();
                       await _loadUserDetails();
+                      await PermissionService.refresh();
                     },
                     child: SingleChildScrollView(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -378,31 +379,35 @@ class _BmHomeState extends State<BmHome>
               ),
             ),
           ),
-          if (_isWorkingDay && !_punchedOutToday && _presentToday) ...[
-            SizedBox(width: 14.w),
-            // Punch Out
-            GestureDetector(
-              onTap: () => PunchOutDialog.show(context).then((_) => _loadUserDetails()),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.logout_rounded,
+          SizedBox(width: 14.w),
+          // Logout
+          GestureDetector(
+            onTap: () {
+              final AuthController authController =
+                  Get.isRegistered<AuthController>()
+                      ? Get.find<AuthController>()
+                      : Get.put(AuthController());
+              authController.confirmLogout(context);
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.logout_rounded,
+                  color: const Color(0xFFDC2626),
+                  size: 22.sp,
+                ),
+                Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontSize: 10.5.sp,
                     color: const Color(0xFFDC2626),
-                    size: 22.sp,
+                    fontWeight: FontWeight.w500,
                   ),
-                  Text(
-                    'Punch Out',
-                    style: TextStyle(
-                      fontSize: 10.5.sp,
-                      color: const Color(0xFFDC2626),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ],
       ),
     );
@@ -1483,6 +1488,34 @@ class _BmHomeState extends State<BmHome>
                   SizedBox(height: 14.h),
                   _buildProfileRow(Icons.store_outlined, 'Branch', branch),
                   SizedBox(height: 24.h),
+                  if (_isWorkingDay && !_punchedOutToday && _presentToday) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE1F5E7),
+                          foregroundColor: _green,
+                          elevation: 0,
+                          padding: EdgeInsets.symmetric(vertical: 14.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          PunchOutDialog.show(context).then((_) => _loadUserDetails());
+                        },
+                        child: Text(
+                          'Punch Out',
+                          style: TextStyle(
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+                  ],
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(

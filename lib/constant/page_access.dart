@@ -10,6 +10,12 @@ class PagePaths {
   PagePaths._();
 
   static const memberIndividual = '/dashboard/loan-module/member-individual';
+
+  // Claim Management (see docs/claim_management_mobile_integration_guide.pdf,
+  // section 1.1)
+  static const claimApply = '/dashboard/hr/claim/apply';
+  static const claimApproval = '/dashboard/hr/claim/approval';
+  static const claimRevert = '/dashboard/hr/claim/revert';
 }
 
 /// Mobile equivalent of the web's access decision
@@ -58,6 +64,16 @@ class PageAccess {
       builtInRoles: builtInRoles,
       pagePermissions: PermissionService.pagePermissions,
     );
+  }
+
+  /// A named extra tick stored directly in `pagePermissions[page][key]` —
+  /// e.g. `applyForOthers` on a Claim/Leave/Permission apply page
+  /// (mobile-app-corrections.pdf, correction 8). Admin always has it; a
+  /// `null` `pagePermissions`, or the page/key not present, means no.
+  static Future<bool> hasExtra(String page, String key) async {
+    final role = await RoleScope.current();
+    if (role == AppRole.admin) return true;
+    return PermissionService.pagePermissions?[page]?[key] == true;
   }
 
   /// Write access, matching the web APIs' `['add', 'edit']` rule: the page's

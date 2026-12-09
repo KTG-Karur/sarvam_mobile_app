@@ -262,6 +262,47 @@ class EnrollmentApiService {
       _getList(Api.enrollmentValidationUrl);
 
   // ---------------------------------------------------------------------
+  // Member mobile OTP (mobile-app-member-otp.pdf)
+  // ---------------------------------------------------------------------
+
+  /// `GET /api/clients/mobile-otp?mobile=` — already verified in the last 30
+  /// days? If so, don't ask for an OTP again.
+  Future<bool> isMobileOtpVerified(String mobile) async {
+    final data = await _getMap(
+      "${Api.clientsUrl}/mobile-otp?mobile=${Uri.encodeQueryComponent(mobile)}",
+    );
+    return data?['verified'] == true;
+  }
+
+  /// `POST /api/clients/mobile-otp` — send (or resend) the OTP. Throws
+  /// [EnrollmentApiException] with the server's reason (e.g. resend
+  /// cooldown, hourly limit, OTP switched off) on failure.
+  Future<void> sendMobileOtp(String mobile) async {
+    final token = await _authToken();
+    _client.timeout = const Duration(seconds: 15);
+    final response = await _client.post(
+      "${Api.clientsUrl}/mobile-otp",
+      {'mobile': mobile},
+      headers: _authHeaders(token),
+    );
+    _unwrap(response);
+  }
+
+  /// `POST /api/clients/mobile-otp/verify` — 6-digit OTP, 3 tries, 5 minute
+  /// validity. Throws [EnrollmentApiException] with the server's reason
+  /// (wrong code, expired, too many tries) on failure.
+  Future<void> verifyMobileOtp(String mobile, String otp) async {
+    final token = await _authToken();
+    _client.timeout = const Duration(seconds: 15);
+    final response = await _client.post(
+      "${Api.clientsUrl}/mobile-otp/verify",
+      {'mobile': mobile, 'otp': otp},
+      headers: _authHeaders(token),
+    );
+    _unwrap(response);
+  }
+
+  // ---------------------------------------------------------------------
   // Identity uniqueness
   // ---------------------------------------------------------------------
 

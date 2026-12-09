@@ -1182,7 +1182,7 @@ class _ClientUpdateState extends State<ClientUpdate> {
         ),
         SizedBox(width: 6.w),
         Text(
-          'Sarvam Charitable Trust Management System',
+          'Sarvam Trust Management System',
           style: TextStyle(
             fontSize: 9.sp,
             color: const Color(0xFF729A7D),

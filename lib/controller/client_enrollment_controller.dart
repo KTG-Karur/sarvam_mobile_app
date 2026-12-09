@@ -248,6 +248,9 @@ class ClientEnrollmentController extends GetxController
     mobileNumberCtrl.addListener(
       () => validateMobileNumber(mobileNumberCtrl.text, mobileNumberError),
     );
+    mobileNumberCtrl.addListener(
+      () => onMobileNumberChanged(mobileNumberCtrl.text.trim()),
+    );
     nomineePhoneNumberCtrl.addListener(
       () => validateMobileNumber(
         nomineePhoneNumberCtrl.text,
@@ -492,6 +495,7 @@ class ClientEnrollmentController extends GetxController
 
   @override
   void onClose() {
+    disposeOtpTimer();
     dobCtrl.removeListener(_onDobChanged);
     nomineeDateOfBirthCtrl.removeListener(_onNomineeDobChanged);
 

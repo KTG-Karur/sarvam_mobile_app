@@ -549,11 +549,357 @@ class HrApiService {
       return null;
     }
   }
+
+  // ── Claims (HR Claim Management — employee expense/fuel claims) ──────────
+  // See docs/claim_management_mobile_integration_guide.pdf.
+
+  /// GET /api/hr/claims — the caller's own claims and the ones they applied
+  /// for someone else, newest first. [status] optionally filters
+  /// (PENDING/APPROVED/PARTIALLY_APPROVED/REJECTED/CANCELLED/HISTORY).
+  static Future<List<dynamic>> myClaims({String? status}) {
+    final query = status == null || status.isEmpty
+        ? ''
+        : '?status=${Uri.encodeQueryComponent(status)}';
+    return _getList('/api/hr/claims$query');
+  }
+
+  /// GET /api/payroll/claim-types — claim types (fuel and non-fuel); filter
+  /// on `isActive` for a picker.
+  static Future<List<dynamic>> claimTypes() => _getList('/api/payroll/claim-types');
+
+  /// GET /api/payroll/fuel-types — fuel types with their per-km rate.
+  static Future<List<dynamic>> fuelTypes() => _getList('/api/payroll/fuel-types');
+
+  /// GET /api/payroll/fuel-claim-config — the claim window, for a hint text
+  /// only; the date picker itself is driven by [claimBlockedDates].
+  static Future<Map<String, dynamic>> fuelClaimConfig() async {
+    final payload = await _get('/api/payroll/fuel-claim-config');
+    return payload is Map
+        ? Map<String, dynamic>.from(payload)
+        : <String, dynamic>{};
+  }
+
+  /// GET /api/hr/claims/blocked-dates — dates the date picker must disable
+  /// for [claimTypeId], with the reason to show for each. Pass [claimId]
+  /// while editing a claim so it doesn't block against itself (phase 2).
+  static Future<Map<String, dynamic>> claimBlockedDates(
+    String claimTypeId, {
+    String? employeeId,
+    String? claimId,
+  }) async {
+    final query = Uri(queryParameters: {
+      'claimTypeId': claimTypeId,
+      if (employeeId != null && employeeId.isNotEmpty) 'employeeId': employeeId,
+      if (claimId != null && claimId.isNotEmpty) 'claimId': claimId,
+    }).query;
+    final payload = await _get('/api/hr/claims/blocked-dates?$query');
+    return payload is Map
+        ? Map<String, dynamic>.from(payload)
+        : <String, dynamic>{};
+  }
+
+  /// POST /api/hr/claims/check — live preview while the form is filled in;
+  /// nothing is saved. Returns one evaluation per line, same order as
+  /// [lines] (section 4.2). Pass [employeeId] when applying for another
+  /// employee (phase 2) and [claimId] while editing (phase 2).
+  static Future<List<dynamic>> checkClaim(
+    List<Map<String, dynamic>> lines, {
+    String? employeeId,
+    String? claimId,
+  }) async {
+    final body = await _postClaim('/api/hr/claims/check', {
+      'employeeId': employeeId,
+      'claimId': claimId,
+      'lines': lines,
+    });
+    final data = body['data'];
+    return data is List ? data : <dynamic>[];
+  }
+
+  /// POST /api/hr/claims/apply — submit a new claim. Throws
+  /// [HrApiException] with the server's `error` text, and per-line
+  /// evaluations in [HrApiException.data], when a rule fails (1.2/4.3).
+  static Future<Map<String, dynamic>> applyClaim(
+    Map<String, dynamic> payload,
+  ) =>
+      _postClaim('/api/hr/claims/apply', payload);
+
+  /// POST /api/hr/claims/{id}/cancel — only while the claim is PENDING.
+  static Future<String> cancelClaim(String id, {String? reason}) async {
+    final body = await _postClaim(
+      '/api/hr/claims/${Uri.encodeComponent(id)}/cancel',
+      {if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim()},
+    );
+    return body['message']?.toString() ?? 'Claim cancelled';
+  }
+
+  /// GET /api/hr/claims/{claimId}/attachments/{attachmentId} — a
+  /// short-lived link to a document on a submitted claim. Request it at the
+  /// time of viewing; the server does not keep the URL valid afterwards.
+  static Future<Map<String, dynamic>> claimAttachment(
+    String claimId,
+    String attachmentId,
+  ) async {
+    final payload = await _get(
+      '/api/hr/claims/$claimId/attachments/$attachmentId',
+    );
+    return payload is Map
+        ? Map<String, dynamic>.from(payload)
+        : <String, dynamic>{};
+  }
+
+  /// GET /api/hr/claims/attachments/view?fileKey= — a short-lived link to a
+  /// file that has been uploaded but not yet submitted (still on the form).
+  static Future<String> claimDraftAttachmentLink(String fileKey) async {
+    final payload = await _get(
+      '/api/hr/claims/attachments/view?fileKey=${Uri.encodeQueryComponent(fileKey)}',
+    );
+    final url = payload is Map ? payload['url']?.toString() : null;
+    if (url == null || url.isEmpty) {
+      throw const HrApiException('The file could not be opened.');
+    }
+    return url;
+  }
+
+  /// POST /api/hr/claims/attachments/upload — upload one bill/proof file
+  /// before submitting the claim. PDF, JPG or PNG, 5 MB max (the server
+  /// checks content, not the extension — convert HEIC to JPG before calling
+  /// this). A longer timeout than [_postClaim]: uploads are slower.
+  static Future<Map<String, dynamic>> uploadClaimProof(
+    Uint8List bytes,
+    String fileName,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('accessToken') ?? '';
+    if (token.isEmpty) {
+      throw const HrApiException('Your session has expired. Please sign in again.');
+    }
+    final request = http.MultipartRequest(
+      'POST',
+      Uri.parse('${Api.baseUrl}/api/hr/claims/attachments/upload'),
+    )
+      ..headers['Authorization'] = 'Bearer $token'
+      ..headers['Accept'] = 'application/json'
+      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: fileName));
+    final streamed = await request.send().timeout(const Duration(seconds: 60));
+    final response = await http.Response.fromStream(streamed);
+    final decoded = _tryDecodeJson(response);
+    if (decoded is! Map) {
+      throw const HrApiException('The server returned an unexpected response. Please try again.');
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300 || decoded['success'] == false) {
+      final message = (decoded['error'] ?? decoded['message'])?.toString();
+      throw HrApiException(message ?? 'Upload failed (${response.statusCode}).');
+    }
+    final data = decoded['data'];
+    return data is Map ? Map<String, dynamic>.from(data) : <String, dynamic>{};
+  }
+
+  // ── Claims — phase 2 (edit, apply for another employee, approval, revert) ─
+
+  /// GET /api/hr/claims/{id} — one claim as the edit form needs it (line
+  /// field values, file keys — not the display shape [myClaims] returns).
+  /// Only while the claim is still editable (5.3); a 409 means an approver
+  /// already acted on it.
+  static Future<Map<String, dynamic>> getClaim(String id) async {
+    final payload = await _get('/api/hr/claims/${Uri.encodeComponent(id)}');
+    return payload is Map
+        ? Map<String, dynamic>.from(payload)
+        : <String, dynamic>{};
+  }
+
+  /// PUT /api/hr/claims/{id} — replaces every line of a still-pending claim.
+  /// Same body shape as [applyClaim]; the employee cannot be changed.
+  static Future<Map<String, dynamic>> editClaim(
+    String id,
+    Map<String, dynamic> payload,
+  ) =>
+      _putClaim('/api/hr/claims/${Uri.encodeComponent(id)}', payload);
+
+  /// GET /api/hr/employees?status=active&includeRoleNames=1 — the shared
+  /// "apply on behalf of another employee" list used by Claim, Leave and
+  /// Permission (mobile-app-corrections.pdf, correction 8.3). The server
+  /// already scopes this to the caller's permitted branches. Only call
+  /// this when the user may apply on someone else's behalf (8.1).
+  static Future<List<dynamic>> applyForOthersEmployees() =>
+      _getList('/api/hr/employees?status=active&includeRoleNames=1');
+
+  /// GET /api/hr/claims?scope=team&... — the Claim Approval queue (6.1),
+  /// limited to the caller's permitted branches. [status] is
+  /// PENDING/HISTORY/etc, same values as [myClaims].
+  static Future<List<dynamic>> claimApprovalQueue({
+    String? status,
+    String? branchId,
+    String? employeeId,
+    String? regionId,
+    String? divisionId,
+    String? areaId,
+    String? fromDate,
+    String? tillDate,
+  }) {
+    final query = Uri(queryParameters: {
+      'scope': 'team',
+      if (status != null && status.isNotEmpty) 'status': status,
+      if (branchId != null && branchId.isNotEmpty) 'branchId': branchId,
+      if (employeeId != null && employeeId.isNotEmpty) 'employeeId': employeeId,
+      if (regionId != null && regionId.isNotEmpty) 'regionId': regionId,
+      if (divisionId != null && divisionId.isNotEmpty) 'divisionId': divisionId,
+      if (areaId != null && areaId.isNotEmpty) 'areaId': areaId,
+      if (fromDate != null && fromDate.isNotEmpty) 'fromDate': fromDate,
+      if (tillDate != null && tillDate.isNotEmpty) 'tillDate': tillDate,
+    }).query;
+    return _getList('/api/hr/claims?$query');
+  }
+
+  /// GET /api/branches?permitted=true — branch filter values for the
+  /// approval queue (6.1).
+  static Future<List<dynamic>> permittedBranches() =>
+      _getList('/api/branches?permitted=true');
+
+  /// POST /api/hr/claims/{id}/approve — approves every pending line at the
+  /// current stage. [amounts] allows less on specific lines (itemId ->
+  /// approved amount); [remarks] (3+ chars) is required when any amount
+  /// changes (6.2).
+  static Future<Map<String, dynamic>> approveClaim(
+    String id, {
+    String? remarks,
+    List<Map<String, dynamic>>? amounts,
+  }) =>
+      _postClaim('/api/hr/claims/${Uri.encodeComponent(id)}/approve', {
+        if (remarks != null && remarks.trim().isNotEmpty) 'remarks': remarks.trim(),
+        if (amounts != null && amounts.isNotEmpty) 'amounts': amounts,
+      });
+
+  /// POST /api/hr/claims/{id}/reject — rejects the whole claim at the
+  /// current stage. [remarks] is required, 3+ characters (6.3).
+  static Future<Map<String, dynamic>> rejectClaim(String id, String remarks) =>
+      _postClaim('/api/hr/claims/${Uri.encodeComponent(id)}/reject', {'remarks': remarks.trim()});
+
+  /// POST /api/hr/claims/{id}/items/{itemId}/reject — rejects one line; the
+  /// claim stays at the same stage with its other lines (6.4). [reason] is
+  /// required, 3+ characters.
+  static Future<Map<String, dynamic>> rejectClaimLine(
+    String id,
+    String itemId,
+    String reason,
+  ) =>
+      _postClaim(
+        '/api/hr/claims/${Uri.encodeComponent(id)}/items/${Uri.encodeComponent(itemId)}/reject',
+        {'reason': reason.trim()},
+      );
+
+  /// POST /api/hr/claims/{id}/items/{itemId}/reject-km — rejects only the
+  /// added km on a pending fuel line; it stays pending, paid on tracked km
+  /// only (6.5). Only valid when the line has `extraKm` and `trackedKm`
+  /// above 0 — reject the whole line instead if `trackedKm` is 0.
+  static Future<Map<String, dynamic>> rejectClaimLineKm(
+    String id,
+    String itemId,
+    String reason,
+  ) =>
+      _postClaim(
+        '/api/hr/claims/${Uri.encodeComponent(id)}/items/${Uri.encodeComponent(itemId)}/reject-km',
+        {'reason': reason.trim()},
+      );
+
+  /// POST /api/hr/claims/{id}/revert — reopens or cancels an already
+  /// APPROVED/PARTIALLY_APPROVED claim (6.6, optional). [mode] is `REOPEN`
+  /// or `CANCEL`; [reason] is required, 5+ characters.
+  static Future<Map<String, dynamic>> revertClaim(
+    String id, {
+    required String mode,
+    required String reason,
+  }) =>
+      _postClaim(
+        '/api/hr/claims/${Uri.encodeComponent(id)}/revert',
+        {'mode': mode, 'reason': reason.trim()},
+      );
+
+  /// A PUT specifically for Claim Management's edit endpoint: same
+  /// error/data handling as [_postClaim] (error-first message, per-line
+  /// evaluations kept on the exception).
+  static Future<Map<String, dynamic>> _putClaim(
+    String path,
+    Map<String, dynamic> payload,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('accessToken') ?? '';
+    if (token.isEmpty) {
+      throw const HrApiException('Your session has expired. Please sign in again.');
+    }
+    final response = await http
+        .put(
+          Uri.parse('${Api.baseUrl}$path'),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode(payload),
+        )
+        .timeout(const Duration(seconds: 25));
+    final decoded = _tryDecodeJson(response);
+    if (decoded is! Map) {
+      throw const HrApiException('The server returned an unexpected response. Please try again.');
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300 || decoded['success'] == false) {
+      final message = (decoded['error'] ?? decoded['message'])?.toString();
+      throw HrApiException(
+        message ?? 'The request could not be completed (${response.statusCode}).',
+        data: decoded['data'],
+      );
+    }
+    return Map<String, dynamic>.from(decoded);
+  }
+
+  /// A POST specifically for Claim Management endpoints: unlike [_post],
+  /// the failure text is read from `error` first (section 1.2 — "read the
+  /// failure text from error, not message"), and a 400 refusal's per-line
+  /// `data` (the evaluation list, 4.3) is kept on the thrown exception so
+  /// the form can show each line's own errors.
+  static Future<Map<String, dynamic>> _postClaim(
+    String path,
+    Map<String, dynamic> payload,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('accessToken') ?? '';
+    if (token.isEmpty) {
+      throw const HrApiException('Your session has expired. Please sign in again.');
+    }
+    final response = await http
+        .post(
+          Uri.parse('${Api.baseUrl}$path'),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode(payload),
+        )
+        .timeout(const Duration(seconds: 25));
+    final decoded = _tryDecodeJson(response);
+    if (decoded is! Map) {
+      throw const HrApiException('The server returned an unexpected response. Please try again.');
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300 || decoded['success'] == false) {
+      final message = (decoded['error'] ?? decoded['message'])?.toString();
+      throw HrApiException(
+        message ?? 'The request could not be completed (${response.statusCode}).',
+        data: decoded['data'],
+      );
+    }
+    return Map<String, dynamic>.from(decoded);
+  }
 }
 
 class HrApiException implements Exception {
-  const HrApiException(this.message);
+  const HrApiException(this.message, {this.data});
   final String message;
+
+  /// A refused claim submit/edit returns the per-line evaluations here
+  /// (section 4.3) so the form can put each line's own errors back on it.
+  /// Null for every other failure.
+  final Object? data;
 
   @override
   String toString() => message;
