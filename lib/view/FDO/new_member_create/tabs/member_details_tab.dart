@@ -36,7 +36,7 @@ class MemberDetailsTab extends StatelessWidget {
                 errorText: controller.mobileNumberError.value,
               ),
             ),
-            if (controller.otpRequired.value && !controller.renewalMode)
+            if (controller.otpRequired.value)
               _MobileOtpStatus(controller: controller),
             RenewalLock(
               locked: controller.isFieldLocked('otherIdNo') || controller.otpLocksFields,

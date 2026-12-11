@@ -20,10 +20,9 @@ mixin EnrollmentLookupsMixin on GetxController {
   Future<String> currentBranchId();
 
   // Overridden by EnrollmentRenewalMixin (mixed in after this one on
-  // ClientEnrollmentController, so its getter wins) — no OTP on a renewal
-  // (guide: "No OTP for renewal loans"). Defaults to false for any other
-  // class mixing this in without renewal support (e.g.
-  // MemberUpdateController), which never reads [otpLocksFields] anyway.
+  // ClientEnrollmentController, so its getter wins). Defaults to false for
+  // any other class mixing this in without renewal support (e.g.
+  // MemberUpdateController). Renewals now require the member mobile OTP too.
   bool get renewalMode => false;
 
   // Referenced from the main controller class (all fields declared there).
@@ -104,7 +103,7 @@ mixin EnrollmentLookupsMixin on GetxController {
   /// True while the OTP gate should block everything on the Member Details
   /// tab except the mobile number field itself and the OTP controls.
   bool get otpLocksFields =>
-      otpRequired.value && !renewalMode && !otpVerified.value;
+      otpRequired.value && !otpVerified.value;
 
   Future<void> onMobileNumberChanged(String value) async {
     final mobile = value.trim();
@@ -112,7 +111,7 @@ mixin EnrollmentLookupsMixin on GetxController {
       otpVerified.value = false;
       otpError.value = null;
     }
-    if (!otpRequired.value || renewalMode) return;
+    if (!otpRequired.value) return;
     if (mobile.length != 10) return;
     try {
       final verified = await api.isMobileOtpVerified(mobile);
@@ -257,7 +256,7 @@ mixin EnrollmentLookupsMixin on GetxController {
       }
       requiredFieldMap.assignAll(map);
       otpRequired.value = map['memberMobileOtp'] ?? true;
-      if (otpRequired.value && !renewalMode) {
+      if (otpRequired.value) {
         final mobile = mobileNumberCtrl.text.trim();
         if (mobile.length == 10) {
           unawaited(onMobileNumberChanged(mobile));
