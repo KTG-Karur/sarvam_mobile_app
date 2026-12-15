@@ -776,10 +776,6 @@ class TrackingService {
           batteryPercent = (await Battery().batteryLevel).toDouble();
         } catch (_) {}
 
-        // A heartbeat must not move the baseline the 30 m rule measures from.
-        if (!isHeartbeat) lastUploadedPosition = position;
-        lastCaptureAt = DateTime.now();
-
         final capturedAt = _capturedAt(position);
         final id = _newPingId();
         final payload = <String, dynamic>{
@@ -797,6 +793,11 @@ class TrackingService {
           payload: jsonEncode(payload),
           userId: currentUserId,
         );
+        // Noted only now that the fix is stored: if the save above fails, the
+        // 30 m rule and the heartbeat timer must not behave as if it was kept.
+        // A heartbeat must not move the baseline the 30 m rule measures from.
+        if (!isHeartbeat) lastUploadedPosition = position;
+        lastCaptureAt = DateTime.now();
         unawaited(touchAlive());
         _log(
           'point stored (accuracy ${position.accuracy.toStringAsFixed(0)}m, '
