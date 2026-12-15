@@ -820,9 +820,18 @@ class TrackingService {
       stopListening();
       await TrackingDiagnostics.record('SERVICE_STOPPED');
       // Last chance to upload the final stretch before the service goes away.
-      // If an upload is already running, wait for it then flush once more.
+      // If an upload is already running, wait for it (flush() would return at
+      // once and the service would stop in the middle of it), then flush once
+      // more. The whole thing is limited to 10 seconds.
       try {
-        await flush(force: true).timeout(const Duration(seconds: 10));
+        final deadline = DateTime.now().add(const Duration(seconds: 10));
+        while (flushing && DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+        final timeLeft = deadline.difference(DateTime.now());
+        if (timeLeft > Duration.zero) {
+          await flush(force: true).timeout(timeLeft);
+        }
       } catch (_) {}
       service.stopSelf();
     });
