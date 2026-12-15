@@ -13,8 +13,12 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/api.dart';
 import 'package:sarvam/services/app_permission_service.dart';
-// import 'package:sarvam/services/tracking_log.dart';
+import 'package:sarvam/services/device_identity.dart';
+import 'package:sarvam/services/device_session.dart';
+import 'package:sarvam/services/tracking_diagnostics.dart';
+import 'package:sarvam/services/tracking_log.dart';
 import 'package:sarvam/services/tracking_outbox.dart';
+import 'package:sarvam/services/tracking_upload_rules.dart';
 import 'package:sarvam/services/tracking_watchdog.dart';
 
 /// Background-service entry point. Must be a top-level function so the
@@ -24,7 +28,7 @@ import 'package:sarvam/services/tracking_watchdog.dart';
 void trackingServiceEntryPoint(ServiceInstance service) =>
     TrackingService._onStart(service);
 
-enum _UploadOutcome { done, retryLater }
+enum _UploadOutcome { done, retryLater, deviceRemoved }
 
 /// Live Tracking — records GPS + battery fixes while an employee is punched in,
 /// continuing in the background (Android foreground service; best-effort on
@@ -124,7 +128,7 @@ class TrackingService {
   static void _log(String message) {
     // ignore: avoid_print
     print('Tracking: $message');
-    // TrackingLog.add(message);
+    TrackingLog.add(message); // temporarily enabled
   }
 
   static String _todayKey() {
@@ -191,11 +195,54 @@ class TrackingService {
   }
 
   /// Uploads [rows] (oldest first) as one batch and removes the rows the server
-  /// has answered for. The server validates every item on its own and replies
-  /// per item (`accepted`, `duplicate` or `invalid`); all three mean "stop
-  /// sending this one", so they are all removed. Anything temporary (no network,
-  /// 401 expired token, 408, 429, 5xx) keeps the rows for the next attempt.
+  /// has answered for (see [decideBatch]). Anything temporary (no network, 401
+  /// expired token, 408, 429, 5xx) keeps the rows for the next attempt.
   static const int _maxSplits = 20;
+
+  /// Why the server says this phone lost the account; set with
+  /// [_UploadOutcome.deviceRemoved].
+  static String _removedMessage = DeviceSession.defaultMessage;
+
+  static Future<http.Response> _post(
+    String body,
+    String token,
+    Duration timeout,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    return http
+        .post(
+          Uri.parse(Api.trackingPingUrl),
+          headers: DeviceIdentity.trackingHeaders(prefs, token),
+          body: body,
+        )
+        .timeout(timeout);
+  }
+
+  /// Applies a decision to the outbox.
+  static Future<_UploadOutcome> _apply(UploadDecision decision) async {
+    await TrackingOutbox.delete(decision.delete);
+    await TrackingOutbox.markAttempt(decision.couldNotStore);
+    await TrackingOutbox.pruneExcessAttempts(
+      decision.couldNotStore,
+      maxAttempts: 50,
+    );
+    if (decision.rejected.isNotEmpty) {
+      final reasons = decision.rejected.entries
+          .map((e) => '${e.value} x ${e.key}')
+          .join('; ');
+      _log('server refused fixes: $reasons');
+      await TrackingDiagnostics.record('POINTS_REJECTED', detail: reasons);
+    }
+    final removed = decision.removedMessage;
+    if (removed != null) {
+      _removedMessage = removed;
+      return _UploadOutcome.deviceRemoved;
+    }
+    await TrackingOutbox.markAttempt(decision.unanswered);
+    return decision.madeNoProgress
+        ? _UploadOutcome.retryLater
+        : _UploadOutcome.done;
+  }
 
   static Future<_UploadOutcome> _uploadBatch(
     List<TrackingOutboxRow> rows,
@@ -204,33 +251,21 @@ class TrackingService {
   }) async {
     final ids = rows.map((r) => r.id).toList();
     try {
-      final response = await http
-          .post(
-            Uri.parse(Api.trackingPingUrl),
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer $token',
-            },
-            body: '[${rows.map((r) => r.payload).join(',')}]',
-          )
-          .timeout(const Duration(seconds: 20));
+      final response = await _post(
+        '[${rows.map((r) => r.payload).join(',')}]',
+        token,
+        const Duration(seconds: 20),
+      );
       final code = response.statusCode;
-      if (code >= 200 && code < 300) {
-        _logBatchResult(response.body, rows.length);
-        // Per-item results: delete accepted/duplicate/invalid rows.
-        // Exception: invalid with "Could not be stored" is kept for retry
-        // (up to 50 attempts).
-        await _deleteByResults(response.body, rows);
-        return _UploadOutcome.done;
+      final ok = code >= 200 && code < 300;
+      final invalid = code == 400 || code == 422;
+      if (DeviceSession.removalMessage(code, response.body) != null ||
+          ok ||
+          (invalid && batchResults(response.body) != null)) {
+        if (ok) _logBatchResult(response.body, rows.length);
+        return await _apply(decideBatch(code, response.body, rows));
       }
-      if (code == 400 || code == 422) {
-        if (_bodyHasResults(response.body)) {
-          _log('batch of ${rows.length} rejected as invalid ($code): dropped');
-          await TrackingOutbox.delete(ids);
-          return _UploadOutcome.done;
-        }
-        return await _uploadOneByOne(rows, token);
-      }
+      if (invalid) return await _uploadOneByOne(rows, token);
       // 500 on a batch of more than one: split in halves so one bad row
       // cannot block the rest. Limit total splits per run.
       if (code == 500 && rows.length > 1 && splitCount < _maxSplits) {
@@ -239,12 +274,14 @@ class TrackingService {
         final left = rows.sublist(0, mid);
         final right = rows.sublist(mid);
         final r1 = await _uploadBatch(left, token, splitCount: splitCount + 1);
+        if (r1 == _UploadOutcome.deviceRemoved) return r1;
         final r2 = await _uploadBatch(right, token, splitCount: splitCount + 1);
+        if (r2 == _UploadOutcome.deviceRemoved) return r2;
         return (r1 == _UploadOutcome.done && r2 == _UploadOutcome.done)
             ? _UploadOutcome.done
             : _UploadOutcome.retryLater;
       }
-      // 401, 408, 429, 502, 503, 504, timeout, no network → retry with backoff.
+      // 401, 403, 408, 429, 502, 503, 504 → retry with backoff.
       _log('upload will retry (status $code)');
       await TrackingOutbox.markAttempt(ids);
       return _UploadOutcome.retryLater;
@@ -255,93 +292,27 @@ class TrackingService {
     }
   }
 
-  /// Deletes rows based on per-item server results (accepted/duplicate/invalid).
-  /// Keeps `invalid` rows whose reason is "Could not be stored" until 50 attempts.
-  static Future<void> _deleteByResults(
-    String body,
-    List<TrackingOutboxRow> rows,
-  ) async {
-    try {
-      final decoded = jsonDecode(body);
-      final data = decoded is Map ? decoded['data'] : null;
-      final results = data is Map ? data['results'] : null;
-      if (results is List) {
-        final toDelete = <int>[];
-        final toKeep = <int>[];
-        for (final item in results.whereType<Map>()) {
-          final status = item['status']?.toString() ?? '';
-          final reason = item['reason']?.toString() ?? '';
-          final pingId = item['clientPingId']?.toString();
-          final row = pingId != null
-              ? rows.firstWhere(
-                  (r) => r.clientPingId == pingId,
-                  orElse: () => rows[item['index'] as int? ?? 0],
-                )
-              : null;
-          if (row == null) continue;
-          if (status == 'invalid' &&
-              reason.toLowerCase().contains('could not be stored')) {
-            toKeep.add(row.id);
-          } else {
-            toDelete.add(row.id);
-          }
-        }
-        // Any row not mentioned in results is treated as accepted.
-        final mentionedIds = {...toDelete, ...toKeep};
-        for (final row in rows) {
-          if (!mentionedIds.contains(row.id)) toDelete.add(row.id);
-        }
-        // Drop rows that have been retried too many times.
-        await TrackingOutbox.markAttempt(toKeep);
-        await TrackingOutbox.pruneExcessAttempts(toKeep, maxAttempts: 50);
-        if (toDelete.isNotEmpty) await TrackingOutbox.delete(toDelete);
-        return;
-      }
-    } catch (_) {}
-    // No per-item results: delete everything (old server behaviour).
-    await TrackingOutbox.delete(rows.map((r) => r.id).toList());
-  }
-
   static Future<_UploadOutcome> _uploadOneByOne(
     List<TrackingOutboxRow> rows,
     String token,
   ) async {
     for (final row in rows) {
       try {
-        final response = await http
-            .post(
-              Uri.parse(Api.trackingPingUrl),
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer $token',
-              },
-              body: row.payload,
-            )
-            .timeout(const Duration(seconds: 15));
-        final code = response.statusCode;
-        if ((code >= 200 && code < 300) || code == 400 || code == 422) {
-          if (code >= 400) _log('one fix dropped (rejected $code)');
-          await TrackingOutbox.delete([row.id]);
-          continue;
-        }
-        await TrackingOutbox.markAttempt([row.id]);
-        return _UploadOutcome.retryLater;
+        final response = await _post(
+          row.payload,
+          token,
+          const Duration(seconds: 15),
+        );
+        final outcome = await _apply(
+          decideSingle(response.statusCode, response.body, row),
+        );
+        if (outcome != _UploadOutcome.done) return outcome;
       } catch (_) {
         await TrackingOutbox.markAttempt([row.id]);
         return _UploadOutcome.retryLater;
       }
     }
     return _UploadOutcome.done;
-  }
-
-  static bool _bodyHasResults(String body) {
-    try {
-      final decoded = jsonDecode(body);
-      final data = decoded is Map ? decoded['data'] : null;
-      return data is Map && data['results'] is List;
-    } catch (_) {
-      return false;
-    }
   }
 
   static void _logBatchResult(String body, int sent) {
@@ -370,10 +341,7 @@ class TrackingService {
       final response = await http
           .post(
             Uri.parse(Api.trackingDeviceStatusUrl),
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer $token',
-            },
+            headers: DeviceIdentity.trackingHeaders(prefs, token),
             body: jsonEncode({
               'locationOff': offSince != null,
               if (offSince != null) 'since': offSince.toIso8601String(),
@@ -381,6 +349,7 @@ class TrackingService {
           )
           .timeout(const Duration(seconds: 10));
       final code = response.statusCode;
+      // A removed phone is dealt with by the next upload, which signs it out.
       // 400 / 404 (an older server) will not succeed on a retry either.
       return (code >= 200 && code < 300) || code == 400 || code == 404;
     } catch (_) {
@@ -427,6 +396,10 @@ class TrackingService {
   static Future<void> start() async {
     try {
       _log('start() requested');
+      if (await DeviceSession.pending() != null) {
+        _log('not starting: this phone was removed from the account');
+        return;
+      }
       await init();
       final service = FlutterBackgroundService();
       var running = await service.isRunning();
@@ -446,6 +419,7 @@ class TrackingService {
       }
       if (running) {
         unawaited(AppPermissionService.remindIfLocationIncomplete());
+        unawaited(_recordBatteryState());
         _log('service is already running — flushing on resume');
         await _markShouldRun(true);
         await TrackingWatchdog.schedule();
@@ -472,11 +446,9 @@ class TrackingService {
       }
       if (defaultTargetPlatform == TargetPlatform.android) {
         // Oppo/Android battery management can terminate even foreground GPS
-        // work after the task is swiped away. Ask once for the OS-approved
-        // exemption; a user can decline without blocking punch-in.
-        await _permissionChannel.invokeMethod<bool>(
-          'requestBatteryOptimizationExemption',
-        );
+        // work after the task is swiped away. The reminder below explains it
+        // and opens the battery screen; declining never blocks punch-in.
+        await _recordBatteryState();
       }
 
       if (defaultTargetPlatform == TargetPlatform.android) {
@@ -495,6 +467,26 @@ class TrackingService {
       unawaited(AppPermissionService.remindIfLocationIncomplete());
     } catch (e) {
       _log('start error: $e');
+    }
+  }
+
+  /// Reports whether the phone's battery saver may still stop tracking. Only the
+  /// app (not the background service) can ask Android.
+  static Future<void> _recordBatteryState() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final exempt = await _permissionChannel.invokeMethod<bool>(
+        'isIgnoringBatteryOptimizations',
+      );
+      if (exempt == null) return;
+      await TrackingDiagnostics.recordChange(
+        'battery',
+        isBad: !exempt,
+        badType: 'BATTERY_RESTRICTED',
+        goodType: 'BATTERY_UNRESTRICTED',
+      );
+    } catch (e) {
+      _log('battery state unknown: $e');
     }
   }
 
@@ -564,6 +556,7 @@ class TrackingService {
     await prefs.reload();
     if (prefs.getString(_shouldRunKey) != _todayKey()) return; // not tracking today
     if ((prefs.getString('accessToken') ?? '').isEmpty) return; // logged out
+    if (await DeviceSession.pending() != null) return; // phone removed
     final lastAlive = prefs.getInt(_lastAliveKey) ?? 0;
     final silentFor = DateTime.now().millisecondsSinceEpoch - lastAlive;
     if (silentFor < _watchdogSilence.inMilliseconds) return;
@@ -572,6 +565,12 @@ class TrackingService {
     final service = FlutterBackgroundService();
     if (await service.isRunning()) return; // alive but quiet (e.g. GPS off): restarting would not help
     _log('watchdog: service was not running, starting it again');
+    await TrackingDiagnostics.record(
+      'SERVICE_RESTARTED',
+      detail: lastAlive == 0
+          ? null
+          : 'silent for ${Duration(milliseconds: silentFor).inMinutes} min',
+    );
     await service.startService();
   }
 
@@ -610,6 +609,8 @@ class TrackingService {
     Timer? silenceTimer;
     var lastStreamFixAt = DateTime.now();
     var stopping = false;
+    var removed = false;
+    final uploadHealth = UploadHealth();
     // Fixes are handled one at a time, in the order received: the position
     // stream can hand over a burst, and overlapping calls raced on the
     // last-uploaded position.
@@ -622,10 +623,33 @@ class TrackingService {
       } catch (_) {}
     }
 
+    void stopListening() {
+      stopping = true;
+      silenceTimer?.cancel();
+      flushTimer?.cancel();
+      heartbeatTimer?.cancel();
+      connectivitySubscription?.cancel();
+      positionSubscription?.cancel();
+    }
+
+    /// The server says another phone holds the account (or the Admin removed
+    /// this one): stop tracking for good. Fixes it refused stay on the phone.
+    Future<void> shutDownRemoved(String message) async {
+      if (removed) return;
+      removed = true;
+      _log('stopping: $message');
+      stopListening();
+      await DeviceSession.markRemoved(message);
+      await _markShouldRun(false);
+      await TrackingWatchdog.cancel();
+      service.invoke('deviceRemoved'); // signs the open app out
+      service.stopSelf();
+    }
+
     /// Sends everything waiting, oldest first, in batches. One run at a time.
     /// [force] ignores the retry back-off (used on reconnect and on shutdown).
     Future<void> flush({bool force = false}) async {
-      if (flushing) return;
+      if (flushing || removed) return;
       if (!force && DateTime.now().isBefore(nextFlushAllowed)) return;
       flushing = true;
       try {
@@ -647,7 +671,18 @@ class TrackingService {
             break;
           }
           final outcome = await _uploadBatch(rows, token);
+          if (outcome == _UploadOutcome.deviceRemoved) {
+            await shutDownRemoved(_removedMessage);
+            return;
+          }
           if (outcome == _UploadOutcome.retryLater) {
+            if (uploadHealth.failed(DateTime.now())) {
+              final waiting = await TrackingOutbox.count(userId: userId);
+              await TrackingDiagnostics.record(
+                'UPLOAD_FAILING',
+                detail: '$waiting fixes waiting',
+              );
+            }
             backoff = backoff == Duration.zero
                 ? const Duration(seconds: 15)
                 : Duration(seconds: min(backoff.inSeconds * 2, 300));
@@ -656,9 +691,14 @@ class TrackingService {
           }
           backoff = Duration.zero;
           nextFlushAllowed = DateTime.fromMillisecondsSinceEpoch(0);
+          if (uploadHealth.succeeded()) {
+            await TrackingDiagnostics.record('UPLOAD_RECOVERED');
+          }
           if (rows.length < _batchSize) break;
         }
         lastFlushAt = DateTime.now();
+        final refused = await TrackingDiagnostics.upload();
+        if (refused != null) await shutDownRemoved(refused);
       } catch (e) {
         _log('flush error: $e');
       } finally {
@@ -736,10 +776,6 @@ class TrackingService {
           batteryPercent = (await Battery().batteryLevel).toDouble();
         } catch (_) {}
 
-        // A heartbeat must not move the baseline the 30 m rule measures from.
-        if (!isHeartbeat) lastUploadedPosition = position;
-        lastCaptureAt = DateTime.now();
-
         final capturedAt = _capturedAt(position);
         final id = _newPingId();
         final payload = <String, dynamic>{
@@ -757,6 +793,11 @@ class TrackingService {
           payload: jsonEncode(payload),
           userId: currentUserId,
         );
+        // Noted only now that the fix is stored: if the save above fails, the
+        // 30 m rule and the heartbeat timer must not behave as if it was kept.
+        // A heartbeat must not move the baseline the 30 m rule measures from.
+        if (!isHeartbeat) lastUploadedPosition = position;
+        lastCaptureAt = DateTime.now();
         unawaited(touchAlive());
         _log(
           'point stored (accuracy ${position.accuracy.toStringAsFixed(0)}m, '
@@ -776,17 +817,22 @@ class TrackingService {
     }
 
     service.on('stopService').listen((event) async {
-      stopping = true;
       _log('service stopping');
-      silenceTimer?.cancel();
-      flushTimer?.cancel();
-      heartbeatTimer?.cancel();
-      connectivitySubscription?.cancel();
-      positionSubscription?.cancel();
+      stopListening();
+      await TrackingDiagnostics.record('SERVICE_STOPPED');
       // Last chance to upload the final stretch before the service goes away.
-      // If an upload is already running, wait for it then flush once more.
+      // If an upload is already running, wait for it (flush() would return at
+      // once and the service would stop in the middle of it), then flush once
+      // more. The whole thing is limited to 10 seconds.
       try {
-        await flush(force: true).timeout(const Duration(seconds: 10));
+        final deadline = DateTime.now().add(const Duration(seconds: 10));
+        while (flushing && DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+        final timeLeft = deadline.difference(DateTime.now());
+        if (timeLeft > Duration.zero) {
+          await flush(force: true).timeout(timeLeft);
+        }
       } catch (_) {}
       service.stopSelf();
     });
@@ -795,6 +841,7 @@ class TrackingService {
 
     await _migrateLegacyQueue();
     unawaited(touchAlive());
+    await TrackingDiagnostics.record('SERVICE_STARTED');
 
     // Record the punch-in position once. Subsequent points come from the
     // platform GPS stream only after at least 30m of movement.
@@ -857,12 +904,22 @@ class TrackingService {
           locationOffSince = DateTime.now().toUtc();
           locationStateUnsent = true;
           _log('location is switched off');
+          await TrackingDiagnostics.record('LOCATION_OFF');
         } else if (enabled && locationOffSince != null) {
           locationOffSince = null;
           locationStateUnsent = true;
           _log('location is back on');
+          await TrackingDiagnostics.record('LOCATION_ON');
           await listenToPositions();
         }
+        final permission = await Geolocator.checkPermission();
+        await TrackingDiagnostics.recordChange(
+          'permission',
+          isBad: permission != LocationPermission.always,
+          badType: 'PERMISSION_LOST',
+          goodType: 'PERMISSION_RESTORED',
+          detail: permission.name,
+        );
         if (locationStateUnsent) {
           locationStateUnsent = !await _reportLocationState(locationOffSince);
         }

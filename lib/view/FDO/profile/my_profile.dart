@@ -7,7 +7,7 @@ import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/controller/dashboard_controller.dart';
 import 'package:sarvam/services/hr_api_service.dart';
 import 'package:sarvam/widgets/punch_out_dialog.dart';
-// import 'package:sarvam/view/shared/tracking_log_screen.dart';
+import 'package:sarvam/view/shared/tracking_log_screen.dart';
 
 /// "My Profile" — account summary + settings entry points for the FDO.
 /// Total Visits and Target Achieved have no backend data source yet (same

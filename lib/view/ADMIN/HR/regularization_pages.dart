@@ -4,16 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 import 'package:sarvam/services/hr_api_service.dart';
+import 'package:sarvam/services/open_dates.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Attendance regularization — Apply + My Regularizations.
 // Same endpoints as the web (Attendance Regularization > Apply Regularization):
 //   GET  /api/hr/regularization            own requests
-//   GET  /api/hr/regularization/config     how many days back are allowed
+//   GET  /api/hr/regularization/config     which past days are open
 //   GET  /api/hr/shifts                    optional shift
 //   POST /api/hr/regularization/apply      submit
 //   POST /api/hr/regularization/{id}/cancel
-// The server enforces every rule (past day only, day limit, holiday / leave /
+// The server enforces every rule (open past days, holiday / leave /
 // duplicate checks, approval flow); the screens only mirror the obvious ones.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -181,7 +182,9 @@ class ApplyRegularizationPage extends StatefulWidget {
 
 class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
   final _reasonCtrl = TextEditingController();
-  int _maxDays = 7;
+  OpenDates? _openDates;
+  /// Days that already have a pending or approved regularization (one per day).
+  Set<DateTime> _takenDays = const {};
   List<Map<String, dynamic>> _shifts = const [];
   bool _loading = true;
   bool _submitting = false;
@@ -206,12 +209,19 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
 
   Future<void> _load() async {
     final results = await Future.wait([
-      HrApiService.regularizationMaxDays(),
+      HrApiService.openDates(),
       HrApiService.activeShifts(),
+      HrApiService.myRegularizations().catchError((_) => <dynamic>[]),
     ]);
     if (!mounted) return;
     setState(() {
-      _maxDays = results[0] as int;
+      _openDates = results[0] as OpenDates?;
+      _takenDays = (results[2] as List)
+          .whereType<Map>()
+          .map((e) => RegularizationItem.fromJson(Map<String, dynamic>.from(e)))
+          .where((r) => r.status == RegularizationStatus.pending || r.status == RegularizationStatus.approved)
+          .map((r) => OpenDates.dayOf(r.date))
+          .toSet();
       _shifts = (results[1] as List).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
       _loading = false;
     });
@@ -222,14 +232,37 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
     return DateTime(now.year, now.month, now.day);
   }
 
+  String _formatDay(DateTime d) => DateFormat('dd MMM yyyy').format(d);
+
   Future<void> _pickDate() async {
-    final yesterday = _today.subtract(const Duration(days: 1));
+    final open = _openDates;
+    if (open != null && !open.anyPastDay) {
+      _toast(open.describe(_formatDay), error: true);
+      return;
+    }
+    final last = open?.till ?? _today.subtract(const Duration(days: 1));
+    final first = open?.earliest ?? DateTime(_today.year - 1, _today.month, _today.day);
+    // Closed and already requested days stay on the calendar, greyed out.
+    bool canPick(DateTime day) {
+      final d = OpenDates.dayOf(day);
+      return !d.isBefore(first) && !d.isAfter(last) && !_takenDays.contains(d);
+    }
+
+    DateTime? initial = _date != null && canPick(_date!) ? _date : null;
+    for (var d = last; initial == null && !d.isBefore(first); d = DateTime(d.year, d.month, d.day - 1)) {
+      if (canPick(d)) initial = d;
+    }
+    if (initial == null) {
+      _toast('Every open day already has a regularization request.', error: true);
+      return;
+    }
     final picked = await showDatePicker(
       context: context,
-      initialDate: _date ?? yesterday,
-      firstDate: _today.subtract(Duration(days: _maxDays)),
-      lastDate: yesterday,
-      helpText: 'Select the day to regularize',
+      initialDate: initial,
+      firstDate: DateTime(first.year, first.month - 2, first.day),
+      lastDate: _today,
+      selectableDayPredicate: canPick,
+      helpText: 'Select the day to regularize (grey days are closed or already requested)',
     );
     if (picked != null) setState(() => _date = picked);
   }
@@ -341,7 +374,7 @@ class _ApplyRegularizationPageState extends State<ApplyRegularizationPage> {
                         Expanded(
                           child: Text(
                             'Use this to correct a missed or wrong punch on a past day. '
-                            'You can regularize the last $_maxDays days (not today). '
+                            '${_openDates?.describe(_formatDay) ?? 'Only a past day can be regularized.'} '
                             'The request goes for approval and attendance is updated once approved.',
                             style: TextStyle(fontSize: 11.5.sp, color: const Color(0xFF92400E), height: 1.35),
                           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/view/auth/login_screen.dart';
 import 'package:sarvam/services/brand_theme_service.dart';
 import 'package:sarvam/constant/companies.dart';
@@ -62,6 +63,9 @@ class _SplashScreenState extends State<SplashScreen>
             ? selectedUrl
             : Companies.defaultUrl,
       );
+      // The phone was removed from the account while the app was closed.
+      if (await AuthController.signOutIfPhoneRemoved()) return;
+
       final String? token = await SecureSessionService.readAccessToken();
       final bool mpinSet = prefs.getBool('isMpinSet') ?? false;
       final bool directLogin = prefs.getBool('directLogin') ?? false;
