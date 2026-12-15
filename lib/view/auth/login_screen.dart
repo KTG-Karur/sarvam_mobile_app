@@ -94,8 +94,9 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _loadCompany() async {
     final prefs = await SharedPreferences.getInstance();
     final name = Companies.nameForUrl(prefs.getString('selected_company_url'));
+    if (!mounted) return;
     Api.setBaseUrl(Companies.urlFor(name));
-    if (mounted) setState(() => _company = name);
+    setState(() => _company = name);
   }
 
   /// Switches the company straight away: every call from here on (login, OTP,
@@ -210,6 +211,29 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           // Subtle background wave effect at the bottom
           Positioned.fill(child: CustomPaint(painter: WavePainter())),
+          if (Api.baseUrl.startsWith('https://test'))
+            Positioned(
+              top: 10.h,
+              right: 12.w,
+              child: SafeArea(
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: Colors.orange,
+                    borderRadius: BorderRadius.circular(6.r),
+                  ),
+                  child: Text(
+                    'TEST',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           SafeArea(
             child: GestureDetector(
               onTap: () => FocusScope.of(context).unfocus(),

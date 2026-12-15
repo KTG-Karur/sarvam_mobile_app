@@ -36,8 +36,10 @@ class MemberDetailsTab extends StatelessWidget {
                 errorText: controller.mobileNumberError.value,
               ),
             ),
+            if (controller.otpRequired.value && !controller.renewalMode)
+              _MobileOtpStatus(controller: controller),
             RenewalLock(
-              locked: controller.isFieldLocked('otherIdNo'),
+              locked: controller.isFieldLocked('otherIdNo') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'Aadhaar Number',
                 hint: '12-digit Aadhaar number',
@@ -61,7 +63,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('clientName'),
+              locked: controller.isFieldLocked('clientName') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'First Name',
                 hint: 'Enter first name',
@@ -70,7 +72,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('lastName'),
+              locked: controller.isFieldLocked('lastName') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'Last Name',
                 hint: 'Enter last name',
@@ -79,7 +81,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('pancardNo'),
+              locked: controller.isFieldLocked('pancardNo') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'PAN Card Number',
                 hint: 'ABCDE1234F',
@@ -103,7 +105,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('votersIdNo'),
+              locked: controller.isFieldLocked('votersIdNo') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'Voter ID Number',
                 hint: 'ABC1234567',
@@ -127,7 +129,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('dateOfBirth'),
+              locked: controller.isFieldLocked('dateOfBirth') || controller.otpLocksFields,
               child: EnrollmentDateField(
                 label: 'Date of Birth',
                 controller: controller.dobCtrl,
@@ -136,7 +138,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('fatherName'),
+              locked: controller.isFieldLocked('fatherName') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: "Father Name",
                 hint: "Enter father's name",
@@ -145,7 +147,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('gender'),
+              locked: controller.isFieldLocked('gender') || controller.otpLocksFields,
               child: EnrollmentSelectField(
                 label: 'Gender',
                 value: controller.gender.value,
@@ -155,7 +157,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('permanentAddress'),
+              locked: controller.isFieldLocked('permanentAddress') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'Permanent Address',
                 hint: 'Enter permanent address',
@@ -169,7 +171,7 @@ class MemberDetailsTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   RenewalLock(
-                    locked: controller.isFieldLocked('pincode'),
+                    locked: controller.isFieldLocked('pincode') || controller.otpLocksFields,
                     child: EnrollmentTextField(
                       label: 'Pincode',
                       hint: '6-digit pincode',
@@ -201,7 +203,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('postOffice'),
+              locked: controller.isFieldLocked('postOffice') || controller.otpLocksFields,
               child: controller.postOfficeOptions.length > 1
                   ? ValueListenableBuilder<TextEditingValue>(
                       valueListenable: controller.postOfficeCtrl,
@@ -222,7 +224,7 @@ class MemberDetailsTab extends StatelessWidget {
                     ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('state'),
+              locked: controller.isFieldLocked('state') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'State',
                 hint: 'Enter state',
@@ -231,7 +233,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('district'),
+              locked: controller.isFieldLocked('district') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'City',
                 hint: 'Enter city',
@@ -240,7 +242,7 @@ class MemberDetailsTab extends StatelessWidget {
               ),
             ),
             RenewalLock(
-              locked: controller.isFieldLocked('country'),
+              locked: controller.isFieldLocked('country') || controller.otpLocksFields,
               child: EnrollmentTextField(
                 label: 'Country',
                 hint: 'India',
@@ -358,4 +360,162 @@ class MemberDetailsTab extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Member mobile OTP (mobile-app-member-otp.pdf) — send/resend, verify, and
+/// status, shown right under the Phone Number field. Not a `RenewalLock`'d
+/// field itself: it's the thing that unlocks the rest of the tab.
+class _MobileOtpStatus extends StatefulWidget {
+  const _MobileOtpStatus({required this.controller});
+
+  final ClientEnrollmentController controller;
+
+  @override
+  State<_MobileOtpStatus> createState() => _MobileOtpStatusState();
+}
+
+class _MobileOtpStatusState extends State<_MobileOtpStatus> {
+  final _otpCtrl = TextEditingController();
+  bool _showOtpField = false;
+
+  @override
+  void dispose() {
+    _otpCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final mobile = widget.controller.mobileNumberCtrl.text.trim();
+    if (mobile.length != 10) {
+      widget.controller.otpError.value = 'Enter a valid 10-digit mobile number';
+      return;
+    }
+    await widget.controller.sendMobileOtp();
+    if (widget.controller.otpError.value == null) {
+      setState(() => _showOtpField = true);
+    }
+  }
+
+  Future<void> _verify() async {
+    final otp = _otpCtrl.text.trim();
+    if (otp.length != 6) {
+      widget.controller.otpError.value = 'Enter the 6-digit OTP';
+      return;
+    }
+    final ok = await widget.controller.verifyMobileOtp(otp);
+    if (ok) {
+      setState(() => _showOtpField = false);
+      _otpCtrl.clear();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Obx(() {
+    final c = widget.controller;
+    if (c.otpVerified.value) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 13),
+        child: Row(
+          children: [
+            Icon(Icons.verified_rounded, color: enrollmentGreen, size: 18),
+            const SizedBox(width: 6),
+            Text(
+              'Mobile number verified',
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: enrollmentGreen),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Verify this mobile number with OTP to continue',
+                  style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                ),
+              ),
+              const SizedBox(width: 8),
+              SizedBox(
+                height: 34,
+                child: OutlinedButton(
+                  onPressed: (c.otpSending.value || c.otpResendSecondsLeft.value > 0)
+                      ? null
+                      : _send,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: enrollmentGreen,
+                    side: BorderSide(color: enrollmentGreen),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                  ),
+                  child: c.otpSending.value
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(
+                          c.otpResendSecondsLeft.value > 0
+                              ? 'Resend (${c.otpResendSecondsLeft.value}s)'
+                              : (_showOtpField ? 'Resend OTP' : 'Send OTP'),
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                        ),
+                ),
+              ),
+            ],
+          ),
+          if (_showOtpField) ...[
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _otpCtrl,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    decoration: const InputDecoration(
+                      hintText: 'Enter 6-digit OTP',
+                      counterText: '',
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  height: 44,
+                  child: ElevatedButton(
+                    onPressed: c.otpVerifying.value ? null : _verify,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: enrollmentGreen,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: c.otpVerifying.value
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          )
+                        : const Text('Verify'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (c.otpError.value != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              c.otpError.value!,
+              style: const TextStyle(fontSize: 11.5, color: Colors.red),
+            ),
+          ],
+        ],
+      ),
+    );
+  });
 }

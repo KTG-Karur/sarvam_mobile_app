@@ -325,6 +325,29 @@ class _MpinLoginScreenState extends State<MpinLoginScreen>
           children: [
             // Subtle background wave effect at the bottom
             Positioned.fill(child: CustomPaint(painter: WavePainter())),
+            if (Api.baseUrl.startsWith('https://test'))
+              Positioned(
+                top: 10.h,
+                right: 12.w,
+                child: SafeArea(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                    decoration: BoxDecoration(
+                      color: Colors.orange,
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                    child: Text(
+                      'TEST',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             SafeArea(
               child: GestureDetector(
                 onTap: () => FocusScope.of(context).unfocus(),

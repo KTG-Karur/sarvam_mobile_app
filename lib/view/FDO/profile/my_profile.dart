@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/controller/dashboard_controller.dart';
 import 'package:sarvam/services/hr_api_service.dart';
+import 'package:sarvam/widgets/punch_out_dialog.dart';
 import 'package:sarvam/view/shared/tracking_log_screen.dart';
 
 /// "My Profile" — account summary + settings entry points for the FDO.
@@ -139,13 +140,15 @@ class _MyProfileState extends State<MyProfile> {
                   SizedBox(height: 14.h),
                   _menuCard(context),
                   SizedBox(height: 16.h),
-                  _trackingLogButton(), // temporarily enabled
-                  SizedBox(height: 8.h),
+                  // _trackingLogButton(),
+                  // SizedBox(height: 8.h),
+                  _punchOutButton(context),
+                  SizedBox(height: 10.h),
                   _logoutButton(context),
                   SizedBox(height: 24.h),
                   Center(
                     child: Text(
-                      'App Version 1.0.12',
+                      'App Version 1.0.13',
                       style: TextStyle(
                         fontSize: 11.sp,
                         color: const Color(0xFF94A3B8),
@@ -551,15 +554,32 @@ class _MyProfileState extends State<MyProfile> {
     );
   }
 
-  // TEMPORARILY ENABLED: to diagnose live tracking in the field.
-  Widget _trackingLogButton() => SizedBox(
+  // Widget _trackingLogButton() => SizedBox(
+    // width: double.infinity,
+    // child: TextButton.icon(
+      // onPressed: () => Get.to(() => const TrackingLogScreen()),
+      // icon: Icon(Icons.receipt_long_rounded, size: 17.sp),
+      // label: Text(
+        // 'Tracking Log',
+        // style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+      // ),
+    // ),
+  // );
+
+  Widget _punchOutButton(BuildContext context) => SizedBox(
     width: double.infinity,
-    child: TextButton.icon(
-      onPressed: () => Get.to(() => const TrackingLogScreen()),
-      icon: Icon(Icons.receipt_long_rounded, size: 17.sp),
+    height: 50.h,
+    child: OutlinedButton.icon(
+      onPressed: () => PunchOutDialog.show(context),
+      icon: Icon(Icons.logout_rounded, size: 17.sp, color: _green),
       label: Text(
-        'Tracking Log',
-        style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700),
+        'Punch Out',
+        style: TextStyle(fontSize: 13.5.sp, fontWeight: FontWeight.w800, color: _green),
+      ),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: const Color(0xFFE1F5E7),
+        side: BorderSide(color: _green.withValues(alpha: 0.4)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       ),
     ),
   );

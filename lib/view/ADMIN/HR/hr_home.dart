@@ -6,8 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sarvam/constant/roles.dart';
 import 'package:sarvam/services/hr_api_service.dart';
+import 'package:sarvam/services/permission_service.dart';
 import 'package:sarvam/view/ADMIN/HR/apply_leave_flow.dart';
+import 'package:sarvam/view/ADMIN/HR/claim_pages.dart';
 import 'package:sarvam/view/ADMIN/HR/company_policies_page.dart';
 import 'package:sarvam/view/ADMIN/HR/my_leave_pages.dart';
 import 'package:sarvam/view/ADMIN/HR/permission_pages.dart';
@@ -61,6 +64,71 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
   String _punchInTime = '';
   String _punchOutTime = '';
 
+  // Apply Claim / My Claims tiles (guide 1.1's permission table — both keyed
+  // off the SAME page, '/dashboard/hr/claim/apply', but two DIFFERENT ticks):
+  //   "My Claims" (the list)              → tick: view
+  //   "New claim, edit, cancel" (Apply)   → tick: add
+  // Both default to SHOWN when the map is null or the page isn't listed, and
+  // hide only on an explicit false for their own tick — NOT PageAccess.can,
+  // which refuses users whose permissions aren't configured at all.
+  //
+  // Admin always bypasses both (guide 1.1 ticks "Admin: Yes" on every row),
+  // independent of any stored page-permission value — confirmed against the
+  // web's own `usePermission()` hook (app/hooks/usePermission.ts), which
+  // returns true for every permission check when `isAdmin`, regardless of
+  // the raw `pagePermissions` map or Head-Office status. Without this, an
+  // Admin whose role carries a stale explicit `false` here (e.g. saved
+  // before this page existed) would see tiles hidden on mobile while the
+  // identical page works fine for them on the web.
+  bool _hideApplyClaim = false;
+  bool _hideMyClaims = false;
+
+  // Claim Approval (guide 1.1) — the ONE row in that table whose default is
+  // the opposite of the other Claim Management rows: HIDE when the map is
+  // null or the page isn't listed, show only on an explicit `view` tick
+  // (Admin always bypasses, same as the others).
+  bool _showClaimApproval = false;
+
+  // Claim Revert (guide 6.6/1.1) — its own page, needs BOTH view and
+  // approve explicitly ticked (confirmed against the web's own
+  // `canRevertOn()`/`userHasPageAction()` in app/lib/hr/revert.ts and
+  // extra-action-guard.ts — `requireView` defaults true there).
+  bool _showClaimRevert = false;
+
+  Future<void> _refreshClaimAccess() async {
+    final role = await RoleScope.current();
+    final grant = PermissionService.pagePermissions?['/dashboard/hr/claim/apply'];
+    final approvalGrant = PermissionService.pagePermissions?['/dashboard/hr/claim/approval'];
+    final revertGrant = PermissionService.pagePermissions?['/dashboard/hr/claim/revert'];
+    if (role == AppRole.admin) {
+      if (mounted && (_hideApplyClaim || _hideMyClaims || !_showClaimApproval || !_showClaimRevert)) {
+        setState(() {
+          _hideApplyClaim = false;
+          _hideMyClaims = false;
+          _showClaimApproval = true;
+          _showClaimRevert = true;
+        });
+      }
+      return;
+    }
+    final hideApply = grant != null && grant['add'] != true;
+    final hideMyClaims = grant != null && grant['view'] != true;
+    final showApproval = approvalGrant != null && approvalGrant['view'] == true;
+    final showRevert = revertGrant != null && revertGrant['view'] == true && revertGrant['approve'] == true;
+    if (mounted &&
+        (hideApply != _hideApplyClaim ||
+            hideMyClaims != _hideMyClaims ||
+            showApproval != _showClaimApproval ||
+            showRevert != _showClaimRevert)) {
+      setState(() {
+        _hideApplyClaim = hideApply;
+        _hideMyClaims = hideMyClaims;
+        _showClaimApproval = showApproval;
+        _showClaimRevert = showRevert;
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -77,6 +145,8 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
     _ctrl.forward();
     _loadProfile();
     _loadAttendance();
+    _refreshClaimAccess();
+    PermissionService.changes.addListener(_refreshClaimAccess);
   }
 
   @override
@@ -206,6 +276,7 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    PermissionService.changes.removeListener(_refreshClaimAccess);
     _ctrl.dispose();
     super.dispose();
   }
@@ -504,6 +575,34 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
         _lightYellowBg,
         _yellowText,
       ),
+      if (!_hideApplyClaim)
+        _QuickAction(
+          Icons.receipt_long_rounded,
+          'Apply Claim',
+          _lightGreenBg,
+          _greenAccent,
+        ),
+      if (!_hideMyClaims)
+        _QuickAction(
+          Icons.request_quote_rounded,
+          'My Claims',
+          _lightYellowBg,
+          _yellowText,
+        ),
+      if (_showClaimApproval)
+        _QuickAction(
+          Icons.fact_check_rounded,
+          'Claim Approval',
+          _lightGreenBg,
+          _greenAccent,
+        ),
+      if (_showClaimRevert)
+        _QuickAction(
+          Icons.undo_rounded,
+          'Claim Revert',
+          _lightYellowBg,
+          _yellowText,
+        ),
     ];
 
     return GridView.builder(
@@ -596,6 +695,38 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => const MyPerformance(),
+                    ),
+                  );
+                  return;
+                }
+                if (label == 'Apply Claim') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ApplyClaimPage(),
+                    ),
+                  );
+                  return;
+                }
+                if (label == 'My Claims') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const MyClaimsPage(),
+                    ),
+                  );
+                  return;
+                }
+                if (label == 'Claim Approval') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ClaimApprovalPage(),
+                    ),
+                  );
+                  return;
+                }
+                if (label == 'Claim Revert') {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const ClaimRevertPage(),
                     ),
                   );
                   return;

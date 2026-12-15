@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:sarvam/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,6 +18,13 @@ mixin EnrollmentLookupsMixin on GetxController {
 
   // Implemented by the main controller class.
   Future<String> currentBranchId();
+
+  // Overridden by EnrollmentRenewalMixin (mixed in after this one on
+  // ClientEnrollmentController, so its getter wins) — no OTP on a renewal
+  // (guide: "No OTP for renewal loans"). Defaults to false for any other
+  // class mixing this in without renewal support (e.g.
+  // MemberUpdateController), which never reads [otpLocksFields] anyway.
+  bool get renewalMode => false;
 
   // Referenced from the main controller class (all fields declared there).
   Rxn<String> get memberGroupStatus;
@@ -73,6 +82,103 @@ mixin EnrollmentLookupsMixin on GetxController {
   final spouseEconomicActivitiesForType = <dynamic>[].obs;
   final coApplicantEconomicActivitiesForType = <dynamic>[].obs;
   final RxMap<String, bool> requiredFieldMap = <String, bool>{}.obs;
+
+  // Member mobile OTP (mobile-app-member-otp.pdf). `otpRequired` comes from
+  // the same /api/enrollment-validation call that fills [requiredFieldMap]
+  // (fieldKey "memberMobileOtp") — re-read every time the enrolment screen
+  // opens, per the guide. `otpVerified` covers both "already verified
+  // within 30 days" (checked on load / on a mobile-number change) and
+  // "verified just now in this session".
+  final RxBool otpRequired = false.obs;
+  final RxBool otpVerified = false.obs;
+  final RxBool otpSending = false.obs;
+  final RxBool otpVerifying = false.obs;
+  final RxnString otpError = RxnString();
+  final RxInt otpResendSecondsLeft = 0.obs;
+  Timer? _otpResendTimer;
+  // The mobile number the current otpVerified==true actually applies to —
+  // changing the field must ask again (guide: "If the mobile number is
+  // changed, verify again").
+  String? _otpVerifiedForMobile;
+
+  /// True while the OTP gate should block everything on the Member Details
+  /// tab except the mobile number field itself and the OTP controls.
+  bool get otpLocksFields =>
+      otpRequired.value && !renewalMode && !otpVerified.value;
+
+  Future<void> onMobileNumberChanged(String value) async {
+    final mobile = value.trim();
+    if (mobile != _otpVerifiedForMobile) {
+      otpVerified.value = false;
+      otpError.value = null;
+    }
+    if (!otpRequired.value || renewalMode) return;
+    if (mobile.length != 10) return;
+    try {
+      final verified = await api.isMobileOtpVerified(mobile);
+      if (verified) {
+        otpVerified.value = true;
+        _otpVerifiedForMobile = mobile;
+      }
+    } catch (e) {
+      debugPrint('isMobileOtpVerified failed: $e');
+    }
+  }
+
+  Future<void> sendMobileOtp() async {
+    final mobile = mobileNumberCtrl.text.trim();
+    if (mobile.length != 10) {
+      otpError.value = 'Enter a valid 10-digit mobile number';
+      return;
+    }
+    otpSending.value = true;
+    otpError.value = null;
+    try {
+      await api.sendMobileOtp(mobile);
+      _startResendCooldown();
+    } on EnrollmentApiException catch (e) {
+      otpError.value = e.message;
+    } catch (e) {
+      otpError.value = 'Could not send OTP. Please try again.';
+    } finally {
+      otpSending.value = false;
+    }
+  }
+
+  Future<bool> verifyMobileOtp(String otp) async {
+    final mobile = mobileNumberCtrl.text.trim();
+    otpVerifying.value = true;
+    otpError.value = null;
+    try {
+      await api.verifyMobileOtp(mobile, otp);
+      otpVerified.value = true;
+      _otpVerifiedForMobile = mobile;
+      return true;
+    } on EnrollmentApiException catch (e) {
+      otpError.value = e.message;
+      return false;
+    } catch (e) {
+      otpError.value = 'Could not verify OTP. Please try again.';
+      return false;
+    } finally {
+      otpVerifying.value = false;
+    }
+  }
+
+  void _startResendCooldown() {
+    _otpResendTimer?.cancel();
+    otpResendSecondsLeft.value = 30;
+    _otpResendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (otpResendSecondsLeft.value <= 1) {
+        otpResendSecondsLeft.value = 0;
+        timer.cancel();
+      } else {
+        otpResendSecondsLeft.value--;
+      }
+    });
+  }
+
+  void disposeOtpTimer() => _otpResendTimer?.cancel();
 
   static const Map<String, String> _webToMobileFieldKeys = {
     'coApplicantRelation': 'nomineeRelation',
@@ -150,6 +256,13 @@ mixin EnrollmentLookupsMixin on GetxController {
         }
       }
       requiredFieldMap.assignAll(map);
+      otpRequired.value = map['memberMobileOtp'] ?? true;
+      if (otpRequired.value && !renewalMode) {
+        final mobile = mobileNumberCtrl.text.trim();
+        if (mobile.length == 10) {
+          unawaited(onMobileNumberChanged(mobile));
+        }
+      }
     } catch (e) {
       debugPrint('Failed to load enrollment validation config: $e');
     }
