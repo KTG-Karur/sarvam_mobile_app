@@ -111,13 +111,13 @@ class _MyProfileState extends State<MyProfile> {
 
   String get _roleLabel => _roleLabels[_role] ?? (_role.isEmpty ? '—' : _role);
 
-  void _comingSoon(String feature) => Get.snackbar(
-    feature,
-    'This will be available in an upcoming update.',
-    snackPosition: SnackPosition.BOTTOM,
-    backgroundColor: const Color(0xFF334155),
-    colorText: Colors.white,
-  );
+  // void _comingSoon(String feature) => Get.snackbar(
+    // feature,
+    // 'This will be available in an upcoming update.',
+    // snackPosition: SnackPosition.BOTTOM,
+    // backgroundColor: const Color(0xFF334155),
+    // colorText: Colors.white,
+  // );
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -148,7 +148,7 @@ class _MyProfileState extends State<MyProfile> {
                   SizedBox(height: 24.h),
                   Center(
                     child: Text(
-                      'App Version 1.0.13',
+                      'App Version 1.0.15',
                       style: TextStyle(
                         fontSize: 11.sp,
                         color: const Color(0xFF94A3B8),
@@ -231,23 +231,23 @@ class _MyProfileState extends State<MyProfile> {
               ),
               child: Icon(Icons.person_rounded, size: 42.sp, color: _green),
             ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: GestureDetector(
-                onTap: () => _comingSoon('Profile Photo'),
-                child: Container(
-                  width: 26.w,
-                  height: 26.w,
-                  decoration: BoxDecoration(
-                    color: _green,
-                    shape: BoxShape.circle,
-                    border: Border.fromBorderSide(BorderSide(color: Colors.white, width: 2)),
-                  ),
-                  child: Icon(Icons.camera_alt_rounded, size: 13.sp, color: Colors.white),
-                ),
-              ),
-            ),
+            // Positioned(
+              // right: 0,
+              // bottom: 0,
+              // child: GestureDetector(
+                // onTap: () => _comingSoon('Profile Photo'),
+                // child: Container(
+                  // width: 26.w,
+                  // height: 26.w,
+                  // decoration: BoxDecoration(
+                    // color: _green,
+                    // shape: BoxShape.circle,
+                    // border: Border.fromBorderSide(BorderSide(color: Colors.white, width: 2)),
+                  // ),
+                  // child: Icon(Icons.camera_alt_rounded, size: 13.sp, color: Colors.white),
+                // ),
+              // ),
+            // ),
           ],
         ),
         SizedBox(width: 14.w),
