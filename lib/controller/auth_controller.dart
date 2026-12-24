@@ -1132,6 +1132,15 @@ class AuthController extends GetxController {
     try {
       final prefs = await SharedPreferences.getInstance();
 
+      // The saved punch belongs to this sign-in. Cleared first, before anything
+      // below that can fail, so it can never be left for the next sign-in on this
+      // phone to show as if the server had confirmed it.
+      await prefs.remove('lastPunchInDate');
+      await prefs.remove('lastPunchInTime');
+      await prefs.remove('lastPunchOutDate');
+      await prefs.remove('lastPunchOutTime');
+      await prefs.remove('lastPunchStatus');
+
       // 1. Upload pending GPS points while the token still exists (up to 30s).
       await TrackingDiagnostics.record('APP_LOGOUT');
       try {
