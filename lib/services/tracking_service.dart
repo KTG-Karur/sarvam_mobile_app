@@ -142,6 +142,20 @@ class TrackingService {
   /// so stamping with "now" gave dozens of fixes hundreds of metres apart the
   /// same timestamp and the server threw them away as impossible jumps. A clock
   /// that is clearly wrong falls back to now.
+  /// A cached (last-known) fix may stand in for the first point only when it is
+  /// at most [_maxFallbackAge] old and no vaguer than [_weakAccuracyMeters].
+  /// The phone's own clock is the reference, so a fix whose timestamp is
+  /// missing or in the future is not trusted either.
+  static const Duration _maxFallbackAge = Duration(minutes: 2);
+
+  @visibleForTesting
+  static bool isFallbackFixUsable(Position position, {DateTime? now}) {
+    final age = (now ?? DateTime.now()).difference(position.timestamp.toLocal());
+    if (age.isNegative && age.abs() > const Duration(seconds: 30)) return false;
+    if (age > _maxFallbackAge) return false;
+    return position.accuracy <= _weakAccuracyMeters;
+  }
+
   static DateTime _capturedAt(Position position) {
     final now = DateTime.now().toUtc();
     final fixTime = position.timestamp.toUtc();
@@ -854,11 +868,21 @@ class TrackingService {
       );
       await capture(initialPosition, isInitialPoint: true);
     } on TimeoutException {
+      // The phone's cached position can be from hours ago and a different
+      // city (a train or bus ride, last night's stay). It is only a stand-in
+      // for "now" when it is recent and reasonably precise; otherwise skip the
+      // first point and let the live GPS stream supply the first real one.
       final fallback = await Geolocator.getLastKnownPosition();
-      if (fallback != null) {
+      if (fallback != null && isFallbackFixUsable(fallback)) {
         await capture(fallback, isInitialPoint: true);
       } else {
-        _log('initial point skipped (GPS fix timed out)');
+        _log(
+          fallback == null
+              ? 'initial point skipped (GPS fix timed out)'
+              : 'initial point skipped (cached fix too old or vague: '
+                  '${DateTime.now().difference(fallback.timestamp.toLocal()).inSeconds.abs()}s old, '
+                  '${fallback.accuracy.toStringAsFixed(0)}m)',
+        );
       }
     } catch (error) {
       _log('initial point error: $error');

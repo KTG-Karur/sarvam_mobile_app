@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/roles.dart';
 import 'package:sarvam/services/face_biometric_service.dart';
@@ -60,6 +61,37 @@ bool hasPunchedOutToday(SharedPreferences prefs) {
   if (lastPunchOut == null || lastPunchOut.isEmpty) return false;
   return lastPunchOut == todayDateKey() ||
       lastPunchOut.startsWith(todayDateKey());
+}
+
+/// True when the phone holds a punch for today that the server has not
+/// confirmed on this load (the status request failed, so [reconcilePunchPrefs]
+/// could not compare). Such a saved punch may be out of date — HR can remove a
+/// punch, or it may belong to an older server record.
+bool hasUnconfirmedLocalPunch(SharedPreferences prefs, bool serverReached) =>
+    !serverReached && (hasPunchedInToday(prefs) || hasPunchedOutToday(prefs));
+
+/// Tells the employee the attendance shown could not be checked with the
+/// server, with a Retry that re-reads it. Shown by the home screens only when
+/// [hasUnconfirmedLocalPunch] is true, so an employee who is simply offline
+/// before punching in is not bothered.
+void showAttendanceUnconfirmedNotice(VoidCallback retry) {
+  if (Get.isSnackbarOpen) return;
+  Get.snackbar(
+    'Attendance not confirmed',
+    "Can't reach the server to check today's punch. The time shown is the one "
+        'saved on this phone and may be out of date.',
+    snackPosition: SnackPosition.BOTTOM,
+    backgroundColor: const Color(0xFFB45309),
+    colorText: const Color(0xFFFFFFFF),
+    duration: const Duration(seconds: 8),
+    mainButton: TextButton(
+      onPressed: () {
+        Get.closeCurrentSnackbar();
+        retry();
+      },
+      child: const Text('Retry', style: TextStyle(color: Color(0xFFFFFFFF))),
+    ),
+  );
 }
 
 /// Canonical status of the *current* calendar day, derived from the reconciled

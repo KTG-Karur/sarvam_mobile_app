@@ -135,6 +135,10 @@ class _AmHomeState extends State<AmHome>
           serverInfo?.status ?? prefs.getString(kPunchStatusKey);
       _isWorkingDay = serverInfo?.isWorkingDay ?? true;
     });
+    if (hasUnconfirmedLocalPunch(prefs, serverInfo != null) &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
+      showAttendanceUnconfirmedNotice(() => _loadUserDetails());
+    }
     // On resume, never pull the user off a screen opened above this one.
     if (fromResume && !(ModalRoute.of(context)?.isCurrent ?? false)) return;
     _enforcePunchInGate();

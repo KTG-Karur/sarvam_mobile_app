@@ -130,6 +130,7 @@ class _PunchMethodScreenState extends State<PunchMethodScreen> {
         type: punchType,
         latitude: location.position?.latitude,
         longitude: location.position?.longitude,
+        accuracy: location.position?.accuracy,
         deviceId: deviceId,
       );
       if (!mounted) return;
