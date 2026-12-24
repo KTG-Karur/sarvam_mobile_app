@@ -26,6 +26,11 @@ class BrandThemeService extends GetxService {
   String get logoUrl =>
       '${Api.baseUrl}/api/branding/asset/logo-icon?v=${theme.value.updatedAt}';
 
+  /// Network URL for the full company logo (symbol + name), shown on the
+  /// splash screen, with updatedAt as cache-buster.
+  String get logoWordmarkUrl =>
+      '${Api.baseUrl}/api/branding/asset/logo-wordmark?v=${theme.value.updatedAt}';
+
   static const Duration _refreshInterval = Duration(minutes: 15);
   static const String _prefKeyPrefix = 'brand_theme_cache_';
 

@@ -102,21 +102,21 @@ class _SplashScreenState extends State<SplashScreen>
               opacity: _logoFadeAnimation,
               child: ScaleTransition(
                 scale: _logoScaleAnimation,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24.r),
-                  child: Obx(() => Image.network(
-                    BrandThemeService.to.logoUrl,
-                    width: 180.w,
-                    height: 180.w,
+                // Full logo (symbol + name) from the server's branding; the
+                // box follows the wide logo's shape (2134 x 738). Falls back to
+                // the logo bundled in the app when the server can't be reached.
+                child: Obx(() => Image.network(
+                  BrandThemeService.to.logoWordmarkUrl,
+                  width: 300.w,
+                  height: 104.w,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Image.asset(
+                    Companies.logoForUrl(Api.baseUrl),
+                    width: 300.w,
+                    height: 104.w,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Image.asset(
-                      Companies.logoForUrl(Api.baseUrl),
-                      width: 180.w,
-                      height: 180.w,
-                      fit: BoxFit.contain,
-                    ),
-                  )),
-                ),
+                  ),
+                )),
               ),
             ),
           ],
