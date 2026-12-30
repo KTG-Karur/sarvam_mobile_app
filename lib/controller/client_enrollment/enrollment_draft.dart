@@ -1,13 +1,16 @@
 import 'package:sarvam/theme/app_colors.dart';
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sarvam/controller/client_enrollment/enrollment_lookups.dart';
 import 'package:sarvam/controller/client_enrollment/enrollment_uploads.dart';
 import 'package:sarvam/services/enrollment_api_service.dart';
+import 'package:sarvam/services/enrollment_local_draft_store.dart';
 
-/// Server-synced draft save/restore, matching `POST/GET/DELETE
-/// /api/clients/draft`. The draft body is intentionally flatter than the
+/// Draft save/restore. Like the web form, typing is autosaved on this phone only
+/// ([EnrollmentLocalDraftStore]); `POST /api/clients/draft` runs only from the Save
+/// Draft button. The draft body is intentionally flatter than the
 /// final-submit body (no requestedCenterId/requestedGroupId/
 /// memberGroupStatus/co-applicant-economic-activity fields exist in the
 /// backend's draft schema, and the co-applicant phone key there is
@@ -21,9 +24,8 @@ mixin EnrollmentDraftMixin on GetxController {
   // Draft save/restore is a "New Member enrollment" concept only — Renewal
   // Loan mode fills these same controllers from an already-approved member's
   // record (see EnrollmentRenewalMixin.loadRenewalPrefill), and without this
-  // guard the mobile-number-driven autosave below would silently POST that
-  // renewal data to /api/clients/draft as if it were a fresh in-progress
-  // enrollment, and a stale New Member draft for the same mobile number
+  // guard the autosave below would store that renewal data as if it were a
+  // fresh in-progress enrollment, and a stale New Member draft for the same mobile number
   // could overwrite the renewal prefill on load. Renewal mode has no draft
   // concept on the web app either.
   bool get renewalMode;
@@ -32,8 +34,14 @@ mixin EnrollmentDraftMixin on GetxController {
   final isRestoringDraft = false.obs;
   String? _lastCheckedMobile;
   final lastAutoSavedAt = Rxn<DateTime>();
+  /// The last autosave on this phone failed, so only Save Draft protects the data.
+  final localSaveFailed = false.obs;
+  final _localDrafts = EnrollmentLocalDraftStore();
   Timer? _autoSaveTimer;
-  Timer? _periodicSaveTimer;
+
+  /// Form content already stored (on the phone or the server); equal content is not saved again.
+  String? _lastStoredContent;
+  bool _submitted = false;
 
   TextEditingController get mobileNumberCtrl;
   TextEditingController get clientNameCtrl;
@@ -227,9 +235,28 @@ mixin EnrollmentDraftMixin on GetxController {
 
     if (mobile.length < 10) return;
     _autoSaveTimer?.cancel();
-    _autoSaveTimer = Timer(const Duration(milliseconds: 1500), () {
-      saveDraft(silent: true);
-    });
+    _autoSaveTimer = Timer(const Duration(milliseconds: 600), autoSaveLocally);
+  }
+
+  /// Saves the form on this phone only. Never calls the server.
+  Future<void> autoSaveLocally() async {
+    _autoSaveTimer?.cancel();
+    if (renewalMode || isRestoringDraft.value || _submitted || isClosed) return;
+    final mobile = mobileNumberCtrl.text.trim();
+    if (mobile.length < 10) return;
+    // Read the form before the first await: the screen may be closing.
+    final body = _buildDraftBody();
+    final content = jsonEncode(body);
+    if (content == _lastStoredContent) return;
+    try {
+      await _localDrafts.save(mobile, body);
+      _lastStoredContent = content;
+      lastAutoSavedAt.value = DateTime.now();
+      localSaveFailed.value = false;
+    } catch (e) {
+      localSaveFailed.value = true;
+      debugPrint('Local draft save failed: $e');
+    }
   }
 
   void startAutoSaveListeners() {
@@ -301,61 +328,115 @@ mixin EnrollmentDraftMixin on GetxController {
     }
 
     ever(kycDocuments, (_) => scheduleAutoSave());
-
-    _periodicSaveTimer?.cancel();
-    _periodicSaveTimer = Timer.periodic(const Duration(seconds: 20), (_) {
-      if (!renewalMode && mobileNumberCtrl.text.trim().length >= 10) {
-        saveDraft(silent: true);
-      }
-    });
   }
 
   void cancelAutoSaveTimers() {
     _autoSaveTimer?.cancel();
-    _periodicSaveTimer?.cancel();
   }
 
-  Future<void> saveDraft({bool silent = false}) async {
-    if (renewalMode || isRestoringDraft.value) return;
+  /// Save Draft button: the only place that writes the draft to the server.
+  Future<void> saveDraft() async {
+    if (renewalMode || isRestoringDraft.value || isAutoSaving.value) return;
     final mobile = mobileNumberCtrl.text.trim();
     if (mobile.length < 10) {
-      if (!silent) {
-        Get.snackbar(
-          'Mobile number required',
-          'Enter at least a 10-digit mobile number before saving a draft.',
-          backgroundColor: Colors.orange,
-          colorText: Colors.white,
-        );
-      }
+      Get.snackbar(
+        'Mobile number required',
+        'Enter at least a 10-digit mobile number before saving a draft.',
+        backgroundColor: Colors.orange,
+        colorText: Colors.white,
+      );
       return;
     }
+    isAutoSaving.value = true;
     try {
-      isAutoSaving.value = true;
-      final result = await api.saveDraft(_buildDraftBody());
-      if (result != null && result['id'] != null) {
-        draftDbId.value = result['id'].toString();
+      // On the phone first, so a failed request loses nothing.
+      await autoSaveLocally();
+      final body = _buildDraftBody();
+      final sent = _contentWithoutId(body);
+      final result = await api.saveDraft(body);
+      final id = result?['id']?.toString();
+      if (id == null) throw Exception('No reply from the server');
+      if (!isClosed) {
+        draftDbId.value = id;
+        final current = _buildDraftBody();
+        if (_contentWithoutId(current) == sent) {
+          _autoSaveTimer?.cancel();
+          _lastStoredContent = jsonEncode(current);
+          lastAutoSavedAt.value = null;
+          localSaveFailed.value = false;
+          await _removeLocalDraft(mobile);
+        } else {
+          // Edited while the request was running: those edits are not on the server.
+          await autoSaveLocally();
+        }
       }
-      lastAutoSavedAt.value = DateTime.now();
-      if (!silent) {
-        Get.snackbar(
-          'Draft Saved',
-          'Your progress has been saved as a draft.',
-          backgroundColor: AppColors.primary,
-          colorText: Colors.white,
-        );
-      }
+      Get.snackbar(
+        'Draft Saved',
+        'Your progress has been saved as a draft.',
+        backgroundColor: AppColors.primary,
+        colorText: Colors.white,
+      );
     } catch (e) {
-      if (!silent) {
-        Get.snackbar(
-          'Draft Save Failed',
-          'Failed to save draft: $e',
-          backgroundColor: Colors.redAccent,
-          colorText: Colors.white,
-        );
-      }
+      Get.snackbar(
+        'Draft Save Failed',
+        'Failed to save draft: $e',
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+      );
     } finally {
       isAutoSaving.value = false;
     }
+  }
+
+  String _contentWithoutId(Map<String, dynamic> body) =>
+      jsonEncode({...body}..remove('existingClientId'));
+
+  Future<void> _removeLocalDraft(String mobile) async {
+    try {
+      await _localDrafts.remove(mobile);
+    } catch (e) {
+      debugPrint('Local draft remove failed: $e');
+    }
+  }
+
+  Future<EnrollmentLocalDraft?> _loadLocalDraft(String mobile) async {
+    try {
+      return await _localDrafts.load(mobile);
+    } catch (e) {
+      debugPrint('Local draft load failed: $e');
+      return null;
+    }
+  }
+
+  /// Both copies exist: the saved draft may have been changed on the web since, so the officer picks.
+  Future<bool> _askUsePhoneCopy(DateTime savedAt) async {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final when =
+        '${two(savedAt.day)}-${two(savedAt.month)}-${savedAt.year} ${two(savedAt.hour)}:${two(savedAt.minute)}';
+    final usePhone = await Get.dialog<bool>(
+      // Not Get.back(): with a snackbar showing it closes that instead of the dialog.
+      Builder(
+        builder: (context) => AlertDialog(
+          title: const Text('Unsaved changes found'),
+          content: Text(
+            'This phone has changes for this member from $when that were not saved with Save Draft. '
+            'Which copy do you want to continue with?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Saved draft'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('This phone'),
+            ),
+          ],
+        ),
+      ),
+      barrierDismissible: false,
+    );
+    return usePhone ?? true;
   }
 
   Future<void> loadDraftIfExists() async {
@@ -366,6 +447,7 @@ mixin EnrollmentDraftMixin on GetxController {
       return;
     }
     if (mobile == _lastCheckedMobile) return;
+    var nothingToRestore = false;
 
     try {
       isRestoringDraft.value = true;
@@ -374,10 +456,30 @@ mixin EnrollmentDraftMixin on GetxController {
       // Cancel any pending auto-save to prevent overwriting with empty data
       _autoSaveTimer?.cancel();
 
-      final draft = await api.loadDraft(mobile);
-      if (draft == null) return;
+      final local = await _loadLocalDraft(mobile);
+      Map<String, dynamic>? saved;
+      try {
+        saved = await api.loadDraft(mobile);
+      } catch (e) {
+        if (local == null) rethrow;
+        debugPrint('Saved draft not reachable, using the phone copy: $e');
+      }
+      if (isClosed) return;
 
-      draftDbId.value = (draft['id'] ?? draft['dbId'])?.toString();
+      final usePhone =
+          local != null &&
+          (saved == null || await _askUsePhoneCopy(local.savedAt));
+      if (isClosed) return;
+      final draft = usePhone ? local.body : saved;
+      if (draft == null) {
+        nothingToRestore = true;
+        return;
+      }
+      if (local != null && !usePhone) await _removeLocalDraft(mobile);
+
+      // Always the server's id. Without one (offline, or the draft was deleted) the
+      // server finds or creates the draft by mobile number.
+      draftDbId.value = (saved?['id'] ?? saved?['dbId'])?.toString();
       clientNameCtrl.text =
           draft['firstName']?.toString() ?? clientNameCtrl.text;
       lastNameCtrl.text = draft['lastName']?.toString() ?? lastNameCtrl.text;
@@ -607,9 +709,12 @@ mixin EnrollmentDraftMixin on GetxController {
         }
       }
 
+      _lastStoredContent = jsonEncode(_buildDraftBody());
       Get.snackbar(
         'Draft Restored',
-        'A saved draft for this mobile number was restored.',
+        usePhone
+            ? 'Unsaved changes on this phone were restored. Tap Save Draft to save them.'
+            : 'A saved draft for this mobile number was restored.',
         backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
@@ -617,10 +722,15 @@ mixin EnrollmentDraftMixin on GetxController {
       debugPrint('Failed to load draft: $e');
     } finally {
       isRestoringDraft.value = false;
+      // Keep what was typed while the lookup was running.
+      if (nothingToRestore) scheduleAutoSave();
     }
   }
 
   Future<void> deleteDraftAfterSubmit() async {
+    _submitted = true;
+    _autoSaveTimer?.cancel();
+    await _removeLocalDraft(mobileNumberCtrl.text.trim());
     final id = draftDbId.value;
     if (id == null) return;
     try {
