@@ -25,8 +25,8 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
   // form fields, draft id) from a prior enrollment session bleed into a new
   // one — e.g. a completed Highmark report or a still-`true` in-flight flag
   // from a client the FDO abandoned mid-flow would make the next client's
-  // "Run Credit Check" tap look like it did nothing. Server-side draft
-  // resumption still works via `loadDraftIfExists()` in `onInit`.
+  // "Run Credit Check" tap look like it did nothing. Draft resumption
+  // (phone copy or saved draft) still works via `loadDraftIfExists()`.
   final ClientEnrollmentController controller = _freshEnrollmentController();
 
   static ClientEnrollmentController _freshEnrollmentController() {
@@ -49,7 +49,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
   Widget build(BuildContext context) => PopScope(
     onPopInvokedWithResult: (didPop, result) {
       if (didPop && result != true) {
-        controller.saveDraft(silent: true);
+        controller.autoSaveLocally();
       }
     },
     child: Scaffold(
@@ -138,10 +138,16 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
                       ),
                       SizedBox(width: 5),
                       Text(
-                        'Auto-saving draft...',
+                        'Saving draft...',
                         style: TextStyle(fontSize: 10.5, color: _green, fontWeight: FontWeight.w600),
                       ),
                     ],
+                  );
+                }
+                if (controller.localSaveFailed.value) {
+                  return const Text(
+                    'Autosave failed. Tap Save Draft.',
+                    style: TextStyle(fontSize: 10.5, color: Colors.redAccent, fontWeight: FontWeight.w600),
                   );
                 }
                 final savedAt = controller.lastAutoSavedAt.value;
@@ -150,10 +156,10 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
                       "${savedAt.hour.toString().padLeft(2, '0')}:${savedAt.minute.toString().padLeft(2, '0')}";
                   return Row(
                     children: [
-                      Icon(Icons.cloud_done_outlined, size: 12, color: _green),
+                      Icon(Icons.phone_android, size: 12, color: _green),
                       const SizedBox(width: 4),
                       Text(
-                        'Auto-saved at $timeStr',
+                        'Saved on this phone at $timeStr',
                         style: const TextStyle(
                           fontSize: 10.5,
                           color: Color(0xFF347151),
@@ -172,10 +178,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
           ),
         ),
         IconButton(
-          onPressed: () {
-            controller.saveDraft(silent: true);
-            Navigator.maybePop(context);
-          },
+          onPressed: () => Navigator.maybePop(context),
           icon: const Icon(Icons.close, size: 19, color: Color(0xFF286044)),
         ),
       ],
@@ -334,7 +337,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
                   );
                   return;
                 }
-                controller.saveDraft(silent: true);
+                controller.autoSaveLocally();
                 controller.currentStep.value = index;
               },
               borderRadius: BorderRadius.circular(10),
@@ -433,7 +436,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
           Expanded(
             flex: 2,
             child: OutlinedButton.icon(
-              onPressed: controller.saveDraft,
+              onPressed: controller.isAutoSaving.value ? null : controller.saveDraft,
               icon: const Icon(Icons.save_outlined, size: 16),
               label: const Text('Save Draft', overflow: TextOverflow.ellipsis),
               style: OutlinedButton.styleFrom(
@@ -494,7 +497,7 @@ class _NewMemberCreateState extends State<NewMemberCreate> {
       );
       return;
     }
-    controller.saveDraft(silent: true);
+    controller.autoSaveLocally();
     if (controller.currentStep.value < _steps.length - 1) {
       controller.currentStep.value++;
       return;

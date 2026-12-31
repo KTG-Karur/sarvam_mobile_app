@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/view/auth/login_screen.dart';
 import 'package:sarvam/services/brand_theme_service.dart';
 import 'package:sarvam/constant/companies.dart';
@@ -62,6 +63,9 @@ class _SplashScreenState extends State<SplashScreen>
             ? selectedUrl
             : Companies.defaultUrl,
       );
+      // The phone was removed from the account while the app was closed.
+      if (await AuthController.signOutIfPhoneRemoved()) return;
+
       final String? token = await SecureSessionService.readAccessToken();
       final bool mpinSet = prefs.getBool('isMpinSet') ?? false;
       final bool directLogin = prefs.getBool('directLogin') ?? false;
@@ -98,21 +102,21 @@ class _SplashScreenState extends State<SplashScreen>
               opacity: _logoFadeAnimation,
               child: ScaleTransition(
                 scale: _logoScaleAnimation,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24.r),
-                  child: Obx(() => Image.network(
-                    BrandThemeService.to.logoUrl,
-                    width: 180.w,
-                    height: 180.w,
+                // Full logo (symbol + name) from the server's branding; the
+                // box follows the wide logo's shape (2134 x 738). Falls back to
+                // the logo bundled in the app when the server can't be reached.
+                child: Obx(() => Image.network(
+                  BrandThemeService.to.logoWordmarkUrl,
+                  width: 300.w,
+                  height: 104.w,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Image.asset(
+                    Companies.logoForUrl(Api.baseUrl),
+                    width: 300.w,
+                    height: 104.w,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Image.asset(
-                      Companies.logoForUrl(Api.baseUrl),
-                      width: 180.w,
-                      height: 180.w,
-                      fit: BoxFit.contain,
-                    ),
-                  )),
-                ),
+                  ),
+                )),
               ),
             ),
           ],

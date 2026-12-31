@@ -44,6 +44,8 @@ class Api {
   static String get trackingPingUrl => "$baseUrl/api/hr/tracking/ping";
   static String get trackingDeviceStatusUrl =>
       "$baseUrl/api/hr/tracking/device-status";
+  static String get trackingDiagnosticsUrl =>
+      "$baseUrl/api/hr/tracking/diagnostics";
   static String get myEmployeeProfileUrl => "$baseUrl/api/hr/employees/me";
   static String get demandCollectionUrl => "$baseUrl/api/collections/demand";
   static String get centersUrl => "$baseUrl/api/centers";

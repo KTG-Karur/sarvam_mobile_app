@@ -243,6 +243,10 @@ class _HrHomeState extends State<HrHome> with SingleTickerProviderStateMixin, Wi
       _punchOutTime = pOutTime;
       _attendanceLoading = false;
     });
+    if (hasUnconfirmedLocalPunch(prefs, serverInfo != null) &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
+      showAttendanceUnconfirmedNotice(() => _loadAttendance());
+    }
   }
 
   Future<void> _onPunchTap() async {

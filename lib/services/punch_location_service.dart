@@ -25,8 +25,9 @@ class PunchLocationResult {
 class PunchLocationService {
   PunchLocationService._();
 
-  /// A fix with a reported error larger than this is too vague to compare with the punch radius.
-  static const double maxAccuracyMeters = 50;
+  /// A fix with a reported error larger than this is too vague to compare with the punch radius. The server also
+  /// receives the accuracy and forgives up to 50 m of it, so a vague indoor fix (51-100 m) is no longer refused here.
+  static const double maxAccuracyMeters = 100;
 
   /// A fix older than this is not "now" (guards against a cached position being returned).
   static const Duration maxFixAge = Duration(seconds: 30);

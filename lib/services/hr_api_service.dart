@@ -1,3 +1,4 @@
+import 'package:sarvam/services/open_dates.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -330,12 +331,12 @@ class HrApiService {
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
 
-  /// The road-snapped route of one employee's day: the SAME path the web
+  /// The road-snapped route of one employee's day: the SAME lines the web
   /// tracking map draws (GET .../route-snapped, computed once on the server
-  /// from Google Roads and cached). Returns an empty list when the server has
-  /// none (fewer than two points, or road matching unavailable); callers then
-  /// draw the raw route points, exactly as the web does.
-  static Future<List<Map<String, double>>> snappedRoute({
+  /// from Google Roads and cached), one per tracked run. Empty when the server
+  /// has none (fewer than two points, or road matching unavailable); callers
+  /// then draw the recorded route points, exactly as the web does.
+  static Future<List<List<Map<String, double>>>> snappedRoute({
     required String employeeId,
     required DateTime date,
   }) async {
@@ -344,21 +345,32 @@ class HrApiService {
         '/api/hr/tracking/employee/${Uri.encodeComponent(employeeId)}'
         '/route-snapped?date=${_dateKey(date)}',
       );
-      final path = payload is Map ? payload['snappedPath'] : null;
-      if (path is! List) return const [];
-      final out = <Map<String, double>>[];
-      for (final point in path.whereType<Map>()) {
-        final lat = point['latitude'];
-        final lng = point['longitude'];
-        if (lat is num && lng is num) {
-          out.add({'latitude': lat.toDouble(), 'longitude': lng.toDouble()});
-        }
-      }
-      return out;
+      return snappedRuns(payload);
     } catch (error) {
       if (kDebugMode) debugPrint('Route map: snapped route unavailable: $error');
       return const [];
     }
+  }
+
+  /// Reads `snappedSegments`, or the single `snappedPath` of an older server.
+  /// Runs too short to draw are dropped.
+  @visibleForTesting
+  static List<List<Map<String, double>>> snappedRuns(Object? payload) {
+    if (payload is! Map) return const [];
+    List<Map<String, double>> run(Object? path) => [
+      if (path is List)
+        for (final point in path.whereType<Map>())
+          if (point['latitude'] is num && point['longitude'] is num)
+            {
+              'latitude': (point['latitude'] as num).toDouble(),
+              'longitude': (point['longitude'] as num).toDouble(),
+            },
+    ];
+    final segments = payload['snappedSegments'];
+    final runs = segments is List
+        ? segments.map(run).toList()
+        : [run(payload['snappedPath'])];
+    return runs.where((r) => r.length >= 2).toList();
   }
 
   // ── Attendance regularization (same endpoints the web screens use) ────────
@@ -367,17 +379,15 @@ class HrApiService {
   /// applied for someone else), newest first.
   static Future<List<dynamic>> myRegularizations() => _getList('/api/hr/regularization');
 
-  /// GET /api/hr/regularization/config — how many days back a day may be
-  /// regularized (set by HR; 7 until an admin changes it).
-  static Future<int> regularizationMaxDays() async {
+  /// GET /api/hr/regularization/config — the past days still open for
+  /// regularization and back-dated leave. Null when it cannot be read.
+  static Future<OpenDates?> openDates() async {
     try {
-      final payload = await _get('/api/hr/regularization/config');
-      final days = payload is Map ? payload['maxBackdateDays'] : null;
-      if (days is num && days > 0) return days.toInt();
+      return OpenDates.fromJson(await _get('/api/hr/regularization/config'), DateTime.now());
     } catch (_) {
-      // Fall back to the default; the server still enforces the real limit.
+      // The server still enforces the real dates on submit.
+      return null;
     }
-    return 7;
   }
 
   /// GET /api/hr/shifts — active shifts (optional on a request).

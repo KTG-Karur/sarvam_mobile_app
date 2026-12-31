@@ -130,6 +130,10 @@ class _HomeState extends State<Home>
           serverInfo?.status ?? prefs.getString(kPunchStatusKey);
       _isWorkingDay = serverInfo?.isWorkingDay ?? true;
     });
+    if (hasUnconfirmedLocalPunch(prefs, serverInfo != null) &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
+      showAttendanceUnconfirmedNotice(() => _loadUserDetails());
+    }
     // Direct-login FDO accounts skip every biometric step, including the
     // mandatory face/fingerprint punch-in redirect.
     if (prefs.getBool('directLogin') ?? false) return;

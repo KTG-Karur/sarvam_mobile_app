@@ -7,7 +7,7 @@ import 'package:sarvam/controller/auth_controller.dart';
 import 'package:sarvam/controller/dashboard_controller.dart';
 import 'package:sarvam/services/hr_api_service.dart';
 import 'package:sarvam/widgets/punch_out_dialog.dart';
-// import 'package:sarvam/view/shared/tracking_log_screen.dart';
+import 'package:sarvam/view/shared/tracking_log_screen.dart';
 
 /// "My Profile" — account summary + settings entry points for the FDO.
 /// Total Visits and Target Achieved have no backend data source yet (same
@@ -148,7 +148,7 @@ class _MyProfileState extends State<MyProfile> {
                   SizedBox(height: 24.h),
                   Center(
                     child: Text(
-                      'App Version 1.0.15',
+                      'App Version 1.0.17',
                       style: TextStyle(
                         fontSize: 11.sp,
                         color: const Color(0xFF94A3B8),

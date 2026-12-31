@@ -722,6 +722,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
         deviceCosine: deviceCosine,
         latitude: location.position?.latitude,
         longitude: location.position?.longitude,
+        accuracy: location.position?.accuracy,
       );
 
       setState(() => _isVerifying = false);

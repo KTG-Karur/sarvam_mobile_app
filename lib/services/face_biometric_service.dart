@@ -7,6 +7,7 @@ import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sarvam/constant/api.dart';
+import 'package:sarvam/services/api_client.dart';
 import 'package:sarvam/services/secure_session_service.dart';
 import 'package:sarvam/services/face_recognition_engine.dart';
 
@@ -681,6 +682,7 @@ class FaceBiometricService {
     double? deviceCosine,
     double? latitude,
     double? longitude,
+    double? accuracy,
     String? deviceId,
   }) async {
     final token = await SecureSessionService.readAccessToken();
@@ -708,6 +710,7 @@ class FaceBiometricService {
         if (deviceCosine != null) 'deviceCosine': deviceCosine,
         if (latitude != null) 'latitude': latitude,
         if (longitude != null) 'longitude': longitude,
+        if (accuracy != null) 'accuracy': accuracy,
         if (deviceId != null) 'deviceId': deviceId,
       });
 
@@ -774,6 +777,7 @@ class FaceBiometricService {
     String type = 'PUNCH_IN',
     double? latitude,
     double? longitude,
+    double? accuracy,
     String? deviceId,
   }) async {
     final token = await SecureSessionService.readAccessToken();
@@ -797,6 +801,7 @@ class FaceBiometricService {
           'method': 'DEVICE_BIOMETRIC',
           if (latitude != null) 'latitude': latitude,
           if (longitude != null) 'longitude': longitude,
+          if (accuracy != null) 'accuracy': accuracy,
           if (deviceId != null) 'deviceId': deviceId,
         }),
       ).timeout(const Duration(seconds: 12));
@@ -846,6 +851,21 @@ class FaceBiometricService {
     }
   }
 
+  /// Reads the status again through [ApiClient], which refreshes an expired
+  /// access token (one refresh at a time, shared with every other screen) and
+  /// repeats the request. Null when the refresh or the request fails.
+  static Future<dynamic> _statusAfterTokenRefresh() async {
+    try {
+      final res = await ApiClient()
+          .get(Api.faceAttendanceStatusUrl)
+          .timeout(const Duration(seconds: 20));
+      if (res.statusCode == 200 && res.body != null) return res.body;
+    } catch (e) {
+      if (kDebugMode) print('Attendance status refresh error: $e');
+    }
+    return null;
+  }
+
   /// Fetches current server attendance status.
   static Future<ServerAttendanceInfo?> fetchServerAttendanceInfo() async {
     final token = await SecureSessionService.readAccessToken();
@@ -860,8 +880,16 @@ class FaceBiometricService {
         },
       ).timeout(const Duration(seconds: 10));
 
+      dynamic resData;
       if (response.statusCode == 200) {
-        final resData = jsonDecode(response.body);
+        resData = jsonDecode(response.body);
+      } else if (response.statusCode == 401) {
+        // The access token has expired. Without a refresh the home screens
+        // could not read today's status and would show the (possibly stale)
+        // copy saved on the phone instead of the server's.
+        resData = await _statusAfterTokenRefresh();
+      }
+      if (resData != null) {
         final data = resData['data'] is Map ? resData['data'] : resData;
         if (data is Map) {
           final bool isPunchedIn = data['present'] == true || data['punchedIn'] == true;
